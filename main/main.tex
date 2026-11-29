@@ -7,7 +7,7 @@
 
 % ==== Геометрия ====
 \usepackage{geometry}
-\geometry{margin=2cm,headsep=7mm}
+\geometry{margin=2cm,headsep=5mm}
 
 % ==== Inter SemiBold для заголовков ====
 \IfFileExists{main/fonts/inter-heading.tex}
@@ -109,11 +109,11 @@
 
 % ==== Заголовки ====
 \newcommand{\sectionnumber}{%
-  \tikz[baseline=(number.base)]\node[
+  \tikz[baseline={([yshift=-.36em]number.center)}]\node[
     fill=HSEblue, text=white, rounded corners=2.5pt,
-    minimum width=8mm, inner xsep=4pt, inner ysep=2.5pt,
+    minimum size=8mm, inner sep=0pt,
     font=\lectureheadfont\normalsize
-  ] (number) {\strut\thesection};}
+  ] (number) {\thesection};}
 \titleformat{\section}
   {\Large\lectureheadfont\raggedright\color{lectureink}}
   {\sectionnumber}{0.55em}{}
@@ -152,7 +152,7 @@
 % ===== Коробочки без нумерации =====
 \tcbset{
   hsebox/.style={
-    enhanced jigsaw, breakable,
+    enhanced jigsaw, breakable, lines before break=4,
     boxrule=.6pt, arc=2mm, boxsep=0pt,
     left=3.2mm, right=3.2mm, top=2.4mm, bottom=2.4mm,
     before skip=7pt, after skip=7pt,
@@ -169,8 +169,8 @@
 }
 
 \newcommand{\DeclareHSEBox}[4]{%
-  \newtcolorbox{#1}[1][#2]{%
-    hsebox,
+  \NewTColorBox{#1}{O{#2} O{}}{%
+    hsebox, ##2,
     colframe=#3!58, colback=#4, colbacktitle=#3!78!black,
     title={##1},
     before upper app={%
@@ -731,8 +731,7 @@ y=\varphi(x,C),\qquad C\in E\subset\mathbb{R},
 \end{itemize}
 \end{definitionHSE}
 
-\begin{remarkHSE}[Спор о выборе множества]
-\end{remarkHSE}
+\noindent{\small\lectureheadfont\color{HSEorange!78!black}Спор о выборе множества}\par\nobreak
 
 Главное отличие \textit{общего интеграла} от \textit{общего решения} заключается в том, что он задаётся неявным уравнением, которое не всегда удаётся разрешить относительно \(y\).
 
@@ -1564,7 +1563,7 @@ y(x)=3e^x.
 \end{tikzpicture}
 \end{center}
 
-\begin{theoremHSE}[Предельное поведение в правой полуплоскости]
+\begin{theoremHSE}[Предельное поведение в правой полуплоскости][unbreakable]
 Пусть
 \[
 D=\{(x,y):x_0\le x<+\infty,\ -\infty<y<+\infty\},
@@ -2150,7 +2149,7 @@ D'(t)=D_1(t)+\ldots+D_n(t),
 Меняем порядок суммирования:
 \[D'(t) = \sum_{j=1}^{n} \left( \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) x'_{j,\sigma(j)} \prod_{\substack{i=1 \\ i \neq j}}^{n} x_{i,\sigma(i)} \right)= \sum_{j=1}^{n}D_j(t)=D_1(t)+\ldots+D_n(t)\]
 \end{proof}
-\begin{theoremHSE}[Формула Лиувилля--Остроградского]
+\begin{theoremHSE}[Формула Лиувилля--Остроградского][unbreakable]
 Пусть $W(t)$ --- вронскиан $n$ решений ЛОС \eqref{eq:los}, тогда
 \begin{keyformula}
 \begin{equation}
@@ -2492,7 +2491,7 @@ W_{\vect{x}_1,\ldots,\vect{x}_n}(t)=W_{y_1,\ldots,y_n}(t).
 Пусть \(y_1,\ldots,y_k\) --- решения ЛОУ \eqref{eq:lou-n} \(n\)-го порядка с непрерывными коэффициентами, \(k<n\), и \(\exists t_0\in M:\ W_{y_1,\ldots,y_k}(t_0)=0\). Отсюда \textbf{не} следует, что \(y_1,\ldots,y_k\) линейно зависимы на \(M\): свойство 3 работает только для \(n\) решений, вронскиан которых совпадает с вронскианом решений ЛОС.
 \end{remarkHSE}
 
-\begin{exampleHSE}[\(y_1=t,\ y_2=t^2,\ M=\R\)]
+\begin{exampleHSE}[\(y_1=t,\ y_2=t^2,\ M=\R\)][unbreakable]
 Это решения, например, уравнения \(y'''=0\) (\(k=2<n=3\)).
 \[
 W_{t,t^2}(t)=
@@ -2526,6 +2525,7 @@ W(t)=W(t_0)\exp\left(-\int_{t_0}^{t}a_{n-1}(\tau)\dd\tau\right).
 Если одно решение известно (например, \(y_1\)), то это равенство --- линейное уравнение 1-го порядка относительно второго решения \(y_2\). Решив его при \(C\neq0\), получим решение, линейно независимое с \(y_1\).
 \end{remarkHSE}
 
+\Needspace{20\baselineskip}
 \section[Линейные уравнения высших порядков\examtag{вопрос~18}]{Построение и решение линейных уравнений высших порядков}
 \examquestions{18}
 
@@ -2847,7 +2847,7 @@ L(D)\bigl(\e^{\lambda x}f(x)\bigr)=\e^{\lambda x}L(D+\lambda)f(x).
 \end{keyformula}
 \end{theoremHSE}
 
-\begin{exampleHSE}
+\begin{exampleHSE}[Пример][unbreakable]
 Для \(y''+4y=L(D)y\): \(L(D)\) --- это просто формальная запись левой части уравнения.
 
 \(L(D)=D^2+4I=D^2+4\). Пусть \(\lambda=3\):
@@ -3353,7 +3353,7 @@ y=c_1\e^{2x}+c_2\e^{3x}+\int_0^x\bigl(\e^{3(x-s)}-\e^{2(x-s)}\bigr)\e^{\sin s}\d
 
 % 09.11.2026, 11:19:30 — IMG_20261116_205543_993
 % § 5 на доске. Нумерация разделов конспекта сквозная.
-\Needspace{17\baselineskip}
+\Needspace{22\baselineskip}
 \section[Выделение вещественных решений\examtag{вопросы~19, 20, 23}]{Выделение вещественных решений из комплексной фундаментальной системы}
 \examquestions{19,20,23}
 
@@ -3535,7 +3535,7 @@ $a_{ij}\in\R$ при $i,j=1,\ldots,n$,
 \end{proof}
 
 % 11:55:26 — IMG_20261116_205543_152
-\begin{theoremHSE}[ФСР при различных собственных значениях]
+\begin{theoremHSE}[ФСР при различных собственных значениях][unbreakable]
 Если $\lambda_1,\ldots,\lambda_n$ --- различные собственные значения
 матрицы $A$, а $\vect v_1,\ldots,\vect v_n$ --- соответствующие собственные
 векторы, то ФСР системы \eqref{eq:board-los-const} над $\mathbb C$ имеет вид
@@ -4657,7 +4657,7 @@ x\equiv-1,
 Все условия устойчивости и асимптотической устойчивости для $\vect{\psi}$ буквально превращаются в соответствующие условия для нулевого решения ЛОС. Обратное рассуждение проводится тем же равенством.
 \end{proof}
 
-\begin{theoremHSE}[Критерий для ЛОС с постоянными коэффициентами]
+\begin{theoremHSE}[Критерий для ЛОС с постоянными коэффициентами][unbreakable]
 Пусть
 \[
 \dot{\vect{x}}=A\vect{x},

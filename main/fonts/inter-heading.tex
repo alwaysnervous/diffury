@@ -1,0 +1,8 @@
+% Inter 4.001, optical size 14 and weight 600, as in terver_formulas.tex.
+% The bundled T2A metric uses the Cyrillic and Latin kerning from the font.
+\pdfmapline{+inter-heading-t2a Inter-SemiBold
+  "encqt2auni ReEncodeFont" <q-t2a-uni.enc <\InterFontDir/Inter-SemiBold.ttf}
+\DeclareFontFamily{T2A}{interheading}{}
+\DeclareFontShape{T2A}{interheading}{m}{n}{<-> \InterFontDir/inter-heading-t2a}{}
+\DeclareRobustCommand{\lectureheadfont}{%
+  \fontencoding{T2A}\fontfamily{interheading}\fontseries{m}\fontshape{n}\selectfont}

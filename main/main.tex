@@ -9,9 +9,11 @@
 \usepackage{geometry}
 \geometry{margin=2cm}
 
-% ==== Встроенные шрифты TeX-дистрибутива ====
-
-% ==== Внешний вид абзацев ====
+% ==== Inter SemiBold для заголовков ====
+\IfFileExists{main/fonts/inter-heading.tex}
+  {\newcommand{\InterFontDir}{main/fonts}}
+  {\newcommand{\InterFontDir}{fonts}}
+\input{\InterFontDir/inter-heading.tex}
 
 % ==== Математика ====
 \usepackage{amsmath, amssymb, amsthm}
@@ -110,17 +112,21 @@
   \tikz[baseline=(number.base)]\node[
     fill=HSEblue, text=white, rounded corners=2.5pt,
     minimum width=8mm, inner xsep=4pt, inner ysep=2.5pt,
-    font=\sffamily\bfseries\normalsize
+    font=\lectureheadfont\normalsize
   ] (number) {\strut\thesection};}
 \titleformat{\section}
-  {\Large\sffamily\bfseries\raggedright\color{lectureink}}
+  {\Large\lectureheadfont\raggedright\color{lectureink}}
   {\sectionnumber}{0.55em}{}
 \titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
 
 \titleformat{\subsection}
-  {\large\sffamily\bfseries\raggedright\color{HSEdarkblue}}
+  {\large\lectureheadfont\raggedright\color{HSEdarkblue}}
   {\thesubsection.}{0.5em}{}
 \titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\lectureheadfont\raggedright\color{lectureink}}
+  {\thesubsubsection}{1em}{}
 
 % ==== Колонтитулы ====
 \pagestyle{fancy}
@@ -150,7 +156,7 @@
     boxrule=.6pt, arc=2mm, boxsep=0pt,
     left=3.2mm, right=3.2mm, top=2.4mm, bottom=2.4mm,
     before skip=7pt, after skip=7pt,
-    fonttitle=\small\sffamily\bfseries, coltitle=white,
+    fonttitle=\small\lectureheadfont, coltitle=white,
     attach boxed title to top left={xshift=3mm,yshift*=-2.4mm},
     boxed title style={
       arc=1.2mm, boxrule=0pt, boxsep=0pt,
@@ -192,7 +198,7 @@
 
 % --- Доказательство ---
 \renewenvironment{proof}[1][Доказательство]{%
-  \par\addvspace{5pt}\noindent{\small\sffamily\bfseries\color{HSEgray}#1}\par\nobreak
+  \par\addvspace{5pt}\noindent{\small\lectureheadfont\color{HSEgray}#1}\par\nobreak
 }{\unskip\nobreak\hfill\textcolor{HSEgray}{\(\blacksquare\)}\par}
 
 % ==== Единый стиль графиков ====
@@ -361,7 +367,7 @@
     enhanced, frame hidden, boxrule=0pt, arc=3mm, colback=HSEblue, colupper=white,
     boxsep=0pt, left=6mm, right=6mm, top=5mm, bottom=5mm,
     before skip=0pt, after skip=10pt]
-    {\sffamily\bfseries\huge\@title\par}
+    {\lectureheadfont\huge\@title\par}
     \vspace{2pt}{\large\lecturesubtitle\par}
     \vspace{3pt}{\small\hypersetup{urlcolor=white}\@author\par}
   \end{tcolorbox}}
@@ -5630,7 +5636,7 @@ y_j=\Re Y=x^s\e^{ax}\bigl(\tilde P_N(x)\cos bx+\tilde Q_N(x)\sin bx\bigr),
 В частности, если в слагаемом только косинус или только синус:
 \begin{center}
 \renewcommand{\arraystretch}{1.45}
-\newcommand{\methodhead}[1]{\textcolor{HSEdarkblue}{\small\sffamily\bfseries #1}}
+\newcommand{\methodhead}[1]{\textcolor{HSEdarkblue}{\small\lectureheadfont #1}}
 \begin{tabular}{@{}llll@{}}
 \methodhead{В слагаемом} & \methodhead{Решаем} & \methodhead{Ищем} & \methodhead{Берём}\\
 \noalign{\vskip 1pt{\color{HSEblue!35}\hrule height .4pt}\vskip 1pt}

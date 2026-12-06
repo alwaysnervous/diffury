@@ -518,11 +518,11 @@ y^{(n)}=f\bigl(x,y,y',\ldots,y^{(n-1)}\bigr)
 \end{tikzpicture}
 \end{center}
 
-\begin{remarkHSE}[Наклон касательной к интегральной кривой]
+\begin{remarkHSE}[Мощное свойство]
 Дифференциальное уравнение \eqref{eq:first-order} позволяет узнать наклон касательной к графику решения, даже \textbf{когда само решение \(\varphi(x)\) ещё не найдено}.
 \end{remarkHSE}
 
-\subsection{Поле направлений, изоклины и изолированные особые точки}
+\subsection{Поле направлений, изоклина и изолированная особая точка}
 
 \begin{definitionHSE}[Определение поля направлений]
 \textit{Полем направлений} уравнения \eqref{eq:first-order} называется множество всех отрезков касательных с угловым коэффициентом \(k=f(x,y)\), проведённых через точки области \(G\).
@@ -698,7 +698,7 @@ f(x,y)=k=\text{const}.
 \({\dd x}/{\dd y} = x/y\) не определена при \(y = 0\), но их объединение задаёт направление всюду,
 кроме \((0, 0)\). Поэтому \((0, 0)\) – изолированная особая точка.
 
-\subsection{Интегральные кривые и интегралы ОДУ. Общее решение и общий интеграл}
+\subsection{Интегральные кривые, общее решение и общий интеграл}
 
 \begin{definitionHSE}[Определение интегральной кривой]
 Кривая, имеющая в каждой точке направление касательной, определяемое расширенным полем направлений уравнения \eqref{eq:first-order}, называется \textit{интегральной кривой}.
@@ -724,7 +724,7 @@ y=\varphi(x,C),\qquad C\in E\subset\mathbb{R},
 
 Первое условие нужно для того, чтобы удостовериться в том, что мы не придумали лишних решений, а второе --- что мы никакие решения не потеряли.
 
-\begin{definitionHSE}[Общий интеграл]
+\begin{definitionHSE}[Общий интеграл уравнения]
 Соотношение
 \[
 \Phi(x,y,C)=0,\qquad C\in E\subset\mathbb{R},
@@ -735,8 +735,6 @@ y=\varphi(x,C),\qquad C\in E\subset\mathbb{R},
 \item для любой интегральной кривой уравнения \eqref{eq:first-order}, лежащей в \(D\), найдётся $\tilde{C}\in E$ такое, что уравнение \(\Phi(x,y,\tilde{C})=0\) задаёт эту интегральную кривую.
 \end{itemize}
 \end{definitionHSE}
-
-\noindent{\small\lectureheadfont\color{HSEorange!78!black}Спор о выборе множества}\par\nobreak
 
 Главное отличие \textit{общего интеграла} от \textit{общего решения} заключается в том, что он задаётся неявным уравнением, которое не всегда удаётся разрешить относительно \(y\).
 
@@ -874,7 +872,7 @@ y'=f(x,y)
 
 Геометрически это означает, что среди всех возможных интегральных кривых уравнения \eqref{eq:first-order} необходимо найти ту, которая проходит через заданную точку \(P_0=(x_0,y_0)\).
 
-\begin{theoremHSE}[Теорема Коши--Липшица]
+\begin{theoremHSE}[Коши--Липшица]
 Пусть \(f\) непрерывна в области \(D\subset\mathbb{R}^2\), а замкнутый прямоугольник
 \[
  \Pi=\{(x,y):|x-x_0|\le a,\ |y-y_0|\le b\},\qquad a,b>0,
@@ -1176,7 +1174,7 @@ y'=f(x,y)
 
 \subsection[Условия существования и единственности решения]{Условия существования и единственности решения}
 
-\begin{remarkHSE}[Условие Липшица при ограниченной производной по \(y\)]
+\begin{remarkHSE}[Достаточные условия Липшица]
 Если $\dfrac{\partial f}{\partial y}$ существует и \(\left|\dfrac{\partial f}{\partial y}(x,y)\right|\le L\) на $\Pi$, то \(f\) липшицева по \(y\) с той же константой.
 \begin{proof}
 По теореме Лагранжа, если $g\in C[a;b]\cap D(a;b)$, то
@@ -1199,11 +1197,11 @@ y'=f(x,y)
 \end{proof}
 \end{remarkHSE}
 
-\begin{remarkHSE}[Условие Липшица на компактном прямоугольнике]
+\begin{remarkHSE}[Непрерывной производной по \(y\) достаточно для условия Липшица.]
 В частности, если $\dfrac{\partial f}{\partial y}\in C(\Pi)$, то на компактном прямоугольнике эта производная ограничена (по теореме Вейерштрасса), а значит условие Липшица выполнено согласно первому замечанию.
 \end{remarkHSE}
 
-\begin{exampleHSE}[Липшицева функция без производной в нуле]
+\begin{exampleHSE}[Условие Липшица слабее дифференцируемости]
 Функция \(f(x,y)=|y|\) не дифференцируема по $y$ при $y=0$, но
 \begin{gather*}
 \bigl||y_1|-|y_2|\bigr|\le1\cdot|y_1-y_2|,
@@ -1214,7 +1212,7 @@ y'=f(x,y)
 \end{exampleHSE}
 
 % 14.09.2026, 11:43:28 — IMG_20261118_151054_719.jpg
-\begin{exampleHSE}[Неединственность решения при нарушении условия Липшица]
+\begin{exampleHSE}[Условие Липшица существенно для единственности]
 Для \(y'=3y^{2/3}\) частная производная по $y$ \textbf{не существует} при $y=0$. Имеются решения
 \[
 y=0,
@@ -1440,7 +1438,7 @@ y_3=3+3x+\frac{3x^2}{2!}+\frac{3x^3}{3!},
 \]
 и в общем виде
 \[
-y_n(x)=3\left(1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}\right).
+y_n(x)=3\left(1+x+\frac{x^2}{2!}+\ldots+\frac{x^n}{n!}\right).
 \]
 При $n\to\infty$ получаем
 \[
@@ -1451,7 +1449,7 @@ y(x)=3e^x.
 \section[Теорема Пеано и роль непрерывности правой части\examtag{вопрос~6}]{Теорема Пеано и роль непрерывности правой части}
 \examquestions{6}
 
-\begin{theoremHSE}[Теорема Пеано]
+\begin{theoremHSE}[Пеано]
 Пусть в задаче Коши \eqref{eq:cauchy} функция $f(x,y)$ непрерывна в области $D\subset\mathbb{R}^2$. Тогда через каждую точку $D$ проходит \textbf{хотя бы одно} решение. 
 
 Для фиксированной точки $(x_0,y_0)$ можно указать отрезок $J$, на котором решение существует.
@@ -1525,7 +1523,7 @@ y'=
 \((x_0,y_0)\in G\) решение задачи Коши существует и единственно.
 \end{proof}
 
-\section[Продолжение и предельное поведение решений\examtag{вопрос~8}]{Продолжение и предельное поведение решений}
+\section[Продолжение и предельное поведение решений\examtag{вопрос~8}]{Продолжение решения и предельное поведение}
 \examquestions{8}
 
 % 21.09.2026, 11:50:37 — IMG_20261118_154557_926.jpg
@@ -1601,7 +1599,7 @@ $f\in C(D)$ и выполнены условия единственности. �
 То есть при невозможности продолжения внутри такой неограниченной области возникает вертикальная асимптота.
 \end{theoremHSE}
 
-\section[Уравнения с разделяющимися переменными\examtag{вопрос~9}]{Уравнения с разделяющимися переменными}
+\section[Уравнения с разделяющимися переменными\examtag{вопрос~9}]{Уравнение с разделяющимися переменными}
 \examquestions{9}
 
 Рассмотрим задачу
@@ -1776,7 +1774,7 @@ x^2+y^2=C.
 % TODO: таблица изоклин и рисунок со страницы 20 исходника.
 \end{exampleHSE}
 
-\section[Уравнения с однородной правой частью\examtag{вопрос~10}]{Уравнения с однородной правой частью}
+\section[Уравнение с однородной правой частью\examtag{вопрос~10}]{Уравнение с однородной правой частью}
 \examquestions{10}
 
 Рассмотрим
@@ -1848,7 +1846,7 @@ y=u_1x
 \end{definitionHSE}
 
 % 21.09.2026, 11:29:41 — IMG_20261118_154558_056.jpg
-\section[Задача Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка\examtag{вопрос~11}]{Существование и единственность решения задачи Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка}
+\section[Задача Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка\examtag{вопрос~11}]{Существование и единственность решения уравнения \texorpdfstring{\(n\)}{n}-го порядка}
 \examquestions{11}
 
 Для уравнения, разрешённого относительно старшей производной, задача
@@ -1959,7 +1957,7 @@ x^i(t_0)=x_0^i,\qquad i=1,\ldots,n.
 \begin{definitionHSE}[Линейная система]
 Рассмотрим нормальную систему
 \begin{equation}
- \dot{x}^i=a_{i1}(t)x^1+\cdots+a_{in}(t)x^n+f^i(t),
+ \dot{x}^i=a_{i1}(t)x^1+\ldots+a_{in}(t)x^n+f^i(t),
  \qquad i=1,\ldots,n,
  \label{eq:linear-system-components}
 \end{equation}
@@ -1992,7 +1990,7 @@ x^i(t_0)=x_0^i,\qquad i=1,\ldots,n.
 $\dot{\vect{x}}=\vect{F}(t,\vect{x})$, где $\vect{F}(t,\vect{x})=A(t)\vect{x}+\vect{f}(t)$. Компоненты правой части
 \[
  F^i(t,x^1,\ldots,x^n)
- =a_{i1}(t)x^1+\cdots+a_{in}(t)x^n+f^i(t)
+ =a_{i1}(t)x^1+\ldots+a_{in}(t)x^n+f^i(t)
 \]
 непрерывны в области $G=(a,b)\times\R^n$. Непрерывны и производные
 \[
@@ -2016,7 +2014,7 @@ $\dot{\vect{x}}=\vect{F}(t,\vect{x})$, где $\vect{F}(t,\vect{x})=A(t)\vect{x}
 \textbf{линейной неоднородной системой} (ЛНС).
 \end{definitionHSE}
 
-\section[Линейная зависимость и вронскиан вектор-функций\examtag{вопрос~13}]{Линейная зависимость вектор-функций и их значений. Вронскиан}
+\section[Линейная зависимость и вронскиан\examtag{вопрос~13}]{Линейная зависимость вектор-функций, их значений и вронскиан}
 \examquestions{13}
 
 \begin{definitionHSE}[Линейная зависимость вектор-функций]
@@ -2026,7 +2024,7 @@ $\dot{\vect{x}}=\vect{F}(t,\vect{x})$, где $\vect{F}(t,\vect{x})=A(t)\vect{x}
 \]
 такие, что
 \[
-c_1\vect{x}_1(t)+\cdots+c_n\vect{x}_n(t)=\vect{0},
+c_1\vect{x}_1(t)+\ldots+c_n\vect{x}_n(t)=\vect{0},
 \qquad \forall t\in M.
 \]
 Если такого набора нет, система линейно независима.
@@ -2111,7 +2109,7 @@ W(t)=0\qquad \forall t\in M.
 
 Тогда общее решение имеет вид
 \[
-\vect{x}(t)=c_1\vect{x}_1(t)+\cdots+c_n\vect{x}_n(t),
+\vect{x}(t)=c_1\vect{x}_1(t)+\ldots+c_n\vect{x}_n(t),
 \quad c_i\in\R.
 \]
 Иначе говоря, решения ЛОС образуют линейное пространство
@@ -2182,7 +2180,7 @@ Y(t)=X(t)C,
 \]
 \end{theoremHSE}
 
-\section[Производная определителя и вронскиан ЛОС\examtag{вопрос~15}]{Дифференцирование определителя и формула Лиувилля--Остроградского для ЛОС}
+\section[Производная определителя и вронскиан ЛОС\examtag{вопрос~15}]{Дифференцирование определителя.\\Формула Лиувилля--Остроградского для ЛОС}
 \examquestions{15}
 
 \begin{lemmaHSE}[Дифференцирование определителя]
@@ -2198,7 +2196,7 @@ D'(t)=D_1(t)+\ldots+D_n(t),
 где \(S_n\) -- множество всех перестановок, а \(\sigma(i)\) -- индекс столбца для \(i\)-й строки.
 \[D'(t)=\sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\frac{\dd}{\dd t}\left(\prod_{i=1}^{n} x_{i, \sigma(i)}\right)\]
 Каждое слагаемое в этой сумме -- это произведение \(n\) функций, зависящих от \(t\). Чтобы взять производную от суммы, нужно взять производную от каждого слагаемого. А чтобы взять производную от произведения \(n\) функций, применяем правило произведения:
-\[(f_1 \cdot f_2 \cdots f_n)' = f_1' \cdot f_2 \cdots f_n + f_1 \cdot f_2' \cdots f_n + \cdots + f_1 \cdot f_2 \cdots f_n'\]
+\[(f_1 \cdot f_2 \cdots f_n)' = f_1' \cdot f_2 \cdots f_n + f_1 \cdot f_2' \cdots f_n + \ldots + f_1 \cdot f_2 \cdots f_n'\]
 \[D'(t) = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \left( \sum_{j=1}^n x'_{j,\sigma(j)} \prod_{\substack{i=1 \\ i \neq j}}^n x_{i,\sigma(i)} \right)\]
 Меняем порядок суммирования:
 \[D'(t) = \sum_{j=1}^{n} \left( \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) x'_{j,\sigma(j)} \prod_{\substack{i=1 \\ i \neq j}}^{n} x_{i,\sigma(i)} \right)= \sum_{j=1}^{n}D_j(t)=D_1(t)+\ldots+D_n(t)\]
@@ -2217,7 +2215,7 @@ W(t)=W(t_0)\exp\left(\int_{t_0}^{t}\tr A(\tau)\dd\tau\right),
 \begin{proof}
 По формуле дифференцирования определителя
 \[
-W'(t)=D_1+\cdots+D_n.
+W'(t)=D_1+\ldots+D_n.
 \]
 Cтолбцы фундаментальной матрицы являются решениями \(\dot{\vect{x}}=A(t)\vect{x}\).
 
@@ -2227,7 +2225,7 @@ Cтолбцы фундаментальной матрицы являются р�
 \[\dot{x}_{ij}(t)=\sum_{k=1}^na_{ik}(t)x_{kj}(t) = a_{i1}x_{1j} + a_{i2}x_{2j} + \ldots + a_{in}x_{nj}\]
 Это означает, что вся \(i\)-я строка в матрице \(D_i\) представляет собой линейную комбинацию всех строк исходной матрицы \(X(t)\):
 \begin{gather*}
-D_i=\det\begin{pmatrix}\ldots\\a_{i1}R_1+a_{i2}R_2+\ldots+a_{in}R_n\\\ldots\end{pmatrix}=\\= a_{i1} \det \begin{pmatrix} \dots \\ R_1 \\ \dots \end{pmatrix} + \cdots + a_{ii} \det \begin{pmatrix} \dots \\ R_i \\ \dots \end{pmatrix} + \cdots + a_{in} \det \begin{pmatrix} \dots \\ R_n \\ \dots \end{pmatrix}=a_{ii}(t)\,W(t),
+D_i=\det\begin{pmatrix}\ldots\\a_{i1}R_1+a_{i2}R_2+\ldots+a_{in}R_n\\\ldots\end{pmatrix}=\\= a_{i1} \det \begin{pmatrix} \dots \\ R_1 \\ \dots \end{pmatrix} + \ldots + a_{ii} \det \begin{pmatrix} \dots \\ R_i \\ \dots \end{pmatrix} + \ldots + a_{in} \det \begin{pmatrix} \dots \\ R_n \\ \dots \end{pmatrix}=a_{ii}(t)\,W(t),
 \end{gather*}
 где \(R_k\) -- это k-я строка матрицы \(X\).
 
@@ -2252,7 +2250,7 @@ W'(t)=\tr A(t)\,W(t).
 где \(X(t)\) --- фундаментальная матрица, а \(\vect{c}\) --- вектор-столбец из произвольных \underline{вещественных} констант.
 \end{theoremHSE}
 
-\begin{theoremHSE}[Связь общих решений ЛНС и соответствующей ЛОС]
+\begin{theoremHSE}[Связь общего решения ЛНС и ЛОС]
 Для ЛНС
 \[
 \dot{\vect{x}}=A(t)\vect{x}+\vect{f}(t)
@@ -2326,7 +2324,7 @@ X(t)\int_{t_0}^{t}X^{-1}(\tau)\vect{f}(\tau)\dd\tau.
 \begin{definitionHSE}[Линейное уравнение \(n\)-го порядка]
 Уравнение
 \begin{equation}
-y^{(n)}+a_{n-1}(t)y^{(n-1)}+\cdots+a_1(t)y'+a_0(t)y=f(t),
+y^{(n)}+a_{n-1}(t)y^{(n-1)}+\ldots+a_1(t)y'+a_0(t)y=f(t),
 \label{eq:linear-n}
 \end{equation}
 где \(y=y(t)\), \(t\in M\), \(M=\langle a;b\rangle\subset\R\) --- промежуток, а коэффициенты \(a_{n-1}(t),\ldots,a_0(t)\) и правая часть \(f(t)\) непрерывны на множестве \(\tilde{M}\subset\R\), то есть \(a_{n-1},\ldots,a_0,f\in C(\tilde{M})\), называется \textit{линейным уравнением} (ЛУ) порядка \(n\).
@@ -2355,7 +2353,7 @@ y^{(n)}+a_{n-1}(t)y^{(n-1)}+\cdots+a_1(t)y'+a_0(t)y=f(t),
 Решением ЛУ \eqref{eq:linear-n} на множестве \(M\) называется функция \(y=y(t)\in D^n(M)\) (то есть имеющая на \(M\) производные до порядка \(n\) включительно), которая обращает уравнение \eqref{eq:linear-n} в тождество на \(M\).
 \end{definitionHSE}
 
-\subsection{Сведение линейного уравнения \texorpdfstring{\(n\)}{n}-го порядка к системе первого порядка}
+\subsection{Переход от ЛУ к ЛС}
 
 Делаем замену
 \begin{equation}
@@ -2366,7 +2364,7 @@ x^1=y,\quad x^2=y',\quad\ldots,\quad x^n=y^{(n-1)}.
 
 Так как \(\dot x^n=y^{(n)}\), уравнение \eqref{eq:linear-n} записывается как
 \[
-\dot x^n+a_{n-1}(t)x^n+\cdots+a_1(t)x^2+a_0(t)x^1=f(t),
+\dot x^n+a_{n-1}(t)x^n+\ldots+a_1(t)x^2+a_0(t)x^1=f(t),
 \]
 а вместе с самой заменой получаем систему
 \begin{equation}
@@ -2375,7 +2373,7 @@ x^1=y,\quad x^2=y',\quad\ldots,\quad x^n=y^{(n-1)}.
 \dot x^2=x^3,\\
 \quad\vdots\\
 \dot x^{n-1}=x^n,\\
-\dot x^n=-a_0(t)x^1-a_1(t)x^2-\cdots-a_{n-1}(t)x^n+f(t)
+\dot x^n=-a_0(t)x^1-a_1(t)x^2-\ldots-a_{n-1}(t)x^n+f(t)
 \end{cases}
 \label{eq:linear-n-system}
 \end{equation}
@@ -2427,7 +2425,7 @@ A(t)=\begin{pmatrix}0&1\\2t&0\end{pmatrix},\qquad
 \vect{x}_j(t)=\begin{pmatrix}y_j(t)\\y_j'(t)\\\vdots\\y_j^{(n-1)}(t)\end{pmatrix}.
 \]
 
-\begin{lemmaHSE}[Соответствие решений и сохранение линейной зависимости]
+\begin{lemmaHSE}[О замене]
 При замене \eqref{eq:linear-n-subst}:
 \begin{enumerate}
 \item решения ЛУ \eqref{eq:linear-n} переходят в решения ЛС \eqref{eq:linear-n-system}, и наоборот;
@@ -2446,15 +2444,15 @@ x^2=\dot x^1,\quad x^3=\ddot x^1,\quad\ldots,\quad x^n=(x^1)^{(n-1)}.
 
 \textbf{2.} Пусть \(y_1,\ldots,y_k\) линейно зависимы на \(M\), то есть \(\exists(c_1,\ldots,c_k)\neq\vect{0}\):
 \[
-c_1y_1(t)+\cdots+c_ky_k(t)=0\qquad\forall t\in M.
+c_1y_1(t)+\ldots+c_ky_k(t)=0\qquad\forall t\in M.
 \]
 Дифференцируем это тождество \(n-1\) раз:
 \[
 \begin{cases}
-c_1y_1(t)+\cdots+c_ky_k(t)=0,\\
-c_1y_1'(t)+\cdots+c_ky_k'(t)=0,\\
+c_1y_1(t)+\ldots+c_ky_k(t)=0,\\
+c_1y_1'(t)+\ldots+c_ky_k'(t)=0,\\
 \quad\vdots\\
-c_1y_1^{(n-1)}(t)+\cdots+c_ky_k^{(n-1)}(t)=0
+c_1y_1^{(n-1)}(t)+\ldots+c_ky_k^{(n-1)}(t)=0
 \end{cases}
 \qquad\forall t\in M,
 \]
@@ -2466,13 +2464,13 @@ c_k\begin{pmatrix}y_k(t)\\y_k'(t)\\\vdots\\y_k^{(n-1)}(t)\end{pmatrix}=\vect{0}
 \]
 то есть
 \[
-c_1\vect{x}_1(t)+\cdots+c_k\vect{x}_k(t)=\vect{0}\qquad\forall t\in M,
+c_1\vect{x}_1(t)+\ldots+c_k\vect{x}_k(t)=\vect{0}\qquad\forall t\in M,
 \]
 и вектор-функции \(\vect{x}_1,\ldots,\vect{x}_k\) линейно зависимы на \(M\).
 
-Наоборот, пусть \(\vect{x}_1,\ldots,\vect{x}_k\) линейно зависимы на \(M\): \(\exists(c_1,\ldots,c_k)\neq\vect{0}\) такой, что \(c_1\vect{x}_1(t)+\cdots+c_k\vect{x}_k(t)=\vect{0}\) \(\forall t\in M\). Взяв первую строку этого векторного равенства, получаем
+Наоборот, пусть \(\vect{x}_1,\ldots,\vect{x}_k\) линейно зависимы на \(M\): \(\exists(c_1,\ldots,c_k)\neq\vect{0}\) такой, что \(c_1\vect{x}_1(t)+\ldots+c_k\vect{x}_k(t)=\vect{0}\) \(\forall t\in M\). Взяв первую строку этого векторного равенства, получаем
 \[
-c_1y_1(t)+\cdots+c_ky_k(t)=0\qquad\forall t\in M,
+c_1y_1(t)+\ldots+c_ky_k(t)=0\qquad\forall t\in M,
 \]
 то есть \(y_1,\ldots,y_k\) линейно зависимы на \(M\).
 \end{proof}
@@ -2481,7 +2479,7 @@ c_1y_1(t)+\cdots+c_ky_k(t)=0\qquad\forall t\in M,
 
 Рассмотрим ЛОУ
 \begin{equation}
-y^{(n)}+a_{n-1}(t)y^{(n-1)}+\cdots+a_1(t)y'+a_0(t)y=0,\qquad a_k(t)\in C(M).
+y^{(n)}+a_{n-1}(t)y^{(n-1)}+\ldots+a_1(t)y'+a_0(t)y=0,\qquad a_k(t)\in C(M).
 \label{eq:lou-n}
 \end{equation}
 
@@ -2492,7 +2490,7 @@ y^{(n)}+a_{n-1}(t)y^{(n-1)}+\cdots+a_1(t)y'+a_0(t)y=0,\qquad a_k(t)\in C(M).
 \begin{theoremHSE}[Об общем решении ЛОУ]
 Решения ЛОУ \eqref{eq:lou-n} порядка \(n\) образуют линейное пространство размерности \(n\). Базис в нём --- любая ФСР \(y_1,\ldots,y_n\). Общее решение имеет вид
 \[
-y=c_1y_1(t)+\cdots+c_ny_n(t),\qquad c_i\in\R\ \text{--- произвольные постоянные}.
+y=c_1y_1(t)+\ldots+c_ny_n(t),\qquad c_i\in\R\ \text{--- произвольные постоянные}.
 \]
 \end{theoremHSE}
 
@@ -2502,7 +2500,7 @@ y=c_1y_1(t)+\cdots+c_ny_n(t),\qquad c_i\in\R\ \text{--- произвольные
 Решения такой ЛОС образуют линейное пространство размерности \(n\): ФСР существует (например, решения задач Коши \(\vect{x}_j(t_0)=\vect{e}_j\), \(j=1,\ldots,n\)), и по теореме об общем решении ЛОС любая ФСР --- базис. Значит, то же верно и для решений ЛОУ.
 \end{proof}
 
-\subsection[Вронскиан скалярных функций и формула Лиувилля--Остроградского]{Вронскиан скалярных функций и формула Лиувилля--Остроградского}
+\subsection[Вронскиан функций и формула Лиувилля--Остроградского]{Вронскиан и его свойства}
 
 \begin{definitionHSE}[Вронскиан функций]
 Вронскианом \(n\) функций \(y_1(t),\ldots,y_n(t)\in D^{n-1}(M)\) называется
@@ -2541,7 +2539,7 @@ W_{\vect{x}_1,\ldots,\vect{x}_n}(t)=W_{y_1,\ldots,y_n}(t).
 \textbf{3.} По лемме о замене \(\vect{x}_1,\ldots,\vect{x}_n\) --- решения ЛОС \(\dot{\vect{x}}=A(t)\vect{x}\) с непрерывной на \(M\) матрицей \(A(t)\), причём \(W_{\vect{x}_1,\ldots,\vect{x}_n}(t_0)=W_{y_1,\ldots,y_n}(t_0)=0\). По лемме о вронскиане решений ЛОС они линейно зависимы на \(M\), а тогда по лемме о замене линейно зависимы и \(y_1,\ldots,y_n\). Равенство \(W\equiv0\) следует из пункта 1.
 \end{proof}
 
-\begin{remarkHSE}[Вронскиан \(k\) решений уравнения порядка \(n>k\)]
+\begin{remarkHSE}[Решений меньше, чем порядок уравнения]
 Пусть \(y_1,\ldots,y_k\) --- решения ЛОУ \eqref{eq:lou-n} \(n\)-го порядка с непрерывными коэффициентами, \(k<n\), и \(\exists t_0\in M:\ W_{y_1,\ldots,y_k}(t_0)=0\). Отсюда \textbf{не} следует, что \(y_1,\ldots,y_k\) линейно зависимы на \(M\): свойство 3 работает только для \(n\) решений, вронскиан которых совпадает с вронскианом решений ЛОС.
 \end{remarkHSE}
 
@@ -2603,7 +2601,7 @@ y_1^{(n)}&\cdots&y_n^{(n)}&y^{(n)}
 \begin{proof}
 Разложим определитель по последнему столбцу:
 \[
-W_{y_1,\ldots,y_n}(t)\,y^{(n)}+b_{n-1}(t)\,y^{(n-1)}+\cdots+b_0(t)\,y=0,
+W_{y_1,\ldots,y_n}(t)\,y^{(n)}+b_{n-1}(t)\,y^{(n-1)}+\ldots+b_0(t)\,y=0,
 \]
 где \(b_k(t)\) --- алгебраические дополнения элементов последнего столбца; они составлены из \(y_j^{(i)}\), \(i\leq n\).
 \begin{enumerate}
@@ -2642,7 +2640,7 @@ W_{y_1,y_2}(1)=\begin{vmatrix}1&1\\1&2\end{vmatrix}=1\neq0,
 Причина в том, что единственность решения задачи Коши действует только внутри одного промежутка: на разных кусках несвязного \(M\) решение можно выбирать независимо.
 \end{remarkHSE}
 
-\subsection[Понижение порядка ЛОУ]{Понижение порядка ЛОУ по известному нетривиальному решению}
+\subsection[Понижение порядка ЛОУ]{Понижение порядка ЛОУ при известном частном решении}
 
 \begin{theoremHSE}[Понижение порядка ЛОУ]
 Пусть известно частное решение \(y=y_1(t)\not\equiv0\) ЛОУ \eqref{eq:lou-n}. Замена \(y=y_1u\) приводит к линейному уравнению \(n\)-го порядка относительно \(u\), не содержащему самой функции \(u\). Поэтому замена \(u'=z\) понижает порядок на единицу.
@@ -2655,7 +2653,7 @@ W_{y_1,y_2}(1)=\begin{vmatrix}1&1\\1&2\end{vmatrix}=1\neq0,
 \]
 Подставим \(y=y_1u\) в левую часть \eqref{eq:lou-n} и соберём слагаемые с \(m=0\), то есть содержащие саму \(u\) без производных:
 \[
-u\cdot\bigl(y_1^{(n)}+a_{n-1}(t)y_1^{(n-1)}+\cdots+a_0(t)y_1\bigr)=0,
+u\cdot\bigl(y_1^{(n)}+a_{n-1}(t)y_1^{(n-1)}+\ldots+a_0(t)y_1\bigr)=0,
 \]
 так как \(y_1\) --- решение. Остальные слагаемые содержат только \(u',\ldots,u^{(n)}\); коэффициент при \(u^{(n)}\) равен \(y_1\). Поэтому на промежутках, где \(y_1(t)\neq0\), после замены \(u'=z\) получаем ЛОУ \((n-1)\)-го порядка относительно \(z\).
 \end{proof}
@@ -2665,7 +2663,7 @@ u\cdot\bigl(y_1^{(n)}+a_{n-1}(t)y_1^{(n-1)}+\cdots+a_0(t)y_1\bigr)=0,
 
 Пусть \(y_1,\ldots,y_n\) --- ФСР ЛОУ, соответствующего ЛНУ \eqref{eq:linear-n}, то есть общее решение ЛОУ
 \[
-y_{\text{о.о.}}=c_1y_1(t)+\cdots+c_ny_n(t).
+y_{\text{о.о.}}=c_1y_1(t)+\ldots+c_ny_n(t).
 \]
 При переходе к системе \eqref{eq:linear-n-system} ФСР ЛОУ переходит в ФСР соответствующей ЛОС, и её фундаментальная матрица --- это матрица Вронского:
 \[
@@ -2688,24 +2686,24 @@ y_1^{(n-1)}&\cdots&y_n^{(n-1)}
 \begin{theoremHSE}[Вариация постоянных для ЛНУ]
 Решение ЛНУ ищем в виде
 \[
-y(t)=c_1(t)y_1(t)+\cdots+c_n(t)y_n(t).
+y(t)=c_1(t)y_1(t)+\ldots+c_n(t)y_n(t).
 \]
 \begin{enumerate}
 \item Находим \(\dot c_1(t),\ldots,\dot c_n(t)\) из системы
 \[
 \begin{cases}
-y_1\dot c_1(t)+\cdots+y_n\dot c_n(t)=0,\\
-y_1'\dot c_1(t)+\cdots+y_n'\dot c_n(t)=0,\\
+y_1\dot c_1(t)+\ldots+y_n\dot c_n(t)=0,\\
+y_1'\dot c_1(t)+\ldots+y_n'\dot c_n(t)=0,\\
 \qquad\vdots\\
-y_1^{(n-2)}\dot c_1(t)+\cdots+y_n^{(n-2)}\dot c_n(t)=0,\\
-y_1^{(n-1)}\dot c_1(t)+\cdots+y_n^{(n-1)}\dot c_n(t)=f(t).
+y_1^{(n-2)}\dot c_1(t)+\ldots+y_n^{(n-2)}\dot c_n(t)=0,\\
+y_1^{(n-1)}\dot c_1(t)+\ldots+y_n^{(n-1)}\dot c_n(t)=f(t).
 \end{cases}
 \]
 Её определитель --- вронскиан \(W_{y_1,\ldots,y_n}(t)\neq0\) на \(M\), поэтому решение единственно (например, по формулам Крамера).
 \item Интегрированием находим \(c_1(t),\ldots,c_n(t)\), каждую с точностью до своей произвольной постоянной \(\tilde c_i\).
 \item Итак, общее решение ЛНУ:
 \[
-y(t)=c_1(t)y_1(t)+\cdots+c_n(t)y_n(t).
+y(t)=c_1(t)y_1(t)+\ldots+c_n(t)y_n(t).
 \]
 \end{enumerate}
 \end{theoremHSE}
@@ -2775,7 +2773,7 @@ y=\tilde c_1\cos2t+\tilde c_2\sin2t-\frac t2\cos2t+\frac12\sin2t\,\ln|\cos t|,
 
 Здесь неизвестная функция \(y=y(x)\). Рассмотрим уравнение
 \begin{equation}
-a_ny^{(n)}+a_{n-1}y^{(n-1)}+\cdots+a_1y'+a_0y=0,
+a_ny^{(n)}+a_{n-1}y^{(n-1)}+\ldots+a_1y'+a_0y=0,
 \qquad a_n\neq0,\quad a_i=\mathrm{const}\in\R,
 \label{eq:lou-const}
 \end{equation}
@@ -2791,20 +2789,20 @@ Dy=y',\qquad D^2y=y'',\qquad\ldots,\qquad D^ky=y^{(k)}.
 \]
 Тогда \eqref{eq:lou-const} переписывается в виде
 \[
-a_nD^ny+a_{n-1}D^{n-1}y+\cdots+a_1Dy+a_0y=0,
+a_nD^ny+a_{n-1}D^{n-1}y+\ldots+a_1Dy+a_0y=0,
 \qquad
-\underbrace{\bigl(a_nD^n+a_{n-1}D^{n-1}+\cdots+a_1D+a_0\bigr)}_{L(D)}y=0,
+\underbrace{\bigl(a_nD^n+a_{n-1}D^{n-1}+\ldots+a_1D+a_0\bigr)}_{L(D)}y=0,
 \]
 где
 \[
-L(D)=a_nD^n+a_{n-1}D^{n-1}+\cdots+a_1D+a_0
+L(D)=a_nD^n+a_{n-1}D^{n-1}+\ldots+a_1D+a_0
 \]
 --- многочлен от оператора \(D\) (свободный член \(a_0\) понимается как \(a_0I\), \(I=\mathrm{id}\) --- тождественный оператор).
 
 \begin{definitionHSE}[Характеристический многочлен]
 Многочлен
 \[
-L(\lambda)=a_n\lambda^n+\cdots+a_1\lambda+a_0
+L(\lambda)=a_n\lambda^n+\ldots+a_1\lambda+a_0
 \]
 называется \textit{характеристическим многочленом} ЛОУ \eqref{eq:lou-const}, а уравнение \(L(\lambda)=0\) --- его \textit{характеристическим уравнением} (\(\deg L(\lambda)=n\)).
 \end{definitionHSE}
@@ -2840,14 +2838,14 @@ L(D)(\alpha y_1)=\alpha L(D)y_1.
 \begin{proof}
 Применим \(L(D)\) к \(\e^{\lambda x}\). Так как \(D\e^{\lambda x}=\lambda\e^{\lambda x}\) и \(D^k\e^{\lambda x}=\lambda^k\e^{\lambda x}\),
 \[
-L(D)\e^{\lambda x}=\bigl(a_nD^n+\cdots+a_0\bigr)\e^{\lambda x}
-=a_n\lambda^n\e^{\lambda x}+\cdots+a_1\lambda\e^{\lambda x}+a_0\e^{\lambda x}
-=\underbrace{\bigl(a_n\lambda^n+\cdots+a_1\lambda+a_0\bigr)}_{L(\lambda)}\e^{\lambda x}.
+L(D)\e^{\lambda x}=\bigl(a_nD^n+\ldots+a_0\bigr)\e^{\lambda x}
+=a_n\lambda^n\e^{\lambda x}+\ldots+a_1\lambda\e^{\lambda x}+a_0\e^{\lambda x}
+=\underbrace{\bigl(a_n\lambda^n+\ldots+a_1\lambda+a_0\bigr)}_{L(\lambda)}\e^{\lambda x}.
 \]
 Итак, \(L(D)\e^{\lambda x}=L(\lambda)\e^{\lambda x}=0\iff L(\lambda)=0\), поскольку \(\e^{\lambda x}\neq0\).
 \end{proof}
 
-\subsection[Некратные корни характеристического многочлена]{Общее решение ЛОУ в случае некратных корней характеристического многочлена}
+\subsection[Некратные корни характеристического многочлена]{Решение ЛОУ в случае некратных корней характеристического многочлена}
 \label{sec:roots-simple}
 
 \begin{theoremHSE}[Об общем решении ЛОУ в случае некратных корней]
@@ -2858,7 +2856,7 @@ L(D)\e^{\lambda x}=\bigl(a_nD^n+\cdots+a_0\bigr)\e^{\lambda x}
 \end{equation}
 а общее решение ЛОУ \eqref{eq:lou-const}
 \begin{equation}
-y=c_1\e^{\lambda_1x}+\cdots+c_n\e^{\lambda_nx},\qquad x\in\R.
+y=c_1\e^{\lambda_1x}+\ldots+c_n\e^{\lambda_nx},\qquad x\in\R.
 \label{eq:gen-simple}
 \end{equation}
 \end{theoremHSE}
@@ -2908,7 +2906,7 @@ W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(0)=
 своим комплексно-сопряжённым вектором. Пусть векторы линейно независимы
 над \(\mathbb C\). Тогда линейная комбинация
 \[
- C_1\vect u_1+\cdots+C_m\vect u_m,\qquad C_1,\ldots,C_m\in\mathbb C,
+ C_1\vect u_1+\ldots+C_m\vect u_m,\qquad C_1,\ldots,C_m\in\mathbb C,
 \]
 принадлежит \(\R^n\) тогда и только тогда, когда коэффициенты при
 вещественных векторах вещественны, а коэффициенты при попарно сопряжённых
@@ -2945,7 +2943,7 @@ W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(0)=
  \e^{\lambda x}=\e^{ax}(\cos bx+i\sin bx).
 \]
 У ЛОУ с постоянными вещественными коэффициентами характеристический
-многочлен \(a_n\lambda^n+\cdots+a_1\lambda+a_0\) также имеет
+многочлен \(a_n\lambda^n+\ldots+a_1\lambda+a_0\) также имеет
 вещественные коэффициенты. Вместе с корнем \(\lambda\) он имеет корень
 \(\overline\lambda\) той же кратности.
 
@@ -3007,7 +3005,7 @@ W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(0)=
 \]
 Обе вещественные постоянные произвольны.
 
-\section[Кратные корни характеристического многочлена\examtag{вопрос~20}]{Общее решение ЛОУ в случае кратных корней характеристического многочлена}
+\section[Кратные корни характеристического многочлена\examtag{вопрос~20}]{Решение ЛОУ в случае кратных корней характеристического многочлена}
 \label{sec:roots-multiple}
 \examquestions{20}
 
@@ -3079,7 +3077,7 @@ L(D)\bigl(\e^{\lambda x}P(x)\bigr)=\e^{\lambda x}\tilde P(x),\quad\deg\tilde P=k
 \begin{proof}
 По формуле смещения \(L(D)\bigl(\e^{\lambda x}P(x)\bigr)=\e^{\lambda x}L(D+\lambda)P(x)\). Разложим \(L(D+\lambda)\) по степеням \(D\):
 \[
-L(D+\lambda)=b_nD^n+\cdots+b_1D+b_0\Rightarrow b_0=L(\lambda).
+L(D+\lambda)=b_nD^n+\ldots+b_1D+b_0\Rightarrow b_0=L(\lambda).
 \]
 Лямбда никуда не исчезает --- она «прячется» внутри коэффициентов.
 
@@ -3088,26 +3086,26 @@ L(D+\lambda)=b_nD^n+\cdots+b_1D+b_0\Rightarrow b_0=L(\lambda).
 
 \subsection{Общее решение ЛОУ}
 \begin{theoremHSE}[Об общем решении ЛОУ в случае кратных корней]
-Пусть \(\lambda_1,\ldots,\lambda_m\) --- корни характеристического уравнения ЛОУ \eqref{eq:lou-const} порядка \(n\) кратностей \(k_1,\ldots,k_m\) соответственно, \(\lambda_i\neq\lambda_j\) при \(i\neq j\) (\(k_1+\cdots+k_m=n\)). Тогда функции
+Пусть \(\lambda_1,\ldots,\lambda_m\) --- корни характеристического уравнения ЛОУ \eqref{eq:lou-const} порядка \(n\) кратностей \(k_1,\ldots,k_m\) соответственно, \(\lambda_i\neq\lambda_j\) при \(i\neq j\) (\(k_1+\ldots+k_m=n\)). Тогда функции
 \begin{equation}
 \begin{aligned}
 \lambda_1&:\quad y_1=\e^{\lambda_1x},\quad y_2=x\e^{\lambda_1x},\quad\ldots,\quad y_{k_1}=x^{k_1-1}\e^{\lambda_1x},\\
 \lambda_2&:\quad y_{k_1+1}=\e^{\lambda_2x},\quad y_{k_1+2}=x\e^{\lambda_2x},\quad\ldots,\quad y_{k_1+k_2}=x^{k_2-1}\e^{\lambda_2x},\\
 &\quad\ \vdots\\
-\lambda_m&:\quad y_{k_1+\cdots+k_{m-1}+1}=\e^{\lambda_mx},\quad\ldots,\quad y_{k_1+\cdots+k_m}=y_n=x^{k_m-1}\e^{\lambda_mx}
+\lambda_m&:\quad y_{k_1+\ldots+k_{m-1}+1}=\e^{\lambda_mx},\quad\ldots,\quad y_{k_1+\ldots+k_m}=y_n=x^{k_m-1}\e^{\lambda_mx}
 \end{aligned}
 \label{eq:fsr-multiple}
 \end{equation}
 (корню \(\lambda_j\) соответствуют \(k_j\) функций) образуют ФСР ЛОУ \eqref{eq:lou-const}; все они определены \(\forall x\in\R\). Общее решение имеет вид
 \[
-y=c_1y_1+\cdots+c_ny_n,\quad x\in\R,
+y=c_1y_1+\ldots+c_ny_n,\quad x\in\R,
 \]
 где \(c_1,\ldots,c_n\) --- произвольные постоянные.
 \end{theoremHSE}
 
 \begin{proof}
 \begin{enumerate}[start=0]
-\item Функций ровно \(k_1+\cdots+k_m=n\).
+\item Функций ровно \(k_1+\ldots+k_m=n\).
 
 \item Докажем, что каждая функция \(y_l\) --- решение. Пусть \(\lambda\) --- корень многочлена \(L(\lambda)\) кратности \(k\). Покажем, что
 \[
@@ -3128,22 +3126,22 @@ L(D)\bigl(x^r\e^{\lambda x}\bigr)=\e^{\lambda x}L(D+\lambda)x^r
 
 \item Докажем, что \(y_1,\ldots,y_n\) линейно независимы на \(\R\). От противного: пусть найдётся набор постоянных \((c_1,\ldots,c_n)\neq\vect{0}\), для которого
 \[
-c_1y_1(x)+\cdots+c_ny_n(x)=0\quad\forall x\in\R,
+c_1y_1(x)+\ldots+c_ny_n(x)=0\quad\forall x\in\R,
 \]
 то есть
 \[
-c_1\e^{\lambda_1x}+c_2x\e^{\lambda_1x}+\cdots+c_nx^{k_m-1}\e^{\lambda_mx}=0.
+c_1\e^{\lambda_1x}+c_2x\e^{\lambda_1x}+\ldots+c_nx^{k_m-1}\e^{\lambda_mx}=0.
 \]
 Сгруппируем слагаемые по экспонентам:
 \begin{equation}
-\e^{\lambda_1x}P_1(x)+\cdots+\e^{\lambda_mx}P_m(x)=0\quad\forall x\in\R,\qquad\text{где }\deg P_j(x)\le k_j-1.
+\e^{\lambda_1x}P_1(x)+\ldots+\e^{\lambda_mx}P_m(x)=0\quad\forall x\in\R,\qquad\text{где }\deg P_j(x)\le k_j-1.
 \label{eq:li-quasi}
 \end{equation}
 Например, при \(\lambda_1=1\) кратности \(3\) и \(\lambda_2=7\) кратности \(2\) равенство \eqref{eq:li-quasi} имеет вид
 \[
 (c_1x^2+c_2x+c_3)\e^{x}+(c_4x+c_5)\e^{7x}=0\quad\forall x\in\R,
 \]
-и нужно доказать, что \(c_1=c_2=\cdots=c_5=0\).
+и нужно доказать, что \(c_1=c_2=\ldots=c_5=0\).
 
 Так как \((c_1,\ldots,c_n)\neq\vect{0}\), то хотя бы один из многочленов \(P_j\) ненулевой. Без ограничения общности это \(P_1\): \(P_1(x)\not\equiv0\).
 
@@ -3157,21 +3155,21 @@ D\bigl(\e^{\lambda x}P(x)\bigr)=\e^{\lambda x}(D+\lambda)P(x)=\e^{\lambda x}\big
 
 Делим \eqref{eq:li-quasi} на \(\e^{\lambda_mx}\neq0\):
 \begin{equation}
-\e^{(\lambda_1-\lambda_m)x}P_1(x)+\cdots+\e^{(\lambda_{m-1}-\lambda_m)x}P_{m-1}(x)+P_m(x)=0.
+\e^{(\lambda_1-\lambda_m)x}P_1(x)+\ldots+\e^{(\lambda_{m-1}-\lambda_m)x}P_{m-1}(x)+P_m(x)=0.
 \label{eq:li-quasi-div}
 \end{equation}
 Дифференцируем \eqref{eq:li-quasi-div} \(k_m\) раз. Слагаемое \(P_m\) исчезнет, так как \(\deg P_m\le k_m-1\). В остальных слагаемых \(\lambda_j-\lambda_m\neq0\), поэтому степени многочленов сохраняются:
 \[
-\e^{(\lambda_1-\lambda_m)x}\tilde P_1(x)+\cdots+\e^{(\lambda_{m-1}-\lambda_m)x}\tilde P_{m-1}(x)=0\quad\forall x\in\R,
+\e^{(\lambda_1-\lambda_m)x}\tilde P_1(x)+\ldots+\e^{(\lambda_{m-1}-\lambda_m)x}\tilde P_{m-1}(x)=0\quad\forall x\in\R,
 \qquad\deg\tilde P_j=\deg P_j\le k_j-1.
 \]
 Делим на \(\e^{(\lambda_{m-1}-\lambda_m)x}\). Показатель в первом слагаемом станет \(\lambda_1-\lambda_m-\lambda_{m-1}+\lambda_m=\lambda_1-\lambda_{m-1}\):
 \[
-\e^{(\lambda_1-\lambda_{m-1})x}\tilde P_1(x)+\cdots+\tilde P_{m-1}(x)=0.
+\e^{(\lambda_1-\lambda_{m-1})x}\tilde P_1(x)+\ldots+\tilde P_{m-1}(x)=0.
 \]
 Это равенство того же вида, но с \(m-1\) слагаемым. Дифференцируем его \(k_{m-1}\) раз, и так далее.
 
-Продифференцировав в сумме \(k_m+k_{m-1}+\cdots+k_3\) раз и сокращая каждый раз на экспоненту, получим
+Продифференцировав в сумме \(k_m+k_{m-1}+\ldots+k_3\) раз и сокращая каждый раз на экспоненту, получим
 \[
 \e^{(\lambda_1-\lambda_2)x}\hat P_1(x)+\hat P_2(x)=0.
 \]
@@ -3181,7 +3179,7 @@ D\bigl(\e^{\lambda x}P(x)\bigr)=\e^{\lambda x}(D+\lambda)P(x)=\e^{\lambda x}\big
 \]
 Это противоречит тому, что \(P_1(x)\not\equiv0\): на каждом шаге степень многочлена при первой экспоненте сохранялась, \(\deg\check P_1=\deg P_1\). (При \(m=1\) (одном корне \(\lambda_1\) определённой кратности) противоречие сразу: \(\e^{\lambda_1x}P_1(x)=0\Rightarrow P_1\equiv0\).)
 
-Значит, \(c_1=\cdots=c_n=0\), и функции \eqref{eq:fsr-multiple} линейно независимы на \(\R\).
+Значит, \(c_1=\ldots=c_n=0\), и функции \eqref{eq:fsr-multiple} линейно независимы на \(\R\).
 \end{enumerate}
 Итак, \eqref{eq:fsr-multiple} --- ФСР, и по теореме об общем решении ЛОУ получаем формулу общего решения.
 \end{proof}
@@ -3189,7 +3187,7 @@ D\bigl(\e^{\lambda x}P(x)\bigr)=\e^{\lambda x}(D+\lambda)P(x)=\e^{\lambda x}\big
 \begin{remarkHSE}[Сгруппированная запись и комплексные корни]
 Сгруппировав слагаемые по корням, общее решение можно записать как
 \[
-y=P_{k_1-1}(x)\e^{\lambda_1x}+\cdots+P_{k_m-1}(x)\e^{\lambda_mx},
+y=P_{k_1-1}(x)\e^{\lambda_1x}+\ldots+P_{k_m-1}(x)\e^{\lambda_mx},
 \]
 где \(P_{k_j-1}\) --- произвольный многочлен степени не выше \(k_j-1\).
 
@@ -3205,7 +3203,7 @@ y=P_{k_1-1}(x)\e^{\lambda_1x}+\cdots+P_{k_m-1}(x)\e^{\lambda_mx},
  =x\e^{ax}(\widetilde C_1\cos bx+\widetilde C_2\sin bx).
 \]
 
-\section[Квазимногочлены в правой части ЛНУ\examtag{вопрос~21}]{ЛНУ с постоянными коэффициентами и правой частью в виде квазимногочлена}
+\section[ЛНУ и квазимногочлен\examtag{вопрос~21}]{ЛНУ с правой частью в виде квазимногочлена}
 \label{sec:quasi}
 \examquestions{21}
 
@@ -3229,7 +3227,7 @@ P(x)\e^{ax}\sin bx.
 
 Запишем ЛНУ \eqref{eq:linear-n} кратко: \(L(D)y=f\), где
 \[
-L(D)=D^n+a_{n-1}(t)D^{n-1}+\cdots+a_1(t)D+a_0(t),\quad D=\frac{\dd}{\dd t}.
+L(D)=D^n+a_{n-1}(t)D^{n-1}+\ldots+a_1(t)D+a_0(t),\quad D=\frac{\dd}{\dd t}.
 \]
 Причём \(L(D)\) --- линейный оператор: \(L(D)(y_1+y_2)=L(D)y_1+L(D)y_2\), \(L(D)(\alpha y)=\alpha L(D)y\).
 
@@ -3323,7 +3321,7 @@ L(D+\mu)=D^sM(D+\mu)=M(D+\mu)D^s.
 M(D+\mu)D^s\bigl(b_Nx^{N+s}+x^sQ_{N-1}(x)\bigr)=a_Nx^N+P_{N-1}(x).
 \label{eq:quasi-poly-eq}
 \end{equation}
-Левая часть --- многочлен степени не выше \(N\): \(D^s\) понижает степень \(N+s\) до \(N\), а \(M(D+\mu)=M(\mu)+c_1D+c_2D^2+\cdots\) степень не повышает.
+Левая часть --- многочлен степени не выше \(N\): \(D^s\) понижает степень \(N+s\) до \(N\), а \(M(D+\mu)=M(\mu)+c_1D+c_2D^2+\ldots\) степень не повышает.
 
 Приравняем коэффициенты при \(x^N\). Слева \(x^N\) даёт только слагаемое \(b_Nx^{N+s}\):
 \[
@@ -3362,7 +3360,7 @@ y^{(n)}+a_{n-1}(x)y^{(n-1)}+\ldots+a_1(x)y'+a_0(x)y=f(x),
 \begin{definitionHSE}[Ядро Коши]
 Функция
 \begin{equation}
-K(x,s)=c_1(s)y_1(x)+\cdots+c_n(s)y_n(x),\qquad x,s\in(\alpha;\beta),
+K(x,s)=c_1(s)y_1(x)+\ldots+c_n(s)y_n(x),\qquad x,s\in(\alpha;\beta),
 \label{eq:cauchy-kernel}
 \end{equation}
 коэффициенты которой выбраны так, что
@@ -3430,8 +3428,8 @@ Y^{(n)}(x)=\int_\gamma^x K^{(n)}_x(x,s)f(s)\dd s+\underbrace{K^{(n-1)}_x(x,x)}_{
 \end{gather*}
 Подставим в левую часть \eqref{eq:lnu-cauchy}. Коэффициенты \(a_i(x)\) не зависят от \(s\), поэтому их можно внести под интеграл (аргументы \((x,s)\) у \(K\) опущены):
 \begin{gather*}
-Y^{(n)}+a_{n-1}(x)Y^{(n-1)}+\cdots+a_1(x)Y'+a_0(x)Y=\\
-=\int_\gamma^x\Bigl(K^{(n)}_x+a_{n-1}(x)K^{(n-1)}_x+\cdots+a_1(x)K'_x+a_0(x)K\Bigr)f(s)\dd s+f(x)=\\
+Y^{(n)}+a_{n-1}(x)Y^{(n-1)}+\ldots+a_1(x)Y'+a_0(x)Y=\\
+=\int_\gamma^x\Bigl(K^{(n)}_x+a_{n-1}(x)K^{(n-1)}_x+\ldots+a_1(x)K'_x+a_0(x)K\Bigr)f(s)\dd s+f(x)=\\
 =\int_\gamma^x\underbrace{\bigl(L(D)K(x,s)\bigr)}_{=0}f(s)\dd s+f(x)=f(x),
 \end{gather*}
 где \(L(D)=D^n+a_{n-1}(x)D^{n-1}+\ldots+a_1(x)D+a_0(x)\), \(D={\dd}/{\dd x}\). Здесь \(L(D)K(x,s)=0\), так как при каждом фиксированном \(s\) функция \(K(x,s)\) --- линейная комбинация решений однородного уравнения, значит, сама является его решением ЛОУ.
@@ -3481,13 +3479,13 @@ y_{\text{ч.н.}}=-\frac x2\cos2x+\frac12\sin2x\,\ln\cos x+\frac14\sin2x.
 \end{exampleHSE}
 
 \begin{theoremHSE}[Ядро Коши при постоянных коэффициентах]
-Пусть коэффициенты ЛНУ постоянны: \(L(D)=D^n+a_{n-1}D^{n-1}+\cdots+a_1D+a_0\), \(a_i=\mathrm{const}\). Тогда
+Пусть коэффициенты ЛНУ постоянны: \(L(D)=D^n+a_{n-1}D^{n-1}+\ldots+a_1D+a_0\), \(a_i=\mathrm{const}\). Тогда
 \[
 K(x,s)=k(x-s),
 \]
 где \(k(t)\) --- решение ЛОУ \(L(D)k=0\) с начальными условиями
 \[
-k(0)=k'(0)=\cdots=k^{(n-2)}(0)=0,\qquad k^{(n-1)}(0)=1,
+k(0)=k'(0)=\ldots=k^{(n-2)}(0)=0,\qquad k^{(n-1)}(0)=1,
 \]
 и частное решение ЛНУ имеет вид
 \[
@@ -3498,7 +3496,7 @@ Y(x)=\int_\gamma^x k(x-s)f(s)\dd s.
 \begin{proof}
 Зафиксируем \(s\) и рассмотрим \(u(x)=k(x-s)\). Обозначим \(t=x-s\). Так как \(\frac{\dd t}{\dd x}=1\), то \(u^{(j)}(x)=k^{(j)}(t)\), и, поскольку коэффициенты постоянны,
 \[
-L(D)u(x)=k^{(n)}(t)+a_{n-1}k^{(n-1)}(t)+\cdots+a_1k'(t)+a_0k(t)=0,
+L(D)u(x)=k^{(n)}(t)+a_{n-1}k^{(n-1)}(t)+\ldots+a_1k'(t)+a_0k(t)=0,
 \]
 так как \(k\) --- решение ЛОУ при всех \(t\). Значит, \(u\) --- решение ЛОУ. При \(x=s\) получаем \(u^{(j)}(s)=k^{(j)}(0)\), то есть \(u\) удовлетворяет тем же условиям \eqref{eq:cauchy-kernel-cond}, что и \(K(x,s)\). По единственности решения задачи Коши \(K(x,s)=u(x)=k(x-s)\).
 \end{proof}
@@ -3544,7 +3542,7 @@ $a_{ij}\in\R$ при $i,j=1,\ldots,n$,
 а $f^i\in C(M)$ на промежутке $M\subset\R$.
 
 % § 1 главы 5 на доске.
-\subsection{Построение решений ЛОС по собственным векторам}
+\subsection{ЛОС с постоянными коэффициентами}
 
 \begin{equation}
  \dot{\vect{x}}=A\vect{x}.
@@ -3553,7 +3551,7 @@ $a_{ij}\in\R$ при $i,j=1,\ldots,n$,
 Если найдена вещественная ФСР $\{\vect{x}_1,\ldots,\vect{x}_n\}$
 системы \eqref{eq:board-los-const}, то её общее вещественное решение имеет вид
 \[
- \vect{x}=C_1\vect{x}_1+\cdots+C_n\vect{x}_n,\qquad
+ \vect{x}=C_1\vect{x}_1+\ldots+C_n\vect{x}_n,\qquad
  C_1,\ldots,C_n\in\R.
 \]
 
@@ -3704,7 +3702,7 @@ $k$ линейно независимых собственных векторо�
 Вектор $\vect h_1$ собственный, а $\vect h_2,\ldots,\vect h_m$ присоединённые.
 Под действием $A-\lambda E$ векторы переходят друг в друга в следующем порядке:
 \[
- \vect h_m\longmapsto\vect h_{m-1}\longmapsto\cdots
+ \vect h_m\longmapsto\vect h_{m-1}\longmapsto\ldots
  \longmapsto\vect h_2\longmapsto\vect h_1\longmapsto0.
 \]
 \end{definitionHSE}
@@ -3721,7 +3719,7 @@ $k$ линейно независимых собственных векторо�
 
 % На левом краю кадра 692 виден конец вычисления. Здесь дано краткое обоснование.
 Векторы одной серии линейно независимы. В самом деле, если в соотношении
-\(c_1\vect h_1+\cdots+c_r\vect h_r=0\) последний коэффициент \(c_r\ne0\),
+\(c_1\vect h_1+\ldots+c_r\vect h_r=0\) последний коэффициент \(c_r\ne0\),
 то после применения \((A-\lambda E)^{r-1}\) останется \(c_r\vect h_1=0\),
 что противоречит условию \(\vect h_1\ne0\).
 
@@ -3740,7 +3738,7 @@ $k$ линейно независимых собственных векторо�
  &\ \vdots\\
  \vect x_m(t)&=\e^{\lambda t}\left(
  \frac{t^{m-1}}{(m-1)!}\vect h_1+\frac{t^{m-2}}{(m-2)!}\vect h_2
- +\cdots+\vect h_m\right)
+ +\ldots+\vect h_m\right)
 \end{aligned}
 \]
 % 12:12:02 — IMG_20261116_205543_796
@@ -3758,11 +3756,11 @@ $k$ линейно независимых собственных векторо�
 \begin{aligned}
  \dot{\vect x}_p
  &=\frac{\dd}{\dd t}\left[\e^{\lambda t}
- \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\cdots+t\vect h_{p-1}+\vect h_p\right)\right]\\
+ \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\ldots+t\vect h_{p-1}+\vect h_p\right)\right]\\
  &=\lambda\e^{\lambda t}
- \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\cdots+t\vect h_{p-1}+\vect h_p\right)\\
+ \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\ldots+t\vect h_{p-1}+\vect h_p\right)\\
  &\quad+\e^{\lambda t}
- \left(\frac{t^{p-2}}{(p-2)!}\vect h_1+\cdots+\vect h_{p-1}\right)
+ \left(\frac{t^{p-2}}{(p-2)!}\vect h_1+\ldots+\vect h_{p-1}\right)
  =\lambda\vect x_p+\vect x_{p-1}.
 \end{aligned}
 \]
@@ -3772,9 +3770,9 @@ $k$ линейно независимых собственных векторо�
 \begin{aligned}
  A\vect x_p
  &= A\left[\e^{\lambda t}
- \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\cdots+t\vect h_{p-1}+\vect h_p\right)\right]\\
+ \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\ldots+t\vect h_{p-1}+\vect h_p\right)\right]\\
  &=\e^{\lambda t}
- \left(\frac{t^{p-1}}{(p-1)!}A\vect h_1+\cdots+tA\vect h_{p-1}+A\vect h_p\right).
+ \left(\frac{t^{p-1}}{(p-1)!}A\vect h_1+\ldots+tA\vect h_{p-1}+A\vect h_p\right).
 \end{aligned}
 \]
 Подставим $A\vect h_1=\lambda\vect h_1$ и
@@ -3784,12 +3782,12 @@ $A\vect h_j=\lambda\vect h_j+\vect h_{j-1}$ при $j\ge2$.
 \begin{aligned}
  A\vect x_p
  &=\e^{\lambda t}\left(\frac{t^{p-1}}{(p-1)!}\lambda\vect h_1
-    +\cdots+t(\lambda\vect h_{p-1}+\vect h_{p-2})
+    +\ldots+t(\lambda\vect h_{p-1}+\vect h_{p-2})
     +\lambda\vect h_p+\vect h_{p-1}\right)\\
  &=\lambda\e^{\lambda t}\left(\frac{t^{p-1}}{(p-1)!}\vect h_1
-    +\cdots+t\vect h_{p-1}+\vect h_p\right)\\
+    +\ldots+t\vect h_{p-1}+\vect h_p\right)\\
  &\quad+\e^{\lambda t}\left(\frac{t^{p-2}}{(p-2)!}\vect h_1
-    +\cdots+t\vect h_{p-2}+\vect h_{p-1}\right)\\
+    +\ldots+t\vect h_{p-2}+\vect h_{p-1}\right)\\
 % 12:26:16 — IMG_20261116_205543_020
  &=\lambda\vect x_p+\vect x_{p-1}=\dot{\vect x}_p.
 \end{aligned}
@@ -3815,7 +3813,7 @@ $\vect h_1,\ldots,\vect h_m$ и $m$ вектор-функций
  \begin{aligned}
  \vect x_1(t)&=\e^{\lambda t}\vect h_1,\\
  \vect x_p(t)&=\e^{\lambda t}
-  \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\cdots+t\vect h_{p-1}+\vect h_p\right),
+  \left(\frac{t^{p-1}}{(p-1)!}\vect h_1+\ldots+t\vect h_{p-1}+\vect h_p\right),
   \qquad p=2,\ldots,m.
  \end{aligned}
 \]
@@ -3836,8 +3834,6 @@ $W(0)=\det C\ne0$. Поэтому эти решения составляют Ф�
 $\widetilde k-1$. Общее решение есть сумма таких вектор-функций по всем
 различным собственным значениям. Многочлены зависят от произвольных
 постоянных, которых в общем решении ровно $n$.
-
-\noindent\textbf{Домашнее задание.} Жорданова нормальная форма.
 
 % 16.11.2026, 11:15:59 — IMG_20261118_125149_747.jpg
 \begin{theoremHSE}[Действительная и мнимая части решения ЛОС]
@@ -3880,7 +3876,7 @@ $\widetilde k-1$. Общее решение есть сумма таких ве�
 Векторным квазимногочленом называется конечная сумма вектор-функций вида
 \(\e^{\mu t}\vect P_N(t)\), где \(\vect P_N\) --- векторный многочлен:
 \[
- \vect P_N(t)=\vect v_N t^N+\vect v_{N-1}t^{N-1}+\cdots+\vect v_0,
+ \vect P_N(t)=\vect v_N t^N+\vect v_{N-1}t^{N-1}+\ldots+\vect v_0,
  \qquad \vect v_0,\ldots,\vect v_N\in\mathbb C^n.
 \]
 Векторы \(\vect v_j\) постоянны. Каждая координата \(\vect P_N\) есть
@@ -3901,11 +3897,11 @@ $\widetilde k-1$. Общее решение есть сумма таких ве�
 % 16.11.2026, 11:30:57 — IMG_20261118_125149_908.jpg
 Существует частное решение вида
 \[
- \vect x_{\text{ч}}(t)=\e^{\mu t}\vect Q_{N+S}(t),
+ \vect x_{\text{ч}}(t)=\e^{\mu t}\vect Q_{N+s}(t),
 \]
-где \(\vect Q_{N+S}\) --- векторный многочлен степени не выше \(N+S\).
-Если \(\mu\) --- собственное значение \(A\), то \(S\) равно наибольшему
-размеру жордановой клетки для \(\mu\). В остальных случаях \(S=0\).
+где \(\vect Q_{N+s}\) --- векторный многочлен степени не выше \(N+s\).
+Если \(\mu\) --- собственное значение \(A\), то \(s\) равно наибольшему
+размеру жордановой клетки для \(\mu\). В остальных случаях \(s=0\).
 \end{theoremHSE}
 
 \begin{proof}
@@ -4306,7 +4302,7 @@ $\vect\varphi(t)\equiv\vect a$. Постоянное решение можно �
 \end{itemize}
 \end{corollaryHSE}
 
-\section[Особые точки линейных систем на плоскости\examtag{вопрос~26}]{Классификация изолированных особых точек линейных систем на плоскости}
+\section[Классификация изолированных особых точек\examtag{вопрос~26}]{Классификация изолированных особых точек}
 \examquestions{26}
 
 Рассматривается уравнение
@@ -4332,7 +4328,7 @@ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
 \begin{enumerate}
   \item $\lambda_1,\lambda_2\in\R$ разных знаков --- \textbf{седло};
   \item $\lambda_1,\lambda_2\in\R$ различны и одного знака --- \textbf{узел};
-  \item $\lambda_1=\lambda_2\in\R$ --- \textbf{вырожденный} или \textbf{дикритический узел};
+  \item $\lambda_1=\lambda_2=\lambda\in\R$ --- \textbf{дикритический узел} при \(A=\lambda I\), \textbf{вырожденный узел} при единственной собственной прямой;
   \item $\lambda_{1,2}=\pm i\beta$ --- \textbf{центр};
   \item $\lambda_{1,2}=\alpha\pm i\beta$, $\alpha\neq0$ --- \textbf{фокус}.
 \end{enumerate}
@@ -4378,41 +4374,304 @@ A=\begin{pmatrix}1&-1\\1&1\end{pmatrix},
   \]
 \end{enumerate}
 
-% TODO: фазовые портреты из таблицы на странице 50 и рисунки со страницы 52.
 \end{exampleHSE}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+  orbit/.style={HSEblue,semithick}, flow/.style={orbit,-{Stealth[length=2.7pt]}},
+  ray/.style={HSEteal,semithick}, axis/.style={HSEgray,thin,->}]
+\newcommand{\phasegridaxes}{%
+  \draw[axis] (-1.25,0)--(1.25,0);
+  \draw[axis] (0,-1.15)--(0,1.15);}
+\newcommand{\phasegridzero}{\fill[HSEdarkgray] (0,0) circle (1.1pt);}
+\newcommand{\phasegridlabel}[1]{%
+  \node[anchor=north,align=center,text=HSEdarkblue,font=\footnotesize\lectureheadfont] at (0,-1.22) {#1};}
+\begin{scope}
+  \phasegridaxes
+  \foreach \r in {.47,.93}{
+    \draw[orbit] (0,0) circle[radius=\r cm];
+    \draw[flow] (\r,0) arc[start angle=0,end angle=-65,radius=\r cm];}
+  \phasegridzero\phasegridlabel{1. Центр}
+\end{scope}
+\begin{scope}[xshift=3.12cm]
+  \phasegridaxes
+  \begin{scope}
+    \clip (-1.21,-1.1) rectangle (1.21,1.1);
+    \foreach \a in {-1,1}{
+      \draw[ray,->] (0,0)--({.82*\a},{.82*\a});
+      \draw[ray,->] ({1.2*\a},{-1.2*\a})--({.48*\a},{-.48*\a});
+      \draw[ray] ({.48*\a},{-.48*\a})--(0,0) ({.82*\a},{.82*\a})--({1.2*\a},{1.2*\a});
+      \foreach \b in {-1,1}{
+        \def\px{.35*(\a*exp(\t)+\b*exp(-\t))}
+        \def\py{.35*(\a*exp(\t)-\b*exp(-\t))}
+        \draw[flow] plot[variable=\t,domain=-1.35:.22,samples=31] ({\px},{\py});
+        \draw[orbit] plot[variable=\t,domain=.22:1.35,samples=25] ({\px},{\py});}}
+  \end{scope}
+  \phasegridzero\phasegridlabel{2. Седло}
+\end{scope}
+\begin{scope}[xshift=6.24cm]
+  \phasegridaxes
+  \foreach \a in {0,30,...,330}{
+    \draw[ray] (0,0)--(\a:1.04);
+    \draw[ray,->] (\a:.26)--(\a:.82);}
+  \phasegridzero\phasegridlabel{3. Дикритический\\узел}
+\end{scope}
+\begin{scope}[xshift=9.36cm]
+  \phasegridaxes
+  \foreach \s in {-1,1}{
+    \draw[ray,->] (0,0)--({\s*.91},0);
+    \draw[ray,->] (0,0)--(0,{\s*.88});
+    \foreach \k in {-.85,.85}{
+      \draw[flow] plot[variable=\t,domain=.018:.76,samples=25] ({\s*\t},{\k*\t*\t});
+      \draw[orbit] plot[variable=\t,domain=.76:1.12,samples=15] ({\s*\t},{\k*\t*\t});}}
+  \phasegridzero\phasegridlabel{4. Узел}
+\end{scope}
+\begin{scope}[xshift=12.48cm]
+  \phasegridaxes
+  \begin{scope}
+    \clip (-1.21,-1.08) rectangle (1.21,1.08);
+    \foreach \s in {-1,1}{
+      \draw[ray,->] (0,0)--(0,{\s*.91});
+      \foreach \k in {-.72,1.38}{
+        \def\px{\s*\t}
+        \def\py{\s*\t*(ln(\t)+\k)}
+        \draw[flow] plot[variable=\t,domain=.006:.63,samples=41] ({\px},{\py});
+        \draw[orbit] plot[variable=\t,domain=.63:1.19,samples=25] ({\px},{\py});}}
+  \end{scope}
+  \phasegridzero\phasegridlabel{5. Вырожденный\\узел}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+В первом примере траектории задаются равенством \(x^2+y^2=C\), во втором ---
+\(y^2-x^2=C\). В третьем это лучи из начала координат.
+В четвёртом при \(x\ne0\) получаем \(y=Cx^2\), в пятом ---
+\(y=x(\ln|x|+C)\). В последних трёх примерах прямая \(x=0\) также инвариантна.
+
+% 30.11.2026, 11:23:45 и 11:30:59. IMG_20261206_203752_067.jpg и IMG_20261206_203752_254.jpg.
+\phantomsection\label{ex:phase-polar-focus}
+\begin{exampleHSE}[Построение фокуса в полярных координатах]
+В шестом примере \(\dot x=x-y,\ \dot y=x+y\), а фазовое уравнение имеет вид
+\(y'=(x+y)/(x-y)\). Так как \(\det A=2\) и
+\(\det(A-\lambda I)=(\lambda-1)^2+1\), корни равны \(1\pm i\).
+По теореме Пуанкаре начало координат --- неустойчивый фокус.
+
+Положим \(x=r\cos\varphi,\ y=r\sin\varphi\), где \(r>0\). Тогда
+\[
+ \begin{aligned}
+ \dd x&=\cos\varphi\,\dd r-r\sin\varphi\,\dd\varphi,\\
+ \dd y&=\sin\varphi\,\dd r+r\cos\varphi\,\dd\varphi,
+ \end{aligned}
+ \qquad
+ J=\begin{vmatrix}
+ \cos\varphi&-r\sin\varphi\\ \sin\varphi&r\cos\varphi
+ \end{vmatrix}=r\ne0.
+\]
+По правилу Крамера числители равны
+\[
+ J_r=\begin{vmatrix}\dd x&-r\sin\varphi\\ \dd y&r\cos\varphi\end{vmatrix},
+ \qquad
+ J_\varphi=\begin{vmatrix}\cos\varphi&\dd x\\ \sin\varphi&\dd y\end{vmatrix}.
+\]
+Разделив каждый из них на \(J\), получаем
+\[
+ \dd r=\cos\varphi\,\dd x+\sin\varphi\,\dd y,\qquad
+ \dd\varphi=\frac{\cos\varphi\,\dd y-\sin\varphi\,\dd x}{r}.
+\]
+На участках, где \(x\ne y\), подставляем
+\(y'=(\cos\varphi+\sin\varphi)/(\cos\varphi-\sin\varphi)\).
+Если обозначить \(u=\cos\varphi,\ v=\sin\varphi\), то
+\[
+ \frac{\dd r}{\dd\varphi}
+ =r\,\frac{u+v y'}{-v+u y'}
+ =r\,\frac{u(u-v)+v(u+v)}{-v(u-v)+u(u+v)}
+ =r .
+\]
+Из самих уравнений системы всюду при \(r>0\) следуют
+\(\dot r=(x\dot x+y\dot y)/r=r\) и
+\(\dot\varphi=(x\dot y-y\dot x)/r^2=1\). Получаем логарифмические спирали
+\[
+ r=C\e^\varphi,\quad C>0,\qquad
+ \lim_{\varphi\to-\infty}r=0,\qquad \lim_{\varphi\to+\infty}r=+\infty.
+\]
+В обозначениях лекции \(r=C\e^{-(\chi/m)\varphi}\) здесь
+\(\chi=(a+d)/b=-2\), \(m=2\).
+С ростом времени спирали раскручиваются против часовой стрелки.
+
+\textbf{Изоклины.} На \(y=-x\) касательные горизонтальны, на \(y=x\) вертикальны.
+При \(x=0\) наклон равен \(-1\), при \(y=0\) равен \(1\).
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.92cm,>=Stealth,font=\footnotesize]
+  \draw[HSEgray,->] (-2.68,0)--(2.85,0) node[right] {$x$};
+  \draw[HSEgray,->] (0,-1.75)--(0,1.82) node[above] {$y$};
+  \draw[HSEteal,dashed] (-1.58,-1.58)--(1.58,1.58) node[right] {$y=x$};
+  \draw[HSEteal,dashed] (-1.58,1.58)--(1.58,-1.58) node[right] {$y=-x$};
+  \foreach \t in {-1.34,-.81,.81,1.34}{
+    \draw[HSEteal] (\t,{\t-.11})--(\t,{\t+.11});
+    \draw[HSEteal] ({\t-.11},{-\t})--({\t+.11},{-\t});
+    \draw[HSEgray] ({\t-.08},-.08)--({\t+.08},.08)
+                   (-.08,{\t+.08})--(.08,{\t-.08});}
+  \begin{scope}
+    \clip (-2.64,-1.7) rectangle (2.63,1.7);
+    \foreach \a in {5,110,210,310}{
+      \def\px{2.8*exp(\p)*cos(deg(\p)+\a)}
+      \def\py{2.8*exp(\p)*sin(deg(\p)+\a)}
+      \draw[HSEblue,semithick,->] plot[variable=\p,domain=-5:-.72,samples=70] ({\px},{\py});
+      \draw[HSEblue,semithick] plot[variable=\p,domain=-.72:0,samples=23] ({\px},{\py});}
+  \end{scope}
+  \fill (0,0) circle[radius=1.25pt];
+\end{tikzpicture}
+\end{center}
+\end{exampleHSE}
+
+% 30.11.2026, 11:38:54. IMG_20261206_203752_548.jpg.
+\phantomsection\label{rem:phase-invariant-rays}
+\begin{remarkHSE}[Инвариантные лучи и собственные векторы]
+Пусть \(\det A\ne0\). Луч из начала координат инвариантен тогда и только тогда,
+когда он натянут на вещественный собственный вектор \(v\) матрицы \(A\).
+Действительно, поле в точке \(v\) должно быть параллельно лучу,
+то есть \(Av=\lambda v\). Обратно, \(X(t)=\e^{\lambda t}v\) описывает этот луч.
+Он направлен к началу при \(\lambda<0\) и от начала при \(\lambda>0\).
+Два противоположных луча одной собственной прямой определяют пару исключительных
+направлений. Вертикальная собственная прямая тоже учитывается в фазовом портрете.
+\end{remarkHSE}
+
+% 30.11.2026, 11:49:10. IMG_20261206_203752_658.jpg.
+Рассмотрим вторую систему из лекции
+\[
+ \dot x=2y-2x,\qquad \dot y=-2x-2y,\qquad
+ A=\begin{pmatrix}-2&2\\-2&-2\end{pmatrix}.
+\]
+Здесь \(\det(A-\lambda I)=(\lambda+2)^2+4\), поэтому
+\(\lambda_{1,2}=-2\pm2i\). В точке \((1,0)\) вектор скорости
+\((-2,-2)\) направлен вниз и влево. Спирали закручиваются к началу
+координат по часовой стрелке. Матрица этой системы равна \(-2\) матрицы первого фокуса, поэтому траектории совпадают, а направление движения меняется на противоположное.
 
 \section[Устойчивость по Ляпунову\examtag{вопрос~27}]{Устойчивость и асимптотическая устойчивость решения по Ляпунову}
 \examquestions{27}
 
-Рассмотрим систему
+% 30.11.2026, 12:08:52 и 12:12:13 — IMG_20261206_203752_722.jpg, ..._366.jpg.
+Рассмотрим нормальную систему
 \[
-\dot{\vect{x}}=\vect{f}(t,\vect{x})
+ \dot{\vect{x}}=\vect{F}(t,\vect{x}),\qquad
+ \vect{x}(t)=\bigl(x^1(t),\ldots,x^n(t)\bigr)^{\mathsf T}
 \]
-и её частное решение
-\[
-\vect{x}=\vect{\varphi}(t),
-\qquad t\ge t_0.
-\]
+в области \(G=(\widetilde t_0,+\infty)\times\widetilde G\), где
+\(\widetilde G\subset\R^n\) --- область. Пусть \(\vect F\) и частные
+производные \(\partial F^i/\partial x^j\), \(i,j=1,\ldots,n\), непрерывны в \(G\).
+Для \(t_0>\widetilde t_0\) и \(\vect{x}_0\in\widetilde G\) задача Коши
+с начальным условием \(\vect{x}(t_0)=\vect{x}_0\) имеет единственное локальное решение.
+Исследуем решение \(\vect{\varphi}(t)\), определённое при всех \(t\ge t_0\).
 
 \begin{definitionHSE}[Устойчивость по Ляпунову]
-Решение $\vect{\varphi}(t)$ называется устойчивым по Ляпунову, если для любого $\varepsilon>0$ существует $\delta=\delta(\varepsilon)>0$ такое, что всякое решение $\widetilde{\vect{x}}(t)$ с
+Решение \(\vect{\varphi}\) называется \textit{устойчивым по Ляпунову}, если
+для каждого \(\varepsilon>0\) существует \(\delta=\delta(\varepsilon)>0\)
+такое, что для любого решения \(\widetilde{\vect{x}}\) с начальным отклонением
+\(\lvert\widetilde{\vect{x}}(t_0)-\vect{\varphi}(t_0)\rvert<\delta\)
+выполняются следующие два условия.
+\begin{enumerate}
+\item решение продолжается на всю полуось \(t\ge t_0\);
+\item \(\lvert\widetilde{\vect{x}}(t)-\vect{\varphi}(t)\rvert<\varepsilon\) при всех \(t\ge t_0\).
+\end{enumerate}
+\end{definitionHSE}
+
+% 30.11.2026, 12:20:55 и 12:23:06 — IMG_20261206_203752_137.jpg, ..._005.jpg.
+\begin{definitionHSE}[Асимптотическая устойчивость]
+Решение \(\vect{\varphi}\) называется \textit{асимптотически устойчивым
+по Ляпунову}, если оно устойчиво и существует число \(\Delta>0\) такое,
+что для всех решений с \(\lvert\widetilde{\vect{x}}(t_0)-\vect{\varphi}(t_0)\rvert<\Delta\)
+справедливо предельное равенство
 \[
-|\widetilde{\vect{x}}(t_0)-\vect{\varphi}(t_0)|<\delta
-\]
-продолжается вправо и удовлетворяет
-\[
-|\widetilde{\vect{x}}(t)-\vect{\varphi}(t)|<\varepsilon,
-\qquad \forall t\ge t_0.
+ \lim_{t\to+\infty}\lvert\widetilde{\vect{x}}(t)-\vect{\varphi}(t)\rvert=0.
 \]
 \end{definitionHSE}
 
-\begin{definitionHSE}[Асимптотическая устойчивость]
-Решение $\vect{\varphi}(t)$ называется асимптотически устойчивым, если оно устойчиво по Ляпунову и существует $\delta_0>0$ такое, что для всех решений с начальными данными из $\delta_0$-окрестности
-\[
-\lim_{t\to+\infty}
-|\widetilde{\vect{x}}(t)-\vect{\varphi}(t)|=0.
-\]
+\begin{exampleHSE}[Устойчивость без притяжения]
+\begin{minipage}[c]{.65\linewidth}
+Для \(\dot x=0\) начальному условию \(x(0)=0\) соответствует
+\(\varphi(t)\equiv0\). Графики соседних решений \(\widetilde x(t)=C\) ---
+горизонтальные прямые. При \(\delta=\varepsilon\) из \(|C|<\delta\) следует
+\(|\widetilde x(t)-\varphi(t)|=|C|<\varepsilon\) при всех \(t\ge0\).
+Если \(C\ne0\), расстояние остаётся равным \(|C|\) при \(t\to+\infty\).
+Нулевое решение устойчиво без асимптотической устойчивости.
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize]
+  \draw[HSEgray,->] (-.18,0)--(2.85,0) node[below] {$t$};
+  \draw[HSEgray,->] (0,-.92)--(0,1.05) node[above] {$x$};
+  \foreach \h in {-.65,-.31,.31,.65}
+    \draw[HSEblue,semithick] (0,\h)--(2.43,\h);
+  \draw[HSEred,thick] (0,0)--(2.43,0);
+  \node[anchor=west,text=HSEred] at (.6,.13) {$\varphi=0$};
+\end{tikzpicture}
+\end{minipage}
+\end{exampleHSE}
+
+% 30.11.2026, 12:27:37 и 12:29:21 — IMG_20261206_203751_897.jpg, ..._858.jpg.
+\begin{definitionHSE}[Неустойчивость по Ляпунову]
+Решение \(\vect{\varphi}\) называется \textit{неустойчивым по Ляпунову}, если
+существует \(\varepsilon>0\) такое, что при любом \(\delta>0\) найдётся
+решение \(\vect{x}_{\delta}\) с
+\(\lvert\vect{x}_{\delta}(t_0)-\vect{\varphi}(t_0)\rvert<\delta\),
+для которого выполняется хотя бы одно из следующих двух условий.
+\begin{enumerate}
+\item решение нельзя продолжить на всю полуось \(t\ge t_0\);
+\item в области определения решения найдётся \(t_{\delta}>t_0\), для которого
+\(\lvert\vect{x}_{\delta}(t_{\delta})-\vect{\varphi}(t_{\delta})\rvert\ge\varepsilon\).
+\end{enumerate}
 \end{definitionHSE}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+  traj/.style={draw=HSEblue,thick}, given/.style={draw=HSEred,thick},
+  bound/.style={draw=HSEgray,dashed}, axis/.style={->,draw=HSEgray},
+  declare function={refx(\u)=1.25+.15*sin(85*\u)-.04*\u;}]
+\foreach \offset/\unstable/\captiontext in
+  {0/0/{Сохранение близости},7/1/{Выход из окрестности}} {
+  \begin{scope}[xshift=\offset cm]
+    \node[font=\small\lectureheadfont,text=HSEdarkblue] at (2.5,2.65) {\captiontext};
+    \draw[axis] (-.45,.08)--(5.85,.08) node[right] {\(t\)};
+    \draw[axis] (-.22,-.06)--(-.22,2.4) node[above] {\(x\)};
+    \draw[HSEgray] (0,.12)--(0,.04) node[below] {\(t_0\)};
+    \foreach \h in {-.6,.6}
+      \draw[bound,domain=0:4.7,samples=42] plot (\x,{refx(\x)+\h});
+    \draw[given,domain=0:4.7,samples=42] plot (\x,{refx(\x)})
+      node[right] {\(\varphi\)};
+    \node[right,text=HSEgray] at (4.7,{refx(4.7)+.6}) {\(\varphi+\varepsilon\)};
+    \node[right,text=HSEgray] at (4.7,{refx(4.7)-.6}) {\(\varphi-\varepsilon\)};
+    \ifnum\unstable=0
+      \foreach \h in {-.23,.23}
+        \draw[traj,domain=0:4.7,samples=42] plot (\x,{refx(\x)+\h*exp(-.26*\x)});
+    \else
+      \draw[traj,domain=0:4.7,samples=42] plot (\x,{refx(\x)+.15*exp(ln(4)*\x/3)});
+      \draw[densely dotted] (3,.08) node[below] {\(t_\delta\)}--(3,{refx(3)+.6});
+      \fill[HSEblue] (3,{refx(3)+.6}) circle (1.3pt);
+    \fi
+    \begin{scope}[shift={(2.5,-1.91)}]
+      \draw[axis] (-1.6,0)--(1.7,0) node[right] {\(x^1\)};
+      \draw[axis] (0,-1.2)--(0,1.25) node[above] {\(x^2\)};
+      \draw[bound] (0,0) circle (1);
+      \draw[HSEgray,dotted] (0,0) circle (.43);
+      \node[text=HSEgray,fill=white,inner sep=.3pt] at (-.73,-.72) {\(\varepsilon\)};
+      \node[text=HSEgray,fill=white,inner sep=.3pt] at (.31,-.30) {\(\delta\)};
+      \fill[HSEred] (0,0) circle (1.8pt);
+      \fill[HSEblue] (.24,.14) circle (1.2pt);
+      \ifnum\unstable=0
+        \draw[traj,->] (.24,.14) .. controls (.09,.31) and (-.21,.19) .. (-.15,-.02)
+                     .. controls (-.09,-.18) and (.12,-.1) .. (.07,.02);
+      \else
+        \draw[traj,->] (.24,.14) .. controls (.02,.36) and (-.56,.31) .. (-.5,-.05)
+                     .. controls (-.46,-.69) and (.58,-.8) .. (1.23,.43);
+      \fi
+    \end{scope}
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+Верхние рисунки показывают отклонение от заданного решения с течением
+времени. Нижние иллюстрируют те же условия для положения равновесия
+на фазовой плоскости. Внешняя окружность имеет радиус \(\varepsilon\),
+внутренняя --- радиус \(\delta\).
 
 \begin{exampleHSE}[Проверка по определению]
 Рассмотрим
@@ -4444,7 +4703,7 @@ x(t)=t+Ce^{-t}.
 Следовательно, $\varphi(t)=t$ асимптотически устойчива.
 \end{exampleHSE}
 
-\begin{exampleHSE}[Два стационарных решения различной устойчивости]
+\begin{exampleHSE}[Одновременно устойчивое и неустойчивое стационарные решения]
 Для нелинейного уравнения
 \[
 \dot x=1-x^2
@@ -4459,7 +4718,7 @@ x\equiv-1,
 % TODO: графический разбор со страницы 62 исходника.
 \end{exampleHSE}
 
-\section[Устойчивость линейных систем\examtag{вопрос~28}]{Устойчивость решений ЛНС и нулевого решения ЛОС}
+\section[Устойчивость линейных систем\examtag{вопрос~28}]{Устойчивость ЛНС и нулевого решения ЛОС}
 \examquestions{28}
 
 Пусть
@@ -4494,7 +4753,7 @@ x\equiv-1,
 Все условия устойчивости и асимптотической устойчивости для $\vect{\psi}$ буквально превращаются в соответствующие условия для нулевого решения ЛОС. Обратное рассуждение проводится тем же равенством.
 \end{proof}
 
-\begin{theoremHSE}[Критерий устойчивости ЛОС с постоянными коэффициентами][unbreakable]
+\begin{theoremHSE}[Критерий для ЛОС с постоянными коэффициентами][unbreakable]
 Пусть
 \[
 \dot{\vect{x}}=A\vect{x},
@@ -4595,20 +4854,77 @@ A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
 \examquestions{30}
 
 
+% 30.11.2026. IMG_20261206_203752_548, _658, _873, _313; IMG_20261206_203751_862.
 \begin{definitionHSE}[Исключительное направление]
-Исключительным называется направление, по которому в особую точку входит по крайней мере одна интегральная кривая.
+Пусть \(O=(0,0)\) --- изолированная особая точка, а \(M\) движется по ветви интегральной кривой к \(O\). Если луч \(OM\) имеет предельное положение, говорят, что ветвь \emph{входит в точку по этому направлению}. Направление называется \emph{исключительным}, если по нему в точку входит хотя бы одна ветвь. При таком геометрическом описании допускается движение как вперёд, так и назад по времени.
 \end{definitionHSE}
 
-\subsection{Типы особых точек и их исключительные направления}
-\begin{itemize}
-  \item \textbf{Центр}: в некоторой окрестности все интегральные кривые --- вложенные циклы; исключительных направлений нет.
-  \item \textbf{Фокус}: интегральные кривые --- спирали, асимптотически приближающиеся к особой точке; исключительных направлений нет.
-  \item \textbf{Седло}: две пары исключительных направлений; по ним входят сепаратрисы, остальные кривые в точку не входят.
-  \item \textbf{Простой узел}: две пары исключительных направлений; одна пара кривых входит по одному направлению, остальные --- по другому.
-  \item \textbf{Вырожденный узел}: одна пара исключительных направлений; все интегральные кривые входят в особую точку.
-  \item \textbf{Дикритический узел}: любое направление исключительное; по каждому направлению входит ровно одна интегральная кривая.
-  \item \textbf{Центро-фокус}: в любой достаточно малой окрестности встречаются и циклы, и спирали.
-\end{itemize}
+Для линейной системы \(\dot x=ax+by,\ \dot y=cx+dy\) с \(\det A\ne0\) исключительные направления лежат на собственных прямых матрицы \(A\). Чтобы найти конечный наклон \(k\), подставим \(y=kx\) и потребуем, чтобы вектор скорости был параллелен этой прямой. Получаем
+\[
+ c+dk=k(a+bk)
+ \quad\Longleftrightarrow\quad
+ bk^2+(a-d)k-c=0 .
+\]
+Вертикальную прямую \(x=0\) проверяем отдельно. На ней \(\dot x=by\), поэтому она инвариантна при \(b=0\). Каждая собственная прямая даёт пару противоположных исключительных направлений.
+
+\subsection{Топологические типы особых точек}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.17\linewidth}p{.20\linewidth}p{.55\linewidth}@{}}
+\raggedright \textcolor{HSEdarkblue}{\lectureheadfont Тип} &
+\raggedright \textcolor{HSEdarkblue}{\lectureheadfont Исключительные направления} &
+\raggedright \textcolor{HSEdarkblue}{\lectureheadfont Поведение интегральных кривых в окрестности точки}\tabularnewline
+\noalign{\vskip 2pt{\color{HSEblue!35}\hrule height .4pt}\vskip 3pt}
+\raggedright Простой узел & \raggedright Две пары &
+\raggedright Все ветви входят в точку. По одной паре направлений входит по одной ветви на луч, по другой паре входят остальные ветви.\tabularnewline
+\raggedright Дикритический узел & \raggedright Все направления &
+\raggedright Все ветви входят в точку. Каждому лучу отвечает ровно одна входящая ветвь.\tabularnewline
+\raggedright Вырожденный узел & \raggedright Одна пара &
+\raggedright Все ветви входят в точку по одной паре противоположных лучей.\tabularnewline
+\raggedright Седло & \raggedright Две пары &
+\raggedright Входят ровно четыре ветви сепаратрис, по одной на каждый луч. Остальные кривые проходят мимо точки.\tabularnewline
+\raggedright Центр & \raggedright Нет &
+\raggedright В некоторой проколотой окрестности все кривые образуют вложенные друг в друга циклы, окружающие особую точку.\tabularnewline
+\raggedright Фокус & \raggedright Нет &
+\raggedright Кривые по спирали приближаются к точке и совершают вокруг неё бесконечно много оборотов. Предельного направления у луча \(OM\) нет.\tabularnewline
+\raggedright Центро-фокус & \raggedright Нет &
+\raggedright В любой достаточно малой окрестности есть циклы вокруг особой точки. Остальные кривые в этой окрестности идут по спирали, асимптотически приближаясь к циклам.\tabularnewline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,orbit/.style={HSEblue,semithick},
+    periodic/.style={HSEteal,semithick},labeltext/.style={font=\small\lectureheadfont,text=HSEdarkblue}]
+  \begin{scope}
+    \foreach \r in {.25,.52,.79,1.08}{
+      \draw[periodic,yscale=.8] (0,0) circle[radius=\r cm];
+    }
+    \fill[HSEdarkgray] (0,0) circle (1.3pt);
+    \node[labeltext] at (0,-1.38) {Центр};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm]
+    \foreach \ang in {0,180}{
+      \draw[orbit] plot[domain=0:1000,samples=170,variable=\u,smooth]
+        ({.04*exp(.0033*\u)*cos(\u+\ang)},{.04*exp(.0033*\u)*sin(\u+\ang)});
+    }
+    \fill[HSEdarkgray] (0,0) circle (1.3pt);
+    \node[labeltext] at (0,-1.38) {Фокус};
+  \end{scope}
+  \begin{scope}[xshift=8.4cm]
+    \foreach \r in {.065,.12,.23,.47,1.05}
+      \draw[periodic] (0,0) circle[radius=\r cm];
+    \foreach \lo/\hi in {.23/.47,.47/1.05}{
+      \draw[orbit] plot[domain=-445:445,samples=125,variable=\u,smooth]
+        ({(\lo+(\hi-\lo)/(1+exp(-\u/115)))*cos(\u)},
+         {(\lo+(\hi-\lo)/(1+exp(-\u/115)))*sin(\u)});
+    }
+    \fill[HSEdarkgray] (0,0) circle (1.3pt);
+    \node[labeltext] at (0,-1.38) {Центро-фокус};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
 
 Рассмотрим автономную систему
 \[
@@ -4626,7 +4942,7 @@ Q(x,y)=cx+dy+q(x,y),
 \]
 где $p,q$ --- члены более высокого порядка.
 
-\begin{theoremHSE}[Теорема Пуанкаре--Перрона]
+\begin{theoremHSE}[Пуанкаре--Перрона]
 Пусть
 \[
 \frac{\dd y}{\dd x}
@@ -4706,7 +5022,7 @@ A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
 (0,0),\qquad(1,1).
 \]
 
-\subsubsection{Положение равновесия \texorpdfstring{$(0,0)$}{(0,0)}}
+\subsubsection{Точка \texorpdfstring{$(0,0)$}{(0,0)}}
 \label{subsec:lotka-origin}
 Линеаризация:
 \[
@@ -4719,7 +5035,7 @@ A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
 \]
 Собственные значения равны $1$ и $-1$. По теореме Пуанкаре--Перрона равновесие $(0,0)$ полной системы --- седло.
 
-\subsubsection{Положение равновесия \texorpdfstring{$(1,1)$}{(1,1)}}
+\subsubsection{Точка \texorpdfstring{$(1,1)$}{(1,1)}}
 Делаем сдвиг
 \[
 \widetilde x=x-1,
@@ -4762,7 +5078,7 @@ A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
 
 Чтобы получить дифференциальное уравнение этого семейства, дифференцируем соотношение по \(x\) столько раз, сколько имеется независимых постоянных, а затем исключаем \(C_1,\ldots,C_n\).
 
-\subsection{Основные типы уравнений первого порядка}
+\subsection{Линейные и однородные уравнения}
 
 \phantomsection\label{box:type0}
 \begin{definitionHSE}[Уравнения типа 0]
@@ -4802,7 +5118,7 @@ y' = f(x)g(y).
 \end{definitionHSE}
 
 \phantomsection\label{box:type2}
-\begin{definitionHSE}[Уравнения типа 2 с правой частью вида \(f(ax+by+c)\)]
+\begin{definitionHSE}[Уравнения типа 2 (с линейной правой частю)]
 Пусть
 \[y'=f(ax+by+c)\]
 Вводим \(z=ax+by+c\). Тогда
@@ -4911,7 +5227,7 @@ x(1+u)\dd x=x^2\dd u\quad\bigl|\,:(1+u)x^2
 \end{exampleHSE}
 
 \phantomsection\label{box:type4}
-\begin{definitionHSE}[Уравнения типа 4 с дробно-линейным аргументом правой части]
+\begin{definitionHSE}[Уравнения типа 4 (уравнением с дробно-линейной правой частью)]
 Рассмотрим уравнение
 \[y'=f\left(\frac{ax+by+c}{a_1x+b_1y+c_1}\right),\quad\begin{vmatrix}a&b\\a_1&b_1\end{vmatrix}\neq0\]
 Идея --- убрать свободные члены, чтобы уравнение стало однородным. Сделаем замену
@@ -5092,7 +5408,7 @@ C'\sin y+C\cos y-\underbrace{x\ctg y}_{=C\cos y}=\sin^2y,\quad C'=\sin y,\quad C
 \end{exampleHSE}
 
 \phantomsection\label{box:type8}
-\begin{definitionHSE}[Уравнения типа 8 (уравнения Бернулли)]
+\begin{definitionHSE}[Уравнения типа 8 (уравнение Бернулли)]
 Это линейное неоднородное уравнение, свободный член которого домножили на \(y^n\):
 \[
 y'+a(x)y=b(x)\,y^n,\qquad n\neq0,1.
@@ -5204,7 +5520,7 @@ $u=0$, то есть $x^2+y^2=0$, --- не решение: это точка, а
 \]
 \end{exampleHSE}
 
-\subsection{Уравнения первого порядка, не разрешённые относительно производной}
+\subsection{Уравнения, не разрешённые относительно производной}
 
 \[
 F(x,y,p)=0,\qquad p=y'=\frac{\dd y}{\dd x}.
@@ -5225,10 +5541,10 @@ p=f_1(x,y),\quad\ldots,\quad p=f_n(x,y).
 \item \(x=f(y')\).
 \end{itemize}
 
-\subsubsection{Параметризация с помощью подстановки \texorpdfstring{\(p=y'\)}{p=y'}}
+\subsubsection{Уравнения на замену \texorpdfstring{\(y'=p\)}{y'=p}}
 
 \phantomsection\label{box:type11}
-\begin{definitionHSE}[Уравнения типа 11 (уравнения Клеро)]
+\begin{definitionHSE}[Уравнения типа 11 (уравнение Клеро)]
 \[
 y=xy'+\varphi(y').
 \]
@@ -5259,7 +5575,7 @@ y'=p,\quad y=xp-p^2,\quad p=p+xp'-2pp',\quad p'(x-2p)=0.
 \end{exampleHSE}
 
 \phantomsection\label{box:type12}
-\begin{definitionHSE}[Уравнения типа 12 (уравнения Лагранжа)]
+\begin{definitionHSE}[Уравнения типа 12 (уравнение Лагранжа)]
 \[
 y=x\,\varphi(y')+\psi(y').
 \]
@@ -5339,7 +5655,7 @@ $x=2y'-\ln y'$; $y'=p>0$, $x=2p-\ln p$:
 \]
 \end{exampleHSE}
 
-\subsection{Уравнения высших порядков и понижение порядка}
+\subsubsection{Уравнения старшего порядка}
 \phantomsection\label{box:type15}
 \begin{definitionHSE}[Уравнения типа 15 (понижение порядка: нет младших производных)]
 \[
@@ -5396,7 +5712,7 @@ y'=\pm\sqrt{\frac{C_1y^2-1}{y^2}}.
 \end{exampleHSE}
 
 \phantomsection\label{box:thm-n}
-\begin{theoremHSE}[Существование и единственность решения задачи Коши]
+\begin{theoremHSE}[Существование и единственность для уравнения \(n\)-го порядка]
 Рассмотрим задачу Коши
 \[
 \begin{cases}
@@ -5510,7 +5826,7 @@ z=\frac{1}{(1-t)^2}\quad\Longrightarrow\quad
 
 \clearpage
 \phantomsection
-\subsection{Схема выбора метода решения ОДУ}
+\subsection{Схема решения произвольного ОДУ}
 \label{sec:ode-scheme}
 
 \begin{center}
@@ -5596,7 +5912,7 @@ z=\frac{1}{(1-t)^2}\quad\Longrightarrow\quad
 \end{itemize}
 \end{remarkHSE}
 
-\section[Практикум по линейным уравнениям]{Практикум. Линейные уравнения с постоянными коэффициентами и уравнения Эйлера}
+\section[Практикум по линейным уравнениям]{Практикум. Линейные уравнения с постоянными коэффициентами}
 \label{sec:lu-const-scheme}
 Схема ниже покрывает ЛНУ с постоянными коэффициентами и правой частью --- квазимногочленом и уравнения Эйлера, которые сводятся к ним. Правая часть и коэффициенты уравнения вещественные, поэтому можно сделать небольшой трюк: перейти к комплексной правой части, а в конце взять вещественную (или мнимую) часть решения.
 
@@ -5659,12 +5975,12 @@ y_j=\Re Y=x^s\e^{ax}\bigl(\tilde P_N(x)\cos bx+\tilde Q_N(x)\sin bx\bigr),
   ]
   % --- шаг 0 ---
   \node[odestep] (s0) at (0,0) {%
-    \textbf{Шаг 0.} Записать уравнение в виде $L(D)y=f(x)$, где $L(D)=a_nD^n+\cdots+a_1D+a_0$, $a_i=\mathrm{const}$, $D=\frac{\dd}{\dd x}$.\\
-    Уравнение Эйлера $a_nx^ny^{(n)}+\cdots+a_1xy'+a_0y=f(x)$ сначала свести к такому виду заменой $x=\e^t$ (см. \hyperref[box:euler]{коробочку под схемой}).};
+    \textbf{Шаг 0.} Записать уравнение в виде $L(D)y=f(x)$, где $L(D)=a_nD^n+\ldots+a_1D+a_0$, $a_i=\mathrm{const}$, $D=\frac{\dd}{\dd x}$.\\
+    Уравнение Эйлера $a_nx^ny^{(n)}+\ldots+a_1xy'+a_0y=f(x)$ сначала свести к такому виду заменой $x=\e^t$ (см. \hyperref[box:euler]{коробочку под схемой}).};
 
   % --- шаг 1 ---
   \node[odestep, anchor=north] (s1) at ($(s0.south)+(0,-0.3)$) {%
-    \textbf{Шаг 1. ЛОУ $L(D)y=0$} (разделы~\ref{sec:roots-simple}--\ref{sec:roots-multiple}). Характеристический многочлен $L(\lambda)$ $\to$ корни и кратности $\to$ ФСР $\to$ $y_{\text{о.о.}}=c_1y_1+\cdots+c_ny_n$. Для комплексного корня \(\e^{\lambda x}=\e^{(\alpha+i\beta)x}=\e^{\alpha x}\cdot\e^{i\beta x}=\e^{\alpha x}(\cos\beta x+i\sin\beta x)\).
+    \textbf{Шаг 1. ЛОУ $L(D)y=0$} (разделы~\ref{sec:roots-simple}--\ref{sec:roots-multiple}). Характеристический многочлен $L(\lambda)$ $\to$ корни и кратности $\to$ ФСР $\to$ $y_{\text{о.о.}}=c_1y_1+\ldots+c_ny_n$. Для комплексного корня \(\e^{\lambda x}=\e^{(\alpha+i\beta)x}=\e^{\alpha x}\cdot\e^{i\beta x}=\e^{\alpha x}(\cos\beta x+i\sin\beta x)\).
     \begin{itemize}[nosep, leftmargin=1.6em, label=$\bullet$]
     \item вещественный корень $\lambda$ кратности $k$: \ $\e^{\lambda x},\ x\e^{\lambda x},\ \ldots,\ x^{k-1}\e^{\lambda x}$;\\
     в \(y_{\text{о.о.}}\) идёт: \((c_1+c_2x+\ldots+c_{k}x^{k-1})\e^{\lambda x}\).
@@ -5729,7 +6045,7 @@ y_j=\Re Y=x^s\e^{ax}\bigl(\tilde P_N(x)\cos bx+\tilde Q_N(x)\sin bx\bigr),
   \path let \p1 = (A.south), \p2 = (B.south)
         in coordinate (low) at (0, {min(\y1,\y2)});
   \node[odefin, anchor=north] (F) at ($(low)+(0,-0.4)$) {%
-    \textbf{Итог.} 1) $y_{\text{о.н.}}=y_{\text{о.о.}}+y_1+\cdots+y_m$, где $c_1,\ldots,c_n$ из $y_{\text{о.о.}}$ --- произвольные постоянные (их ровно $n$ --- размерность пространства решений ЛОУ). 2) Для уравнения Эйлера --- обратная замена $t=\ln|x|$; ответ отдельно на $x>0$ и $x<0$, где правая часть определена.};
+    \textbf{Итог.} 1) $y_{\text{о.н.}}=y_{\text{о.о.}}+y_1+\ldots+y_m$, где $c_1,\ldots,c_n$ из $y_{\text{о.о.}}$ --- произвольные постоянные (их ровно $n$ --- размерность пространства решений ЛОУ). 2) Для уравнения Эйлера --- обратная замена $t=\ln|x|$; ответ отдельно на $x>0$ и $x<0$, где правая часть определена.};
   \foreach \n in {A,B} \draw[->, thick, HSEgray] (\n.south) -- (\n.south |- F.north);
 \end{tikzpicture}
 \end{center}
@@ -5761,7 +6077,7 @@ y_j=\e^{-2x}\bigl((A_1x+A_0)\cos3x+(B_1x+B_0)\sin3x\bigr).
 \begin{definitionHSE}[Уравнение Эйлера]
 Уравнение
 \[
-a_nx^ny^{(n)}+a_{n-1}x^{n-1}y^{(n-1)}+\cdots+a_1xy'+a_0y=f(x),\qquad a_i=\mathrm{const},
+a_nx^ny^{(n)}+a_{n-1}x^{n-1}y^{(n-1)}+\ldots+a_1xy'+a_0y=f(x),\qquad a_i=\mathrm{const},
 \]
 называется \textit{уравнением Эйлера}. При \(x>0\) замена \(x=\e^t\) (при \(x<0\) --- \(x=-\e^t\)), то есть \(t=\ln|x|\), сводит его к ЛУ с постоянными коэффициентами относительно \(y(t)\):
 \[
@@ -5815,5 +6131,451 @@ y_{\text{ч.н.}}=\Re\frac{2\e^{2ix}}{-3+2i}=\Re\Bigl[\frac{2(-3-2i)}{13}\,(\cos
 Для сравнения: вещественная подстановка \(y=A\cos2x+B\sin2x\) даёт систему \(-3A+2B=2\), \(-2A-3B=0\) и тот же ответ \(A=-\frac{6}{13}\), \(B=\frac{4}{13}\), но через две производные и решение системы.
 \end{exampleHSE}
 
+
+\clearpage
+\section[Памятка к КР № 2. Системы и устойчивость]{Памятка к КР № 2. Линейные системы и устойчивость}
+\label{sec:kr-two-stability}
+
+\subsection{Однородная система и устойчивость нуля}
+Для системы \(\dot X=AX\) с постоянной вещественной матрицей нужны два результата: общее решение и вывод об устойчивости. Первое строим по собственным векторам, второе читаем по спектру и размерам жордановых клеток.
+
+\begin{definitionHSE}[Как выписать общее решение]
+\begin{enumerate}
+\item Найти корни \(\chi_A(\lambda)=\det(\lambda I-A)\). Для каждого корня найти базис \(\ker(A-\lambda I)\). Каждому собственному вектору \(v\) отвечает решение \(\e^{\lambda t}v\).
+\item Если двукратному корню отвечает один собственный вектор \(v\), решить \((A-\lambda I)w=v\). Второе решение равно \(\e^{\lambda t}(tv+w)\). Это легко проверить дифференцированием.
+\item Для пары \(\lambda=\alpha\pm i\beta\) достаточно найти \(v=p+iq\) для \(\alpha+i\beta\). Вещественные решения равны
+\[
+ \e^{\alpha t}(p\cos\beta t-q\sin\beta t),\qquad
+ \e^{\alpha t}(p\sin\beta t+q\cos\beta t).
+\]
+\end{enumerate}
+Для системы из трёх уравнений первого порядка в общем решении должно быть три независимых столбца с тремя произвольными постоянными.
+\end{definitionHSE}
+
+\begin{keyformula}
+\textbf{Спектральный критерий.}
+\begin{itemize}
+\item Если все \(\Re\lambda<0\), нуль асимптотически устойчив.
+\item Если есть \(\Re\lambda>0\), нуль неустойчив.
+\item Когда все \(\Re\lambda\le0\) и есть корни с \(\Re\lambda=0\), проверяем именно их клетки. Все они размера \(1\) --- устойчивость без асимптотической устойчивости. Есть клетка размера \(>1\) --- неустойчивость.
+\end{itemize}
+\end{keyformula}
+
+\begin{exampleHSE}[Вариант 15. Кратный корень и нулевая мода]
+\[
+ A=\begin{pmatrix}7&-6&-4\\18&-16&-10\\-13&12&7\end{pmatrix},
+ \qquad \chi_A(\lambda)=\lambda(\lambda+1)^2 .
+\]
+Возьмём столбцы \(u=(2,1,2)^{\mathsf T}\), \(v=(0,-2,3)^{\mathsf T}\),
+\(w=(1,0,2)^{\mathsf T}\). Здесь \(Au=0\), \((A+I)v=0\).
+Для присоединённого вектора \(w\) проверьте равенство \((A+I)w=v\). Отсюда
+\[
+ X(t)=C_1u+\e^{-t}\bigl[C_2v+C_3(tv+w)\bigr].
+\]
+\textbf{Вывод об устойчивости.} Член \(t\e^{-t}\) затухает, а \(C_1u\) остаётся постоянным. Нуль устойчив, но не асимптотически устойчив. Все решения имеют ту же устойчивость: разность любых двух решений удовлетворяет \(\dot Z=AZ\). Неустойчивых решений в этом варианте нет.
+\end{exampleHSE}
+
+\begin{remarkHSE}[Если просят привести неустойчивое решение]
+В пробном варианте 2 \(Av=v\) для \(v=(1,1,2)^{\mathsf T}\), так что \(X(t)=\e^t v\) --- подходящий пример. Даже к затухающему решению этой системы можно прибавить \(\eta\e^t v\): начальное отклонение сколь угодно мало, а затем оно растёт. Поэтому затухание отдельного решения ещё не доказывает его устойчивость.
+\end{remarkHSE}
+
+\clearpage
+\subsection{Неоднородная система и подбор частного решения}
+Для \(\dot X=AX+f(t)\) сначала найти общее решение однородной системы \(X_{\text{одн}}\). Разбить \(f\) на слагаемые, сложить их частные решения и записать \(X=X_{\text{одн}}+X_{\text{ч}}\).
+
+\begin{gather*}
+\dot{X}=AX+F_1(t)+F_2(t)+\ldots\\
+X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс},1}+X_{\text{чнс},2}+\ldots
+\end{gather*}
+То есть мы отдельное решаем системы
+\[
+\begin{aligned}
+\dot X&=AX,\\
+\dot X&=AX+F_1(t),\\
+\dot X&=AX+F_2(t).
+\end{aligned}
+\]
+
+\begin{definitionHSE}[Что подставлять вместо частного решения]
+\begin{itemize}
+\item Для постоянной \(g\) попробовать постоянный вектор \(c\), тогда \(Ac=-g\). Для многочлена по \(t\) при обратимой \(A\) взять векторный многочлен той же степени и сравнить коэффициенты.
+\item Для \(\e^{\mu t}g\) попробовать \(X_{\text{ч}}=\e^{\mu t}c\). Получаем \((\mu I-A)c=g\). Если матрица вырождена, проверить совместность. Для простой резонансной моды подходит \(\e^{\mu t}(tu+v)\), где
+\[
+ (\mu I-A)u=0,\qquad u+(\mu I-A)v=g .
+\]
+\item Для \(a\cos\omega t+b\sin\omega t\) при \(i\omega\notin\sigma(A)\) положить \(X_{\text{ч}}=U\cos\omega t+V\sin\omega t\). Сравнение коэффициентов даёт две векторные проверки
+\[
+ \omega V=AU+a,\qquad -\omega U=AV+b.
+\]
+\end{itemize}
+При резонансе или сложном правом слагаемом всегда применима вариация постоянных:
+\(X_{\text{ч}}(t)=\int_{t_0}^{t}\e^{A(t-\tau)}f(\tau)\,\dd\tau\).
+\end{definitionHSE}
+
+\begin{exampleHSE}[Вариант 15. Экспонента и гармоника]
+\[
+ A=\begin{pmatrix}2&5\\-5&2\end{pmatrix},\qquad
+ f(t)=\e^{2t}\binom{25}{-30}+\binom{10}{-19}\cos3t+\binom{5}{-4}\sin3t .
+\]
+Спектр \(2\pm5i\). Число \(2\) не является собственным значением, поэтому для экспоненты берём \((2I-A)c=(25,-30)^{\mathsf T}\).
+\textbf{Проверка знака.} Первая строка даёт \(-5c_2=25\), откуда \(c_2=-5\). В итоге \(c=(-6,-5)^{\mathsf T}\).
+Для гармоники получаем \(U=(-5,0)^{\mathsf T}\), \(V=(0,2)^{\mathsf T}\). Складываем оба частных решения с однородным, сохраняя множитель \(\e^{2t}\) у обеих его колонок.
+\[
+ X(t)=\e^{2t}\begin{pmatrix}\cos5t&\sin5t\\-\sin5t&\cos5t\end{pmatrix}\binom{C_1}{C_2}
+      +\e^{2t}\binom{-6}{-5}+\binom{-5\cos3t}{2\sin3t}.
+\]
+\end{exampleHSE}
+
+\begin{keyformula}
+\textbf{Существуют ли устойчивые решения?} Для двух решений с одной и той же правой частью \(Z=X_1-X_2\) удовлетворяет \(\dot Z=AZ\). Поэтому спектральный критерий со стр.~\pageref{sec:kr-two-stability} даёт один вывод для всех решений. В варианте 15 расстояние между решениями растёт как \(\e^{2t}\) при любом ненулевом начальном отклонении. Устойчивых решений нет.
+\end{keyformula}
+
+\begin{remarkHSE}[Пробный вариант 2. Где действительно появляется резонанс]
+Для \(A=\left(\begin{smallmatrix}2&4\\-12&-12\end{smallmatrix}\right)\) и слагаемого \(\e^{-4t}(54,-100)^{\mathsf T}\) число \(-4\) --- простое собственное значение. Подстановка только \(\e^{-4t}c\) даёт несовместную систему. Возьмём \(u=(16,-24)^{\mathsf T}\), \(v=(-5,-2)^{\mathsf T}\). Тогда \((-4I-A)u=0\) и \(u+(-4I-A)v=(54,-100)^{\mathsf T}\). Искомый вклад равен \(\e^{-4t}(tu+v)\). Гармоническое слагаемое правой части подбирается отдельно. Оба корня (\(-4\) и \(-6\)) отрицательны, поэтому все решения асимптотически устойчивы.
+\end{remarkHSE}
+
+\clearpage
+\subsection{Фазовый портрет на плоскости}
+\label{subsec:kr2-phase}
+\begin{taskHSE}[Задача 3]
+Постройте фазовый портрет системы, найдите положения равновесия системы, определите их тип и исследуйте положения равновесия на устойчивость.
+\end{taskHSE}
+
+Для \(\dot x=P=ax+by,\ \dot y=Q=cx+dy\) решите \(P=Q=0\).
+При \(D=\det A\ne0\) схема даёт тип единственного равновесия \(O=(0,0)\).
+При \(D=0\) равновесия составляют \(\ker A\), их устойчивость определяет спектральный критерий на стр.~\pageref{sec:kr-two-stability}.
+
+\begin{center}
+\begin{tikzpicture}[
+    font=\small, >={Stealth[length=2.2mm]},
+    odestep/.style={draw=HSEblue, thick, rounded corners=4pt, fill=HSEblue!6,
+                    align=flush left, inner sep=5pt, text width=16.2cm},
+    odeask/.style={draw=HSEorange!85!black, thick, rounded corners=10pt, fill=HSEorange!10,
+                   align=center, inner sep=5pt},
+    odeleaf/.style={draw=HSEgreen!70!black, thick, rounded corners=4pt, fill=HSEgreen!6,
+                    align=flush left, inner sep=5pt, text width=4.95cm, anchor=north},
+    odefin/.style={draw=HSEred!80!black, thick, rounded corners=4pt, fill=HSEred!5,
+                   align=flush left, inner sep=6pt, text width=16.2cm, anchor=north},
+    odelab/.style={font=\footnotesize\itshape, fill=white, inner sep=1.5pt},
+    arrow/.style={->, thick, HSEgray}
+  ]
+  \node[odestep] (start) at (0,0) {%
+    \textbf{Корни.} Из \(\det(A-\lambda I)=0\) получаем \(\lambda_{1,2}=(T\pm\sqrt{T^2-4D})/2\), где \(T=\tr A\).\\[2pt]
+    \textbf{Собственные векторы.} Для каждого \(\lambda\in\R\) найдите базис решений \((A-\lambda I)v=0\).};
+
+  \node[odeask, anchor=north] (real) at ($(start.south)+(0,-.28)$) {Корни вещественные?};
+  \node[odeask, anchor=north] (distinct) at ($(real.south)+(-2.82,-.32)$) {Корни различны?};
+  \draw[arrow] (start.south) -- (real.north);
+  \draw[arrow] (real.west) -| node[odelab,pos=.25] {да} (distinct.north);
+
+  \coordinate (fork) at ($(distinct.south)+(0,-.28)$);
+  \node[odeleaf] (simple) at ($(fork)+(-2.83,-.35)$) {%
+    \textbf{Вещественные \(\lambda_1\ne\lambda_2\)}\\[2pt]
+    \(\lambda_1\lambda_2<0\) --- \textit{седло}, неустойчиво.\\
+    \(\lambda_1\lambda_2>0\) --- \textit{обыкновенный (простой) узел}. Все траектории, кроме быстрой прямой, касаются в \(O\) медленной (меньшее \(|\lambda|\)).};
+  \node[odeleaf] (repeated) at ($(fork)+(2.82,-.35)$) {%
+    \textbf{Кратный корень}\\[2pt]
+    \(\lambda_1=\lambda_2=\lambda\ne0\).\\
+    Один базисный вектор --- \textit{вырожденный узел}.\\
+    Два --- \textit{дикритический узел}. Тогда \(A=\lambda I\), все лучи инвариантны.};
+  \node[odeleaf] (complex) at ($(fork)+(8.47,-.35)$) {%
+    \textbf{Комплексная пара}\\[2pt]
+    \(\lambda_{1,2}=\alpha\pm i\beta,\ \beta\ne0\).\\
+    \(\alpha=0\) даёт \(\pm i\beta\) --- \textit{центр}, устойчив без притяжения.\\
+    \(\alpha\ne0\) --- \textit{фокус}.\\
+    В \((1,0)\) при \(\dot y>0\) обход против часовой стрелки, при \(\dot y<0\) --- по часовой.};
+  \draw[arrow] (real.east) -| node[odelab,pos=.25] {нет} (complex.north);
+  \draw[thick,HSEgray] (distinct.south) -- (fork);
+  \draw[arrow] (fork) -| node[odelab,pos=.25] {да} (simple.north);
+  \draw[arrow] (fork) -| node[odelab,pos=.25] {нет} (repeated.north);
+
+  \path let \p1=(simple.south), \p2=(repeated.south), \p3=(complex.south) in
+    coordinate (low) at (0,{min(\y1,\y2,\y3)});
+  \node[odefin] (final) at ($(low)+(0,-.33)$) {%
+    \textbf{Узлы и фокус.} При \(\Re\lambda_{1,2}<0\) асимптотически устойчивы, при \(\Re\lambda_{1,2}>0\) неустойчивы.};
+  \foreach \n in {simple,repeated,complex}
+    \draw[arrow] (\n.south) -- (\n.south |- final.north);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Собственные прямые.} Для каждого \(v=(p,q)^{\mathsf T}\) проведите прямую \(qx-py=0\). На ней \(X(t)=C\e^{\lambda t}v\). При \(\lambda<0\) стрелки идут к \(O\), при \(\lambda>0\) --- от \(O\).
+
+\textbf{Изоклины.} При \(P\ne0\) из \(y'=Q/P\) получаем \(Q=kP\) для наклона \(k\). Вне равновесия на \(Q=0\) штрихи горизонтальны, на \(P=0\) вертикальны. Проведите через них траектории со стрелками по вектору \((P,Q)\).
+
+\begin{exampleHSE}[Вариант 15. Собственные прямые и изоклины седла]
+\[
+ \dot x=-6x-3y,\qquad \dot y=10x+7y,\qquad
+ \chi_A(\lambda)=\lambda^2-\lambda-12=(\lambda+3)(\lambda-4).
+\]
+Имеем \(D=-12\). Начало координат --- единственное равновесие, неустойчивое седло.
+Для \(\lambda=-3\) получаем \(v_-=(1,-1)^{\mathsf T}\), для \(\lambda=4\) ---
+\(v_+=(3,-10)^{\mathsf T}\). Поэтому по \(y=-x\) движение идёт к нулю,
+по \(y=-10x/3\) --- от нуля. Лучи этих прямых задают четыре исключительных направления. \textbf{На портрете} подпишите обе прямые и в каждом секторе нарисуйте по траектории со стрелкой.
+
+Из уравнения \(y'=(10x+7y)/(-6x-3y)\) видно, что касательные горизонтальны при \(10x+7y=0\), то есть на \(y=-10x/7\) вне \(O\).
+\[
+\begin{array}{c|cccc}
+\text{прямая} & y=-10x/7 & y=-2x & x=0 & y=0\\ \hline
+\text{наклон касательной вне }O & 0 & \text{вертикаль} & -7/3 & -5/3
+\end{array}
+\]
+Например, в точке \((1,1)\) скорость равна \((-9,17)\), значит, стрелка направлена влево и вверх.
+\end{exampleHSE}
+
+\clearpage
+\begin{center}
+{\lectureheadfont\color{HSEdarkblue} Вариант 15. От поля направлений к фазовому портрету}\par
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=Stealth,font=\footnotesize\sffamily,
+   guide/.style={HSEorange!85!black,dashed},tangent/.style={->,HSEdarkblue,semithick},
+   orbit/.style={HSEblue,semithick},eigen/.style={HSEteal,thick}]
+\newcommand{\portraitaxes}{%
+  \draw[HSEgray,->] (-2.3,0)--(2.4,0) node[below] {$x$};
+  \draw[HSEgray,->] (0,-1.85)--(0,1.9) node[right] {$y$};}
+\begin{scope}
+  \portraitaxes
+  \draw[guide] (-1.19,1.7)--(1.19,-1.7);
+  \draw[guide] (-.85,1.7)--(.85,-1.7);
+  \foreach \s in {-1,1}{
+    \foreach \u in {.43,.83,1.09}{
+      \draw[tangent] ({\s*(\u+.13)},{-10*\s*\u/7})--({\s*(\u-.13)},{-10*\s*\u/7});}
+    \foreach \u in {.35,.72}{
+      \draw[tangent] ({\s*\u},{\s*(-2*\u+.15)})--({\s*\u},{\s*(-2*\u-.15)});}
+    \foreach \u in {.7,1.28}{
+      \draw[tangent] ({\s*(\u+.08)},{-.13333*\s})--({\s*(\u-.08)},{.13333*\s});
+      \draw[tangent] ({.066*\s},{\s*(\u-.154)})--({-.066*\s},{\s*(\u+.154)});}
+  }
+  \fill (0,0) circle (1.1pt);
+  \node[align=center] at (0,-2.16) {\(y=-10x/7\) --- горизонтальные штрихи,\\\(y=-2x\) --- вертикальные};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+  \portraitaxes
+  \begin{scope}
+    \clip (-2.17,-1.76) rectangle (2.17,1.76);
+    \draw[eigen] (-1.8,1.8)--(1.8,-1.8);
+    \draw[eigen] (-.54,1.8)--(.54,-1.8);
+    \foreach \s in {-1,1}{
+      \draw[eigen,->] ({1.43*\s},{-1.43*\s})--({1.12*\s},{-1.12*\s});
+      \draw[eigen,->] ({.31*\s},{-10*.31*\s/3})--({.41*\s},{-10*.41*\s/3});
+    }
+    % X(t) = u(t)(1,-1) + v(t)(3,-10), u'= -3u, v'=4v.
+    \foreach \a/\b in {.40/.038,-.40/-.038,.78/-.07,-.78/.07}{
+      \def\px{\a*exp(-3*\t)+3*\b*exp(4*\t)}
+      \def\py{-\a*exp(-3*\t)-10*\b*exp(4*\t)}
+      \draw[orbit,->] plot[variable=\t,domain=-.65:.11,samples=42] ({\px},{\py});
+      \draw[orbit] plot[variable=\t,domain=.11:.66,samples=28] ({\px},{\py});
+    }
+  \end{scope}
+  \fill (0,0) circle (1.2pt);
+  \node[align=center] at (0,-2.16) {\(y=-x\) к нулю, \(y=-10x/3\) от нуля\\Синие кривые --- траектории между ними};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{exampleHSE}[Пробный вариант 1. Построение по изоклинам]
+\(\dot x=y,\quad\dot y=8x-2y\). Начало координат --- неустойчивое седло. Уравнение
+\(\lambda^2+2\lambda-8=0\) даёт \(\lambda=-4,\,2\).
+Из \(\dot x=y\) на собственной прямой следует \(y=\lambda x\).
+Проводим \(y=-4x\) со стрелками к нулю и \(y=2x\) со стрелками от нуля.
+Наклон \(y'=(8x-2y)/y\) равен нулю на \(y=4x\), равен \(-2\) на \(x=0\);
+на \(y=0\) касательная вертикальна. При \(x>0,\ y=0\) скорость \((0,8x)\)
+направлена вверх. Эти ориентиры задают ветви между сепаратрисами.
+\end{exampleHSE}
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,>=Stealth,font=\footnotesize\sffamily,
+  phaseaxis/.style={->,draw=HSEgray,thin},
+  phaseorbit/.style={draw=HSEblue,semithick,line cap=round},
+  phaseeig/.style={draw=HSEteal,semithick},
+  phasehead/.style={font=\small\lectureheadfont,text=HSEdarkblue},
+  phasecap/.style={font=\footnotesize\sffamily,align=center}
+]
+\newcommand{\phaseaxes}{%
+  \draw[phaseaxis] (-2.05,0)--(2.05,0) node[below left,inner sep=1pt] {$x$};
+  \draw[phaseaxis] (0,-1.47)--(0,1.52) node[above left,inner sep=1pt] {$y$};}
+\begin{scope}
+  \node[phasehead] at (0,1.99) {Пробный 1. Седло};
+  \phaseaxes
+  \begin{scope}
+    \clip (-1.92,-1.43) rectangle (1.92,1.43);
+    \draw[phaseeig] (-.36,1.44)--(.36,-1.44);
+    \draw[phaseeig] (-.72,-1.44)--(.72,1.44);
+    \foreach \s in {-1,1}{
+      \draw[phaseeig,->] ({.31*\s},{-1.24*\s})--({.23*\s},{-.92*\s});
+      \draw[phaseeig,->] ({.40*\s},{.80*\s})--({.57*\s},{1.14*\s});}
+    \foreach \a in {-1,1}{\foreach \b in {-1,1}{
+      \def\trialX{\a*.145*exp(-4*\t)+\b*.21*exp(2*\t)}
+      \def\trialY{-4*\a*.145*exp(-4*\t)+2*\b*.21*exp(2*\t)}
+      \draw[phaseorbit,->] plot[variable=\t,domain=-.63:.12,samples=42] ({\trialX},{\trialY});
+      \draw[phaseorbit] plot[variable=\t,domain=.12:.85,samples=36] ({\trialX},{\trialY});}}
+  \end{scope}
+  \fill[HSEdarkgray] (0,0) circle (1.1pt);
+  \node[phasecap] at (0,-1.90) {$y=-4x$ к нулю,\\$y=2x$ от нуля};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+  \node[phasehead] at (0,1.99) {Пробный 2. Фокус};
+  \phaseaxes
+  % Exact orbits x=r exp(7t) cos(2t+phi), y=-2r exp(7t) sin(2t+phi).
+  \foreach \ang/\radius in {0/1.76,90/.69,180/1.76,270/.69}{
+    \def\focuspathX{\radius*exp(7*\t)*cos(deg(2*\t)+\ang)}\def\focuspathY{-2*\radius*exp(7*\t)*sin(deg(2*\t)+\ang)}
+    \draw[phaseorbit,->] plot[variable=\t,domain=-.72:-.061,samples=40] ({\focuspathX},{\focuspathY});
+    \draw[phaseorbit] plot[variable=\t,domain=-.061:0,samples=7] ({\focuspathX},{\focuspathY});
+  }
+  \fill[HSEdarkgray] (0,0) circle (1.1pt);
+  \node[phasecap] at (0,-1.90) {$\lambda=7\pm2i$\\От нуля, по часовой стрелке};
+\end{scope}
+\begin{scope}[xshift=10.2cm]
+  \node[phasehead] at (0,1.99) {Пробный 3. Узел};
+  \phaseaxes
+  \begin{scope}
+    \clip (-1.92,-1.43) rectangle (1.92,1.43);
+    \draw[phaseeig] (-1.88,0)--(1.88,0);
+    \draw[phaseeig] (-1.88,.94)--(1.88,-.94);
+    \foreach \d in {-1,1}{
+      \draw[phaseeig,->] ({1.17*\d},0)--({.82*\d},0);
+      \draw[phaseeig,->] ({1.33*\d},{-.665*\d})--({1.02*\d},{-.51*\d});
+      \foreach \k/\hi/\arr in {2.1/1.36/.83,-1.05/.73/.49}{
+        \def\nodepathX{\d*(-2*\t+\k*\t*\t)}\def\nodepathY{\d*\t}
+        \draw[phaseorbit,->] plot[variable=\t,domain=\hi:\arr,samples=28] ({\nodepathX},{\nodepathY});
+        \draw[phaseorbit] plot[variable=\t,domain=\arr:.015,samples=23] ({\nodepathX},{\nodepathY});
+      }
+    }
+  \end{scope}
+  \fill[HSEdarkgray] (0,0) circle (1.1pt);
+  \node[phasecap] at (0,-1.90) {$\lambda=-2,-1$\\Стрелки направлены к нулю};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Пробный вариант 2.} При \(\dot x=7x+y,\ \dot y=-4x+7y\) корни \(7\pm2i\).
+Начало координат --- неустойчивый фокус. В точке \((1,0)\) скорость \((7,-4)\),
+поэтому спирали раскручиваются по часовой стрелке. На \(y=4x/7\) вне \(O\) касательные горизонтальны, на \(y=-7x\) вертикальны.
+
+\textbf{Пробный вариант 3.} При \(\dot x=-2x-2y,\ \dot y=-y\) корни \(-2,-1\).
+Начало координат --- асимптотически устойчивый узел. Быстрая собственная прямая \(y=0\), медленная \(x=-2y\).
+Поскольку \((x+2y)'=-2(x+2y)\), при \(y\ne0\) траектории имеют вид \(x+2y=Cy^2\).
+Они подходят к нулю по касательной \(x=-2y\).
+
+\clearpage
+\subsection{Устойчивость заданного решения по определению}
+\begin{definitionHSE}[Как проверять устойчивость по Ляпунову]
+Найдите общее решение \(x(t;C)\). Из условия \(x(t_0)=x_0\) определите
+\(C_0\) и выпишите заданное решение \(x(t)=x(t;C_0)\).
+Для сравнения возьмите произвольное соседнее решение
+\(\widetilde x(t)=x(t;\widetilde C)\).
+\begin{enumerate}
+\item Проверьте, что при достаточно близких начальных данных решения
+продолжимы на всю полуось \(t\ge t_0\).
+\item Пусть \(\varepsilon>0\). Подберите \(\delta>0\) так, чтобы
+\[
+ |\widetilde x(t_0)-x_0|<\delta
+ \quad\Longrightarrow\quad
+ |\widetilde x(t)-x(t)|<\varepsilon \qquad \text{для всех }t\ge t_0.
+\]
+Одно и то же \(\delta\) должно подходить для всех таких \(\widetilde x\) и всех \(t\ge t_0\).
+\end{enumerate}
+Для асимптотической устойчивости дополнительно проверьте, что
+\(\lvert\widetilde x(t)-x(t)\rvert\to0\) при \(t\to+\infty\)
+для всех решений из некоторой начальной окрестности.
+\end{definitionHSE}
+
+\begin{exampleHSE}[Пробный вариант 1. Устойчивость без притяжения]
+\(\cos t\,\dot x+\sin t\,x=2\sin t,\qquad x(3)=2.\)
+
+\textbf{I. Однородное уравнение.} На промежутке, где \(\cos t\ne0\),
+получаем \(\dot x+\tg t\,x=0\). При \(x\ne0\) имеем
+\(\ln|x|=\ln|\cos t|+\mathrm{const}\), откуда \(x=C\cos t\).
+При \(C=0\) сюда входит и нулевое решение.
+
+\textbf{II. Вариация постоянной.} Подстановка \(x=C(t)\cos t\) в исходное уравнение даёт
+\[
+ C'(t)\cos^2t=2\sin t
+ \quad\Longrightarrow\quad C(t)=\frac{2}{\cos t}+C_1
+ \quad\Longrightarrow\quad x(t)=2+C_1\cos t.
+\]
+Эта формула удовлетворяет уравнению и в нулях косинуса.
+В каждой такой точке односторонние производные \(-C_1\sin t\) должны совпадать,
+поэтому константа одинакова на соседних промежутках. Все решения продолжимы вправо.
+
+\textbf{III. Сравнение решений.} Из \(2+C_1\cos3=2\) следует \(C_1=0\).
+Значит, \(x(t)=2\), а \(\widetilde x(t)=2+\widetilde C\cos t\).
+Пусть \(\varepsilon>0\). Возьмём \(\delta=\varepsilon|\cos3|\). Тогда
+\[
+ |\widetilde x(3)-2|=|\widetilde C|\,|\cos3|<\delta
+ \quad\Longrightarrow\quad
+ |\widetilde x(t)-x(t)|=|\widetilde C|\,|\cos t|
+ \le|\widetilde C|<\varepsilon \qquad(t\ge3).
+\]
+Решение \textbf{устойчиво}. При \(t=2\pi k\), \(k\to\infty\), отклонение равно
+\(|\widetilde C|\) даже для сколь угодно малого \(\widetilde C\ne0\).
+Асимптотической устойчивости нет.
+\end{exampleHSE}
+
+\begin{keyformula}
+\textbf{Как оценить разность для линейного уравнения.}
+Если \(\dot x=a(t)x+b(t)\) и коэффициенты непрерывны при \(t\ge t_0\),
+то для \(h=\widetilde x-x\) имеем \(\dot h=a(t)h\) и
+\[
+ h(t)=h(t_0)G(t),\qquad G(t)=\exp\!\left(\int_{t_0}^{t}a(\tau)\,\dd\tau\right).
+\]
+При \(M=\sup_{t\ge t_0}G(t)<\infty\) подходит \(\delta=\varepsilon/M\).
+Если также \(G(t)\to0\), получаем асимптотическую устойчивость.
+При неограниченном \(G\) любое ненулевое начальное отклонение со временем превышает \(1\) по модулю.
+\end{keyformula}
+
+\clearpage
+\begin{exampleHSE}[Пробный вариант 3. Отклонение сначала растёт]
+\(\dot x=(4-t^2)x,\qquad x(0)=2.\)
+
+\textbf{Общее и заданное решения.} Разделяя переменные при \(x\ne0\), получаем
+\(\ln|x|=4t-t^3/3+\mathrm{const}\). Обозначим \(g(t)=\e^{4t-t^3/3}\).
+Общее решение \(x=Cg(t)\) включает \(x=0\) и определено при всех \(t\ge0\).
+Так как \(g(0)=1\), заданное решение \(x(t)=2g(t)\), а соседнее
+\(\widetilde x(t)=\widetilde Cg(t)\).
+
+\textbf{Выбор \(\delta\).} Начальное отклонение равно \(|\widetilde C-2|\).
+Чтобы оценить его рост на всей полуоси, найдём максимум \(g\) по знаку производной.
+\[
+ g'(t)=(4-t^2)g(t),\qquad
+ \begin{array}{c|ccccc}
+ t & 0 && 2 && +\infty\\ \hline
+ g'(t) && + & 0 & - &\\
+ g(t) & 1 & \nearrow & \e^{16/3} & \searrow & 0
+ \end{array}
+\]
+Итак, \(g(t)\le g(2)=\e^{16/3}<\e^6\). Для любого \(\varepsilon>0\)
+возьмём \(\delta=\varepsilon/\e^6\). Если \(|\widetilde C-2|<\delta\), то
+\[
+ |\widetilde x(t)-x(t)|=|\widetilde C-2|\,g(t)
+ \le|\widetilde C-2|\,\e^{16/3}<\varepsilon \qquad(t\ge0).
+\]
+Наконец, \(4t-t^3/3\to-\infty\), поэтому отклонение стремится к нулю
+при любом \(\widetilde C\). Заданное решение \textbf{асимптотически устойчиво}.
+\end{exampleHSE}
+
+\begin{exampleHSE}[Вариант 15. Как доказать неустойчивость]
+\(\dot x=2t(x+1),\qquad x(0)=0.\)
+Замена \(y=x+1\) даёт \(\dot y=2ty\), откуда \(x=C\e^{t^2}-1\).
+Начальное условие даёт \(C=1\). Сравниваем соседнее решение с константой
+\(\widetilde C\) с заданным решением \(x(t)=\e^{t^2}-1\) в тот же момент \(t\).
+\[
+ |\widetilde x(0)-x(0)|=|\widetilde C-1|,\qquad
+ |\widetilde x(t)-x(t)|=|\widetilde C-1|\,\e^{t^2}.
+\]
+\textbf{Доказательство по определению.} Зафиксируем \(\varepsilon_0=1\). Каково бы ни было \(\delta>0\), положим
+\(r=\min\{\delta/2,1/2\}\) и \(\widetilde C=1+r\). Начальное отклонение
+\(r<\delta\), а в момент \(t_*=\sqrt{\ln(1/r)}\) оно равно \(1\).
+Следовательно, заданное решение \textbf{неустойчиво}.
+\end{exampleHSE}
+
+\begin{remarkHSE}[Пробный вариант 2. Сравнение через разность решений]
+Для \(\dot x=t-x,\ x(4)=0\) разность \(h=\widetilde x-x\) удовлетворяет
+\(\dot h=-h\). Оба решения продолжаются на всю полуось \(t\ge4\), и
+\[
+ |h(t)|=|h(4)|\,\e^{-(t-4)}\le|h(4)|.
+\]
+Для \(\varepsilon>0\) годится \(\delta=\varepsilon\), а при \(t\to+\infty\)
+имеем \(h(t)\to0\). Заданное решение \textbf{асимптотически устойчиво}.
+\end{remarkHSE}
 
 \end{document}

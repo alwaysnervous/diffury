@@ -425,6 +425,11 @@ y^{(n)}=f\bigl(x,y,y',\ldots,y^{(n-1)}\bigr)
 \end{definitionHSE}
 Для первого порядка это \(y'=f(x,y)\). Уравнение в иной форме записи называют уравнением \textit{неразрешённого вида}.
 
+Ещё один пример уравнения, разрешённого относительно производной:
+\[
+ y'=-a(x)y+y^\alpha.
+\]
+
 \section[Геометрическая интерпретация ОДУ\examtag{вопрос~2}]{Геометрическая интерпретация ОДУ первого порядка}
 \examquestions{2}
 
@@ -739,7 +744,7 @@ y=\varphi(x,C),\qquad C\in E\subset\mathbb{R},
 
 Теорема о неявной функции утверждает: если функция \(F\) непрерывно дифференцируема в окрестности точки \((x_0,y_0)\), причём \(F(x_0,y_0)=0\) и \(F'_y(x_0,y_0)\neq 0\), то в некоторой окрестности этой точки уравнение \(F(x,y)=0\) однозначно разрешимо относительно \(y\), то есть задаёт \(y\) как функцию от \(x\).
 
-\subsection{Примеры построения интегральных кривых\examtag{к вопросам 1 и 2}}
+\subsection{Примеры построения интегральных кривых}
 
 \begin{exampleHSE}[Уравнение $y'=-x/y$]
 \[
@@ -791,6 +796,61 @@ y\dd y=-x\dd x,
 
 % TODO: рисунок изоклин и интегральных прямых (страница 9 исходника).
 \end{exampleHSE}
+
+\Needspace{.72\textheight}
+\section[Движение по окружности\examtag{вопрос~3}]{Движение по окружности}
+\examquestions{3}
+
+\begin{exampleHSE}[Особые точки двух систем]
+\[
+ \text{1)}\quad
+ \begin{cases}
+ \dot{x}^1=-x^2,\\ \dot{x}^2=x^1,
+ \end{cases}
+ \qquad\qquad
+ \text{2)}\quad
+ \begin{cases}
+ \dot{x}^1=-(x^2)^2\,\e^{x^1},\\ \dot{x}^2=0.
+ \end{cases}
+\]
+У первой системы особой точкой является только начало координат.
+Во второй системе стационарны все точки прямой $x^2=0$.
+\end{exampleHSE}
+
+\begin{exampleHSE}[Движение по окружности]
+Вернёмся к системе $\dot{x}^1=-x^2$, $\dot{x}^2=x^1$.
+Из второго уравнения следует $\ddot{x}^2=\dot{x}^1=-x^2$, поэтому
+$\ddot{x}^2+x^2=0$ и
+\[
+ \begin{cases}
+ x^2=C_1\cos t+C_2\sin t,\\
+ x^1=-C_1\sin t+C_2\cos t.
+ \end{cases}
+\]
+При $C_1=0$, $C_2=R>0$ получаем $x^1=R\cos t$, $x^2=R\sin t$.
+Точка движется по окружности радиуса $R$ против часовой стрелки.
+В частности, в точке $(1,0)$ вектор скорости равен
+\[
+ \left.\begin{pmatrix}-x^2\\x^1\end{pmatrix}\right|_{(1,0)}
+ =\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=1.25,font=\small]
+  \draw[->] (-1.75,0)--(1.95,0) node[right] {$x^1$};
+  \draw[->] (0,-1.66)--(0,1.76) node[above] {$x^2$};
+  \foreach \r in {.55,1,1.45}{
+    \draw[HSEblue] (0,0) circle[radius=\r];
+    \draw[HSEblue,->] (\r,0) arc[start angle=0,end angle=56,radius=\r];
+  }
+  \fill (0,0) circle[radius=1.5pt];
+  \fill (1,0) circle[radius=1.5pt] node[below right] {$(1,0)$};
+  \draw[HSEgreen,very thick,->] (1,0)--(1,1);
+\end{tikzpicture}
+\end{center}
+\end{exampleHSE}
+
+Вектор скорости направлен по касательной к траектории. Стрелки на
+нестационарной траектории указывают направление движения при возрастании $t$.
 
 \section[Задача Коши. Теорема Коши--Липшица\examtag{вопрос~4}]{Задача Коши. Теорема Коши--Липшица}
 \label{sec:cauchy-lipschitz}
@@ -1114,8 +1174,7 @@ y'=f(x,y)
 \end{tikzpicture}
 \end{center}
 
-\section[Условия существования и единственности решения\examtag{вопрос~4}]{Условия существования и единственности решения}
-\noindent{\small Продолжение ответа на вопрос~4 (см.~\hyperref[sec:cauchy-lipschitz]{\S\,\ref*{sec:cauchy-lipschitz}}).}\par
+\subsection[Условия существования и единственности решения]{Условия существования и единственности решения}
 
 \begin{remarkHSE}[Условие Липшица при ограниченной производной по \(y\)]
 Если $\dfrac{\partial f}{\partial y}$ существует и \(\left|\dfrac{\partial f}{\partial y}(x,y)\right|\le L\) на $\Pi$, то \(f\) липшицева по \(y\) с той же константой.
@@ -1298,116 +1357,6 @@ plot[
 Это противоречие доказывает, что на \(\Pi\) условие Липшица нарушено.
 \end{proof}
 
-% 21.09.2026, 11:21:10 — IMG_20261118_154557_259.jpg
-\subsection[Линейное уравнение первого порядка\examtag{вопрос~7}]{Применение теоремы Коши--Липшица к линейному уравнению первого порядка}
-\examquestions{7}
-
-Рассмотрим линейное неоднородное уравнение первого порядка
-\[
- y'+a(x)y=b(x),\qquad a,b\in C(\alpha,\beta),\quad (\alpha,\beta)\subset\R.
-\]
-Через каждую точку \((x_0,y_0)\) полосы
-\[
- G=\{(x,y):x\in(\alpha,\beta),\ y\in\R\}=(\alpha,\beta)\times\R
-\]
-проходит единственное локальное решение с начальным условием \(y(x_0)=y_0\).
-
-\begin{center}
-\begin{tikzpicture}[>=Stealth,font=\small]
-  \fill[HSEblue!8] (.9,-.82) rectangle (3.45,1.05);
-  \draw[HSEblue,dashed] (.9,-.82)--(.9,1.05) (3.45,-.82)--(3.45,1.05);
-  \draw[->] (-.3,0)--(4.15,0) node[right] {$x$};
-  \draw[->] (0,-.82)--(0,1.13) node[above] {$y$};
-  \node[below left] at (.9,0) {$\alpha$};
-  \node[below right] at (3.45,0) {$\beta$};
-  \node[HSEblue] at (2.16,.64) {$G$};
-\end{tikzpicture}
-\end{center}
-
-\begin{proof}
-Разрешим уравнение относительно производной:
-\[
- y'=f(x,y),\qquad f(x,y)=-a(x)y+b(x).
-\]
-Функции \(f\) и \(\partial f/\partial y=-a(x)\) непрерывны в \(G\).
-По следствию из теоремы Коши--Липшица в окрестности каждой точки
-\((x_0,y_0)\in G\) решение задачи Коши существует и единственно.
-\end{proof}
-
-Ещё один пример уравнения, разрешённого относительно производной:
-\[
- y'=-a(x)y+y^\alpha.
-\]
-
-% 21.09.2026, 11:29:41 — IMG_20261118_154558_056.jpg
-\subsection[Задача Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка\examtag{вопрос~11}]{Существование и единственность решения задачи Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка}
-\examquestions{11}
-
-Для уравнения, разрешённого относительно старшей производной, задача
-Коши состоит в нахождении решения со следующими начальными данными:
-\[
- \begin{cases}
- y^{(n)}=F(x,y,y',\ldots,y^{(n-1)}),\\
- y(x_0)=y_0,\quad y'(x_0)=y_0^1,\quad\ldots,\quad
- y^{(n-1)}(x_0)=y_0^{n-1}.
- \end{cases}
-\]
-Здесь \(y_0^j\) обозначает заданное значение производной порядка \(j\).
-
-\begin{theoremHSE}[Достаточные условия существования и единственности]
-Пусть функция \(F(x,y,y_1,\ldots,y_{n-1})\) определена и непрерывна в
-области \(G\subset\R^{n+1}\), а точка
-\((x_0,y_0,y_0^1,\ldots,y_0^{n-1})\) принадлежит \(G\).
-Пусть в \(G\) существуют и непрерывны частные производные
-\[
- \frac{\partial F}{\partial y},\quad \frac{\partial F}{\partial y_1},
- \quad\ldots,\quad \frac{\partial F}{\partial y_{n-1}}.
-\]
-Тогда существует \(h>0\), для которого задача Коши имеет единственное
-решение на отрезке \(J=[x_0-h,x_0+h]\).
-\end{theoremHSE}
-
-\section[Теорема Пеано и роль непрерывности правой части\examtag{вопрос~6}]{Теорема Пеано и роль непрерывности правой части}
-\examquestions{6}
-
-\begin{theoremHSE}[Теорема Пеано]
-Пусть в задаче Коши \eqref{eq:cauchy} функция $f(x,y)$ непрерывна в области $D\subset\mathbb{R}^2$. Тогда через каждую точку $D$ проходит \textbf{хотя бы одно} решение. 
-
-Для фиксированной точки $(x_0,y_0)$ можно указать отрезок $J$, на котором решение существует.
-\end{theoremHSE}
-
-\begin{exampleHSE}[При разрывной правой части решение может отсутствовать]
-Рассмотрим задачу
-\[y'=\sgn x,\quad y(0)=14\]
-По обе стороны от нуля уравнение даёт
-\begin{gather*}
-y=x+C_1,\;(x>0);\qquad y=-x+C_2,\;(x<0)
-\end{gather*}
-Склеиваем по непрерывности и начальному условию:
-\[y(x)=|x|+14\]
-\(|x|\) не дифференцируема в нуле, а решение должно быть дифференцируемо всюду, следовательно \textbf{решения не существует} вообще.
-\end{exampleHSE}
-
-\begin{exampleHSE}[Непрерывность достаточна, но не необходима]
-Рассмотрим уравнение, у которого правая часть разрывна в нуле (\(2x\sin(1/x)\rightarrow0\), \(\cos(1/x)\) не имеет предела):
-\[
-y'=
-\begin{cases}
- 2x\sin\dfrac1x-\cos\dfrac1x,&x\neq0,\\
- 0,&x=0,
-\end{cases}
-\]
-но решение существует:
-\[
-\varphi(x)=
-\begin{cases}
- x^2\sin\dfrac1x,&x\neq0,\\
- 0,&x=0.
-\end{cases}
-\]
-\[\varphi'(0)=\lim_{x\rightarrow0}\frac{x^2\sin(1/x)-0}{x-0}=\lim_{x\rightarrow0}x\sin\left(\frac{1}{x}\right)=0\]
-\end{exampleHSE}
-
 \section[Эквивалентное интегральное уравнение\examtag{вопрос~5}]{Задача Коши и эквивалентное интегральное уравнение}
 \examquestions{5}
 
@@ -1462,8 +1411,7 @@ y'=
 а при $x=x_0$ интеграл равен нулю, поэтому $\varphi(x_0)=y_0$.
 \end{proof}
 
-\section[Метод Пикара\examtag{вопрос~5}]{Метод последовательных приближений Пикара}
-\examquestions{5}
+\subsection[Метод Пикара]{Метод последовательных приближений Пикара}
 
 \begin{definitionHSE}[Последовательные приближения Пикара]
 Начинают с $y_0(x)\equiv y_0$ и строят
@@ -1499,6 +1447,83 @@ y_n(x)=3\left(1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}\right).
 y(x)=3e^x.
 \]
 \end{exampleHSE}
+
+\section[Теорема Пеано и роль непрерывности правой части\examtag{вопрос~6}]{Теорема Пеано и роль непрерывности правой части}
+\examquestions{6}
+
+\begin{theoremHSE}[Теорема Пеано]
+Пусть в задаче Коши \eqref{eq:cauchy} функция $f(x,y)$ непрерывна в области $D\subset\mathbb{R}^2$. Тогда через каждую точку $D$ проходит \textbf{хотя бы одно} решение. 
+
+Для фиксированной точки $(x_0,y_0)$ можно указать отрезок $J$, на котором решение существует.
+\end{theoremHSE}
+
+\begin{exampleHSE}[При разрывной правой части решение может отсутствовать]
+Рассмотрим задачу
+\[y'=\sgn x,\quad y(0)=14\]
+По обе стороны от нуля уравнение даёт
+\begin{gather*}
+y=x+C_1,\;(x>0);\qquad y=-x+C_2,\;(x<0)
+\end{gather*}
+Склеиваем по непрерывности и начальному условию:
+\[y(x)=|x|+14\]
+\(|x|\) не дифференцируема в нуле, а решение должно быть дифференцируемо всюду, следовательно \textbf{решения не существует} вообще.
+\end{exampleHSE}
+
+\begin{exampleHSE}[Непрерывность достаточна, но не необходима]
+Рассмотрим уравнение, у которого правая часть разрывна в нуле (\(2x\sin(1/x)\rightarrow0\), \(\cos(1/x)\) не имеет предела):
+\[
+y'=
+\begin{cases}
+ 2x\sin\dfrac1x-\cos\dfrac1x,&x\neq0,\\
+ 0,&x=0,
+\end{cases}
+\]
+но решение существует:
+\[
+\varphi(x)=
+\begin{cases}
+ x^2\sin\dfrac1x,&x\neq0,\\
+ 0,&x=0.
+\end{cases}
+\]
+\[\varphi'(0)=\lim_{x\rightarrow0}\frac{x^2\sin(1/x)-0}{x-0}=\lim_{x\rightarrow0}x\sin\left(\frac{1}{x}\right)=0\]
+\end{exampleHSE}
+
+% 21.09.2026, 11:21:10 — IMG_20261118_154557_259.jpg
+\section[Линейное уравнение первого порядка\examtag{вопрос~7}]{Применение теоремы Коши--Липшица к линейному уравнению первого порядка}
+\examquestions{7}
+
+Рассмотрим линейное неоднородное уравнение первого порядка
+\[
+ y'+a(x)y=b(x),\qquad a,b\in C(\alpha,\beta),\quad (\alpha,\beta)\subset\R.
+\]
+Через каждую точку \((x_0,y_0)\) полосы
+\[
+ G=\{(x,y):x\in(\alpha,\beta),\ y\in\R\}=(\alpha,\beta)\times\R
+\]
+проходит единственное локальное решение с начальным условием \(y(x_0)=y_0\).
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[HSEblue!8] (.9,-.82) rectangle (3.45,1.05);
+  \draw[HSEblue,dashed] (.9,-.82)--(.9,1.05) (3.45,-.82)--(3.45,1.05);
+  \draw[->] (-.3,0)--(4.15,0) node[right] {$x$};
+  \draw[->] (0,-.82)--(0,1.13) node[above] {$y$};
+  \node[below left] at (.9,0) {$\alpha$};
+  \node[below right] at (3.45,0) {$\beta$};
+  \node[HSEblue] at (2.16,.64) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Разрешим уравнение относительно производной:
+\[
+ y'=f(x,y),\qquad f(x,y)=-a(x)y+b(x).
+\]
+Функции \(f\) и \(\partial f/\partial y=-a(x)\) непрерывны в \(G\).
+По следствию из теоремы Коши--Липшица в окрестности каждой точки
+\((x_0,y_0)\in G\) решение задачи Коши существует и единственно.
+\end{proof}
 
 \section[Продолжение и предельное поведение решений\examtag{вопрос~8}]{Продолжение и предельное поведение решений}
 \examquestions{8}
@@ -1822,6 +1847,34 @@ y=u_1x
 является решением исходного однородного уравнения и задаёт инвариантный луч.
 \end{definitionHSE}
 
+% 21.09.2026, 11:29:41 — IMG_20261118_154558_056.jpg
+\section[Задача Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка\examtag{вопрос~11}]{Существование и единственность решения задачи Коши для уравнения \texorpdfstring{\(n\)}{n}-го порядка}
+\examquestions{11}
+
+Для уравнения, разрешённого относительно старшей производной, задача
+Коши состоит в нахождении решения со следующими начальными данными:
+\[
+ \begin{cases}
+ y^{(n)}=F(x,y,y',\ldots,y^{(n-1)}),\\
+ y(x_0)=y_0,\quad y'(x_0)=y_0^1,\quad\ldots,\quad
+ y^{(n-1)}(x_0)=y_0^{n-1}.
+ \end{cases}
+\]
+Здесь \(y_0^j\) обозначает заданное значение производной порядка \(j\).
+
+\begin{theoremHSE}[Достаточные условия существования и единственности]
+Пусть функция \(F(x,y,y_1,\ldots,y_{n-1})\) определена и непрерывна в
+области \(G\subset\R^{n+1}\), а точка
+\((x_0,y_0,y_0^1,\ldots,y_0^{n-1})\) принадлежит \(G\).
+Пусть в \(G\) существуют и непрерывны частные производные
+\[
+ \frac{\partial F}{\partial y},\quad \frac{\partial F}{\partial y_1},
+ \quad\ldots,\quad \frac{\partial F}{\partial y_{n-1}}.
+\]
+Тогда существует \(h>0\), для которого задача Коши имеет единственное
+решение на отрезке \(J=[x_0-h,x_0+h]\).
+\end{theoremHSE}
+
 \Needspace{22\baselineskip}
 \section[Нормальная система ОДУ\examtag{вопрос~12}]{Нормальная система ОДУ. Задача Коши и теорема существования и единственности}
 \examquestions{12}
@@ -1902,7 +1955,7 @@ x^i(t_0)=x_0^i,\qquad i=1,\ldots,n.
 \end{theoremHSE}
 
 % § 2 на доске. Линейные системы.
-\subsection[Линейные системы\examtag{вопрос~12}]{Линейные однородные и неоднородные системы. Существование и единственность\examtag{вопрос~12}}
+\subsection[Линейные системы]{Линейные однородные и неоднородные системы. Существование и единственность}
 \begin{definitionHSE}[Линейная система]
 Рассмотрим нормальную систему
 \begin{equation}
@@ -2449,7 +2502,7 @@ y=c_1y_1(t)+\cdots+c_ny_n(t),\qquad c_i\in\R\ \text{--- произвольные
 Решения такой ЛОС образуют линейное пространство размерности \(n\): ФСР существует (например, решения задач Коши \(\vect{x}_j(t_0)=\vect{e}_j\), \(j=1,\ldots,n\)), и по теореме об общем решении ЛОС любая ФСР --- базис. Значит, то же верно и для решений ЛОУ.
 \end{proof}
 
-\subsection[Вронскиан скалярных функций и формула Лиувилля--Остроградского\examtag{вопрос~17}]{Вронскиан скалярных функций и формула Лиувилля--Остроградского\examtag{вопрос~17}}
+\subsection[Вронскиан скалярных функций и формула Лиувилля--Остроградского]{Вронскиан скалярных функций и формула Лиувилля--Остроградского}
 
 \begin{definitionHSE}[Вронскиан функций]
 Вронскианом \(n\) функций \(y_1(t),\ldots,y_n(t)\in D^{n-1}(M)\) называется
@@ -2607,48 +2660,6 @@ u\cdot\bigl(y_1^{(n)}+a_{n-1}(t)y_1^{(n-1)}+\cdots+a_0(t)y_1\bigr)=0,
 так как \(y_1\) --- решение. Остальные слагаемые содержат только \(u',\ldots,u^{(n)}\); коэффициент при \(u^{(n)}\) равен \(y_1\). Поэтому на промежутках, где \(y_1(t)\neq0\), после замены \(u'=z\) получаем ЛОУ \((n-1)\)-го порядка относительно \(z\).
 \end{proof}
 
-\subsection[Структура общего решения ЛНУ\examtag{вопрос~21}]{Структура общего решения ЛНУ}
-\examquestions{21}
-
-Запишем ЛНУ \eqref{eq:linear-n} кратко: \(L(D)y=f\), где
-\[
-L(D)=D^n+a_{n-1}(t)D^{n-1}+\cdots+a_1(t)D+a_0(t),\quad D=\frac{\dd}{\dd t}.
-\]
-Причём \(L(D)\) --- линейный оператор: \(L(D)(y_1+y_2)=L(D)y_1+L(D)y_2\), \(L(D)(\alpha y)=\alpha L(D)y\).
-
-\phantomsection\label{rem:LD-variable}
-\begin{remarkHSE}[Внимание: \(L(D)\) с переменными коэффициентами]
-Здесь коэффициенты \(a_i(t)\) переменные, и \(L(D)\) --- просто обозначение оператора, составленного из \(D\). Свойства многочленов от \(D\) с постоянными коэффициентами из п.~\ref{subsec:poly-D} к нему неприменимы: не работают перестановочность \(L(D)M(D)=M(D)L(D)\), формула смещения и подстановка \(D\mapsto\lambda\) (характеристический многочлен). Причина в том, что \(D\) не перестановочен с умножением на функцию:
-\[
-D\bigl(a(t)y\bigr)=a'(t)y+a(t)Dy,\quad\text{то есть}\quad D\,a(t)\neq a(t)\,D.
-\]
-Линейность при этом сохраняется, и для структуры общего решения и принципа суперпозиции её достаточно.
-\end{remarkHSE}
-
-Для системы аналогично: ЛНС записывается как \(L\vect{x}=\vect{f}\), где \({L=\frac{\dd}{\dd t}-A(t)}\) --- линейный оператор.
-
-Как и для систем (см. теорему об общем решении ЛНС), из линейности \(L(D)\) следует
-\[
-y_{\text{о.н.}}=y_{\text{ч.н.}}+y_{\text{о.о.}},
-\]
-то есть общее решение ЛНУ --- это сумма какого-нибудь частного решения ЛНУ и общего решения соответствующего ЛОУ.
-
-\begin{theoremHSE}[Принцип суперпозиции]
-Пусть \(y_1\) --- решение уравнения \(L(D)y=f_1\), а \(y_2\) --- решение уравнения \(L(D)y=f_2\). Тогда \(y_1+y_2\) --- решение уравнения
-\[
-L(D)y=f_1+f_2.
-\]
-\end{theoremHSE}
-
-\begin{proof}
-Подставим \(y=y_1+y_2\) и воспользуемся линейностью \(L(D)\):
-\[
-L(D)(y_1+y_2)=L(D)y_1+L(D)y_2=f_1+f_2.
-\]
-\end{proof}
-
-Суперпозиция позволяет искать частное решение по кускам, если правая часть --- сумма нескольких слагаемых.
-
 \subsection{Метод вариации постоянных для ЛНУ}
 \label{sec:variation}
 
@@ -2759,8 +2770,8 @@ y=\tilde c_1\cos2t+\tilde c_2\sin2t-\frac t2\cos2t+\frac12\sin2t\,\ln|\cos t|,
 на любом промежутке \(\bigl(-\frac\pi2+\pi k;\frac\pi2+\pi k\bigr)\), \(k\in\Z\), где \(\operatorname{tg}t\) непрерывен.
 \end{exampleHSE}
 
-\section[Уравнения с постоянными коэффициентами\examtag{вопросы~19, 20}]{Линейные уравнения с постоянными коэффициентами. Характеристический многочлен и свойства оператора}
-\examquestions{19,20}
+\section[Уравнения с постоянными коэффициентами\examtag{вопрос~19}]{Линейные уравнения с постоянными коэффициентами. Характеристический многочлен и свойства оператора}
+\examquestions{19}
 
 Здесь неизвестная функция \(y=y(x)\). Рассмотрим уравнение
 \begin{equation}
@@ -2836,7 +2847,171 @@ L(D)\e^{\lambda x}=\bigl(a_nD^n+\cdots+a_0\bigr)\e^{\lambda x}
 Итак, \(L(D)\e^{\lambda x}=L(\lambda)\e^{\lambda x}=0\iff L(\lambda)=0\), поскольку \(\e^{\lambda x}\neq0\).
 \end{proof}
 
-\subsubsection{Формула смещения и её доказательство\examtag{вопрос~20}}
+\subsection[Некратные корни характеристического многочлена]{Общее решение ЛОУ в случае некратных корней характеристического многочлена}
+\label{sec:roots-simple}
+
+\begin{theoremHSE}[Об общем решении ЛОУ в случае некратных корней]
+Рассмотрим ЛОУ \eqref{eq:lou-const} \(n\)-го порядка. Пусть \(\lambda_1,\ldots,\lambda_n\in\mathbb C\) --- \(n\) корней характеристического многочлена, все кратности \(1\). Тогда ФСР ЛОУ имеет вид
+\begin{equation}
+\bigl\{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}\bigr\},
+\label{eq:fsr-simple}
+\end{equation}
+а общее решение ЛОУ \eqref{eq:lou-const}
+\begin{equation}
+y=c_1\e^{\lambda_1x}+\cdots+c_n\e^{\lambda_nx},\qquad x\in\R.
+\label{eq:gen-simple}
+\end{equation}
+\end{theoremHSE}
+
+\begin{proof}
+Докажем, что функции \eqref{eq:fsr-simple} образуют ФСР. Тогда по теореме об общем решении ЛОУ получим формулу \eqref{eq:gen-simple}.
+\begin{enumerate}[start=0]
+\item Функций ровно \(n\) --- столько, сколько нужно.
+\item Каждая \(y_k=\e^{\lambda_kx}\) --- решение по свойству 4.
+\item Они линейно независимы на \(\R\). Достаточно проверить, что \(\exists x_0\in\R:\ W_{y_1,\ldots,y_n}(x_0)\neq0\). Имеем
+\[
+W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(x)=
+\begin{vmatrix}
+\e^{\lambda_1x}&\cdots&\e^{\lambda_nx}\\
+\lambda_1\e^{\lambda_1x}&\cdots&\lambda_n\e^{\lambda_nx}\\
+\vdots&&\vdots\\
+\lambda_1^{n-1}\e^{\lambda_1x}&\cdots&\lambda_n^{n-1}\e^{\lambda_nx}
+\end{vmatrix},
+\]
+и при \(x_0=0\) получаем определитель Вандермонда:
+\[
+W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(0)=
+\begin{vmatrix}
+1&\cdots&1\\
+\lambda_1&\cdots&\lambda_n\\
+\vdots&&\vdots\\
+\lambda_1^{n-1}&\cdots&\lambda_n^{n-1}
+\end{vmatrix}
+=\prod_{\substack{i>j\\ i,j=1,\ldots,n}}(\lambda_i-\lambda_j)\neq0,
+\]
+так как \(\lambda_i\neq\lambda_j\) при \(i\neq j\). Значит, \(y_1,\ldots,y_n\) линейно независимы на \(\R\).
+\end{enumerate}
+\end{proof}
+
+\begin{remarkHSE}
+Корни \(\lambda_k\) могут быть комплексными, тогда \eqref{eq:gen-simple} --- общее комплексное решение (\(c_k\in\mathbb C\)). Так как коэффициенты вещественны, комплексные корни идут парами \(\lambda=\alpha\pm i\beta\), и пару \(\e^{(\alpha\pm i\beta)x}\) в ФСР можно заменить вещественной парой \(\e^{\alpha x}\cos\beta x,\ \e^{\alpha x}\sin\beta x\) --- это их линейные комбинации \(\frac12(\cdot+\cdot)\) и \(\frac1{2i}(\cdot-\cdot)\). Например, в №\,578 корни \(\pm2i\) дают ФСР \(\{\cos2t,\sin2t\}\).
+\end{remarkHSE}
+
+% 09.11.2026, 11:19:30 — IMG_20261116_205543_993
+% § 5 на доске. Нумерация разделов конспекта сквозная.
+\subsection[Выделение вещественных решений]{Выделение вещественных решений из комплексной фундаментальной системы}
+
+\phantomsection\label{lem:real-linear-combination}
+\begin{lemmaHSE}[Вещественность линейной комбинации]
+Рассмотрим набор векторов \(\vect u_1,\ldots,\vect u_m\in\mathbb C^n\),
+в котором каждый вектор либо веществен, либо входит в набор вместе со
+своим комплексно-сопряжённым вектором. Пусть векторы линейно независимы
+над \(\mathbb C\). Тогда линейная комбинация
+\[
+ C_1\vect u_1+\cdots+C_m\vect u_m,\qquad C_1,\ldots,C_m\in\mathbb C,
+\]
+принадлежит \(\R^n\) тогда и только тогда, когда коэффициенты при
+вещественных векторах вещественны, а коэффициенты при попарно сопряжённых
+векторах комплексно-сопряжены.
+\end{lemmaHSE}
+
+\begin{exampleHSE}[Четыре вектора в \(\mathbb C^3\)]
+Пусть
+\[
+ \vect u_1=\begin{pmatrix}1\\2\\3\end{pmatrix},\quad
+ \vect u_2=\begin{pmatrix}1\\1+i\\2\end{pmatrix},\quad
+ \vect u_3=\begin{pmatrix}1\\1-i\\2\end{pmatrix},\quad
+ \vect u_4=\begin{pmatrix}0\\0\\1\end{pmatrix}.
+\]
+При \(C_1,C_4\in\R\) и \(C_3=\overline{C_2}\) получаем
+\[
+ C_1\begin{pmatrix}1\\2\\3\end{pmatrix}
+ +C_2\begin{pmatrix}1\\1+i\\2\end{pmatrix}
+ +C_3\begin{pmatrix}1\\1-i\\2\end{pmatrix}
+ +C_4\begin{pmatrix}0\\0\\1\end{pmatrix}
+ =\begin{pmatrix}a\\b\\c\end{pmatrix}\in\R^3.
+\]
+\emph{Поправка к примеру.} Здесь четыре вектора в \(\mathbb C^3\)
+линейно зависимы. Поэтому указанные условия достаточны для вещественности
+комбинации, но не необходимы.
+\end{exampleHSE}
+
+Пусть \(\lambda=a+bi\), \(a,b\in\R\). Тогда при \(x\in\R\)
+\[
+ \e^{\lambda x}=\e^{(a+bi)x}=\e^{ax+bxi}.
+\]
+По формуле Эйлера \(\e^{a+bi}=\e^a(\cos b+i\sin b)\), откуда
+\[
+ \e^{\lambda x}=\e^{ax}(\cos bx+i\sin bx).
+\]
+У ЛОУ с постоянными вещественными коэффициентами характеристический
+многочлен \(a_n\lambda^n+\cdots+a_1\lambda+a_0\) также имеет
+вещественные коэффициенты. Вместе с корнем \(\lambda\) он имеет корень
+\(\overline\lambda\) той же кратности.
+
+% 11:22:47 — IMG_20261116_205543_044
+Рассмотрим простой корень \(\lambda=a+bi\), \(b\ne0\). Тогда
+\(\overline\lambda=a-bi\) тоже имеет кратность \(k=1\). Этой паре
+корней соответствует часть ФСР
+\[
+ \bigl\{\e^{\lambda x},\e^{\overline\lambda x}\bigr\}.
+\]
+Вычислим вронскиан:
+\[
+ W(x)=
+ \begin{vmatrix}
+  \e^{\lambda x}&\e^{\overline\lambda x}\\
+  \lambda\e^{\lambda x}&\overline\lambda\,\e^{\overline\lambda x}
+ \end{vmatrix},\qquad
+ W(0)=
+ \begin{vmatrix}1&1\\ \lambda&\overline\lambda\end{vmatrix}
+ =\overline\lambda-\lambda=(a-bi)-(a+bi)=-2bi\ne0.
+\]
+Следовательно, эти функции линейно независимы.
+
+% 11:31:35 — IMG_20261116_205543_107
+Часть общего решения, соответствующая паре корней, имеет вид
+\[
+ C_1\e^{\lambda x}+C_2\e^{\overline\lambda x}.
+\]
+Чтобы применить \hyperref[lem:real-linear-combination]{лемму о вещественности
+линейной комбинации}, запишем сопряжённые функции явно:
+\[
+\begin{aligned}
+ \e^{\lambda x}
+ &=\e^{ax}(\cos bx+i\sin bx),\\
+ \e^{\overline\lambda x}
+ &=\e^{ax}\bigl(\cos(-bx)+i\sin(-bx)\bigr)\\
+ &=\e^{ax}(\cos bx-i\sin bx)=\overline{\e^{\lambda x}}.
+\end{aligned}
+\]
+По лемме комбинация этих функций вещественна при всех \(x\) тогда и только тогда,
+когда \(C_2=\overline{C_1}\). Действительно, при сопряжении функции меняются
+местами, а их линейная независимость гарантирует единственность коэффициентов. Запишем \(C_1=A+Bi\), \(C_2=A-Bi\),
+где \(A,B\in\R\). Тогда
+\[
+\begin{aligned}
+ C_1\e^{\lambda x}+C_2\e^{\overline\lambda x}
+ &= (A+Bi)\e^{ax}(\cos bx+i\sin bx)\\
+ &\quad +(A-Bi)\e^{ax}(\cos bx-i\sin bx)\\
+ &= \e^{ax}\cos bx\,\bigl((A+Bi)+(A-Bi)\bigr)\\
+ &\quad +\e^{ax}\sin bx\,i\bigl((A+Bi)-(A-Bi)\bigr)\\
+ &=2A\e^{ax}\cos bx-2B\e^{ax}\sin bx.
+\end{aligned}
+\]
+Обозначив \(\widetilde C_1=2A\), \(\widetilde C_2=-2B\), получаем
+\[
+ \widetilde C_1\e^{ax}\cos bx+\widetilde C_2\e^{ax}\sin bx
+ =\e^{ax}(\widetilde C_1\cos bx+\widetilde C_2\sin bx),
+ \qquad \widetilde C_1,\widetilde C_2\in\R.
+\]
+Обе вещественные постоянные произвольны.
+
+\section[Кратные корни характеристического многочлена\examtag{вопрос~20}]{Общее решение ЛОУ в случае кратных корней характеристического многочлена}
+\label{sec:roots-multiple}
+\examquestions{20}
+
+\subsection{Формула смещения и её доказательство}
 
 \begin{theoremHSE}[Свойство 5: формула смещения]
 Пусть \(L(D)\) --- многочлен степени \(n\) с постоянными коэффициентами, \(f\in D^n(M)\), \(\lambda=\mathrm{const}\in\mathbb C\). Тогда
@@ -2893,23 +3068,6 @@ L(D)\bigl(\e^{\lambda x}f(x)\bigr)=\e^{\lambda x}L_1(D+\lambda)L_2(D+\lambda)f(x
 \]
 \end{proof}
 
-\subsubsection[Квазимногочлены и действие оператора \texorpdfstring{\(L(D)\)}{L(D)}\examtag{вопрос~21}]{Квазимногочлены и действие оператора \texorpdfstring{\(L(D)\)}{L(D)}}
-\label{subsubsec:quasipolynomial}
-\examquestions{21}
-
-Функцию вида \(\e^{\lambda x}P(x)\), где \(P(x)\) --- многочлен, \(\lambda=\mathrm{const}\in\mathbb C\), называют \textit{простейшим квазимногочленом}.
-
-\begin{definitionHSE}[Квазимногочлен]
-Конечная сумма функций вида \(\e^{\lambda x}P(x)\), где \(P(x)\) --- многочлен, \(\lambda=\mathrm{const}\in\mathbb C\), называется \textit{квазимногочленом}.
-
-В вещественной записи это даёт комбинации функций вида
-\[
-P(x)\e^{ax},\quad
-P(x)\e^{ax}\cos bx,\quad
-P(x)\e^{ax}\sin bx.
-\]
-\end{definitionHSE}
-
 \begin{theoremHSE}[Свойство 6: действие на квазимногочлен]
 Пусть \(L(D)\) --- многочлен степени \(n\) с постоянными коэффициентами, \(\deg P(x)=k\), и \(\lambda\) --- не корень \(L\), то есть \(L(\lambda)\neq0\). Тогда
 \[
@@ -2928,61 +3086,7 @@ L(D+\lambda)=b_nD^n+\cdots+b_1D+b_0\Rightarrow b_0=L(\lambda).
 Каждое \(D^j\), \(j\ge1\), понижает степень многочлена, поэтому старший член \(\tilde P=L(D+\lambda)P\) получается только из \(b_0P\). Если \(L(\lambda)\neq0\), то \(b_0\neq0\) \(\Rightarrow\) \(\deg\bigl(L(D+\lambda)P(x)\bigr)=\deg P(x)=k\).
 \end{proof}
 
-\section[Некратные корни характеристического многочлена\examtag{вопрос~19}]{Общее решение ЛОУ в случае некратных корней характеристического многочлена}
-\label{sec:roots-simple}
-\examquestions{19}
-
-\begin{theoremHSE}[Об общем решении ЛОУ в случае некратных корней]
-Рассмотрим ЛОУ \eqref{eq:lou-const} \(n\)-го порядка. Пусть \(\lambda_1,\ldots,\lambda_n\in\mathbb C\) --- \(n\) корней характеристического многочлена, все кратности \(1\). Тогда ФСР ЛОУ имеет вид
-\begin{equation}
-\bigl\{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}\bigr\},
-\label{eq:fsr-simple}
-\end{equation}
-а общее решение ЛОУ \eqref{eq:lou-const}
-\begin{equation}
-y=c_1\e^{\lambda_1x}+\cdots+c_n\e^{\lambda_nx},\qquad x\in\R.
-\label{eq:gen-simple}
-\end{equation}
-\end{theoremHSE}
-
-\begin{proof}
-Докажем, что функции \eqref{eq:fsr-simple} образуют ФСР. Тогда по теореме об общем решении ЛОУ получим формулу \eqref{eq:gen-simple}.
-\begin{enumerate}[start=0]
-\item Функций ровно \(n\) --- столько, сколько нужно.
-\item Каждая \(y_k=\e^{\lambda_kx}\) --- решение по свойству 4.
-\item Они линейно независимы на \(\R\). Достаточно проверить, что \(\exists x_0\in\R:\ W_{y_1,\ldots,y_n}(x_0)\neq0\). Имеем
-\[
-W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(x)=
-\begin{vmatrix}
-\e^{\lambda_1x}&\cdots&\e^{\lambda_nx}\\
-\lambda_1\e^{\lambda_1x}&\cdots&\lambda_n\e^{\lambda_nx}\\
-\vdots&&\vdots\\
-\lambda_1^{n-1}\e^{\lambda_1x}&\cdots&\lambda_n^{n-1}\e^{\lambda_nx}
-\end{vmatrix},
-\]
-и при \(x_0=0\) получаем определитель Вандермонда:
-\[
-W_{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}}(0)=
-\begin{vmatrix}
-1&\cdots&1\\
-\lambda_1&\cdots&\lambda_n\\
-\vdots&&\vdots\\
-\lambda_1^{n-1}&\cdots&\lambda_n^{n-1}
-\end{vmatrix}
-=\prod_{\substack{i>j\\ i,j=1,\ldots,n}}(\lambda_i-\lambda_j)\neq0,
-\]
-так как \(\lambda_i\neq\lambda_j\) при \(i\neq j\). Значит, \(y_1,\ldots,y_n\) линейно независимы на \(\R\).
-\end{enumerate}
-\end{proof}
-
-\begin{remarkHSE}
-Корни \(\lambda_k\) могут быть комплексными, тогда \eqref{eq:gen-simple} --- общее комплексное решение (\(c_k\in\mathbb C\)). Так как коэффициенты вещественны, комплексные корни идут парами \(\lambda=\alpha\pm i\beta\), и пару \(\e^{(\alpha\pm i\beta)x}\) в ФСР можно заменить вещественной парой \(\e^{\alpha x}\cos\beta x,\ \e^{\alpha x}\sin\beta x\) --- это их линейные комбинации \(\frac12(\cdot+\cdot)\) и \(\frac1{2i}(\cdot-\cdot)\). Например, в №\,578 корни \(\pm2i\) дают ФСР \(\{\cos2t,\sin2t\}\).
-\end{remarkHSE}
-
-\section[Кратные корни характеристического многочлена\examtag{вопрос~20}]{Общее решение ЛОУ в случае кратных корней характеристического многочлена}
-\label{sec:roots-multiple}
-\examquestions{20}
-
+\subsection{Общее решение ЛОУ}
 \begin{theoremHSE}[Об общем решении ЛОУ в случае кратных корней]
 Пусть \(\lambda_1,\ldots,\lambda_m\) --- корни характеристического уравнения ЛОУ \eqref{eq:lou-const} порядка \(n\) кратностей \(k_1,\ldots,k_m\) соответственно, \(\lambda_i\neq\lambda_j\) при \(i\neq j\) (\(k_1+\cdots+k_m=n\)). Тогда функции
 \begin{equation}
@@ -3092,10 +3196,77 @@ y=P_{k_1-1}(x)\e^{\lambda_1x}+\cdots+P_{k_m-1}(x)\e^{\lambda_mx},
 Если среди корней есть комплексные, то постоянные \(c_i\in\mathbb C\). Как и в случае некратных корней, паре корней \(\alpha\pm i\beta\) кратности \(k\) в вещественной ФСР соответствуют функции \(x^r\e^{\alpha x}\cos\beta x\), \(x^r\e^{\alpha x}\sin\beta x\), \(r=0,\ldots,k-1\).
 \end{remarkHSE}
 
+% Приписки с множителем x на снимке 107; конец формулы виден также
+% на левом краю снимка IMG_20261116_205543_368, 11:37:57.
+Для кратного корня паре \(x\e^{\lambda x},\,x\e^{\overline\lambda x}\)
+соответствует такое же преобразование с общим множителем \(x\):
+\[
+ x\bigl(C_1\e^{\lambda x}+C_2\e^{\overline\lambda x}\bigr)
+ =x\e^{ax}(\widetilde C_1\cos bx+\widetilde C_2\sin bx).
+\]
+
 \section[Квазимногочлены в правой части ЛНУ\examtag{вопрос~21}]{ЛНУ с постоянными коэффициентами и правой частью в виде квазимногочлена}
 \label{sec:quasi}
 \examquestions{21}
 
+\subsection{Квазимногочлен}
+\label{subsubsec:quasipolynomial}
+
+Функцию вида \(\e^{\lambda x}P(x)\), где \(P(x)\) --- многочлен, \(\lambda=\mathrm{const}\in\mathbb C\), называют \textit{простейшим квазимногочленом}.
+
+\begin{definitionHSE}[Квазимногочлен]
+Конечная сумма функций вида \(\e^{\lambda x}P(x)\), где \(P(x)\) --- многочлен, \(\lambda=\mathrm{const}\in\mathbb C\), называется \textit{квазимногочленом}.
+
+В вещественной записи это даёт комбинации функций вида
+\[
+P(x)\e^{ax},\quad
+P(x)\e^{ax}\cos bx,\quad
+P(x)\e^{ax}\sin bx.
+\]
+\end{definitionHSE}
+
+\subsection[Структура общего решения ЛНУ]{Структура общего решения ЛНУ}
+
+Запишем ЛНУ \eqref{eq:linear-n} кратко: \(L(D)y=f\), где
+\[
+L(D)=D^n+a_{n-1}(t)D^{n-1}+\cdots+a_1(t)D+a_0(t),\quad D=\frac{\dd}{\dd t}.
+\]
+Причём \(L(D)\) --- линейный оператор: \(L(D)(y_1+y_2)=L(D)y_1+L(D)y_2\), \(L(D)(\alpha y)=\alpha L(D)y\).
+
+\phantomsection\label{rem:LD-variable}
+\begin{remarkHSE}[Внимание: \(L(D)\) с переменными коэффициентами]
+Здесь коэффициенты \(a_i(t)\) переменные, и \(L(D)\) --- просто обозначение оператора, составленного из \(D\). Свойства многочленов от \(D\) с постоянными коэффициентами из п.~\ref{subsec:poly-D} к нему неприменимы: не работают перестановочность \(L(D)M(D)=M(D)L(D)\), формула смещения и подстановка \(D\mapsto\lambda\) (характеристический многочлен). Причина в том, что \(D\) не перестановочен с умножением на функцию:
+\[
+D\bigl(a(t)y\bigr)=a'(t)y+a(t)Dy,\quad\text{то есть}\quad D\,a(t)\neq a(t)\,D.
+\]
+Линейность при этом сохраняется, и для структуры общего решения и принципа суперпозиции её достаточно.
+\end{remarkHSE}
+
+Для системы аналогично: ЛНС записывается как \(L\vect{x}=\vect{f}\), где \({L=\frac{\dd}{\dd t}-A(t)}\) --- линейный оператор.
+
+Как и для систем (см. теорему об общем решении ЛНС), из линейности \(L(D)\) следует
+\[
+y_{\text{о.н.}}=y_{\text{ч.н.}}+y_{\text{о.о.}},
+\]
+то есть общее решение ЛНУ --- это сумма какого-нибудь частного решения ЛНУ и общего решения соответствующего ЛОУ.
+
+\begin{theoremHSE}[Принцип суперпозиции]
+Пусть \(y_1\) --- решение уравнения \(L(D)y=f_1\), а \(y_2\) --- решение уравнения \(L(D)y=f_2\). Тогда \(y_1+y_2\) --- решение уравнения
+\[
+L(D)y=f_1+f_2.
+\]
+\end{theoremHSE}
+
+\begin{proof}
+Подставим \(y=y_1+y_2\) и воспользуемся линейностью \(L(D)\):
+\[
+L(D)(y_1+y_2)=L(D)y_1+L(D)y_2=f_1+f_2.
+\]
+\end{proof}
+
+Суперпозиция позволяет искать частное решение по кускам, если правая часть --- сумма нескольких слагаемых.
+
+\subsection{Частное решение ЛНУ}
 Рассмотрим ЛНУ, правая часть которого --- квазимногочлен в смысле определения из п.~\ref{subsubsec:quasipolynomial}.
 
 \begin{exampleHSE}
@@ -3351,127 +3522,6 @@ y=c_1\e^{2x}+c_2\e^{3x}+\int_0^x\bigl(\e^{3(x-s)}-\e^{2(x-s)}\bigr)\e^{\sin s}\d
 
 Для №\,578 тот же приём даёт сразу: \(k''+4k=0\), \(k(0)=0\), \(k'(0)=1\) \(\Rightarrow\) \(k(t)=\frac{\sin2t}{2}\) и \(K(x,s)=\frac{\sin2(x-s)}{2}\), как и в примере выше.
 \end{exampleHSE}
-
-% 09.11.2026, 11:19:30 — IMG_20261116_205543_993
-% § 5 на доске. Нумерация разделов конспекта сквозная.
-\Needspace{22\baselineskip}
-\section[Выделение вещественных решений\examtag{вопросы~19, 20, 23}]{Выделение вещественных решений из комплексной фундаментальной системы}
-\examquestions{19,20,23}
-
-\phantomsection\label{lem:real-linear-combination}
-\begin{lemmaHSE}[Вещественность линейной комбинации]
-Рассмотрим набор векторов \(\vect u_1,\ldots,\vect u_m\in\mathbb C^n\),
-в котором каждый вектор либо веществен, либо входит в набор вместе со
-своим комплексно-сопряжённым вектором. Пусть векторы линейно независимы
-над \(\mathbb C\). Тогда линейная комбинация
-\[
- C_1\vect u_1+\cdots+C_m\vect u_m,\qquad C_1,\ldots,C_m\in\mathbb C,
-\]
-принадлежит \(\R^n\) тогда и только тогда, когда коэффициенты при
-вещественных векторах вещественны, а коэффициенты при попарно сопряжённых
-векторах комплексно-сопряжены.
-\end{lemmaHSE}
-
-\begin{exampleHSE}[Четыре вектора в \(\mathbb C^3\)]
-Пусть
-\[
- \vect u_1=\begin{pmatrix}1\\2\\3\end{pmatrix},\quad
- \vect u_2=\begin{pmatrix}1\\1+i\\2\end{pmatrix},\quad
- \vect u_3=\begin{pmatrix}1\\1-i\\2\end{pmatrix},\quad
- \vect u_4=\begin{pmatrix}0\\0\\1\end{pmatrix}.
-\]
-При \(C_1,C_4\in\R\) и \(C_3=\overline{C_2}\) получаем
-\[
- C_1\begin{pmatrix}1\\2\\3\end{pmatrix}
- +C_2\begin{pmatrix}1\\1+i\\2\end{pmatrix}
- +C_3\begin{pmatrix}1\\1-i\\2\end{pmatrix}
- +C_4\begin{pmatrix}0\\0\\1\end{pmatrix}
- =\begin{pmatrix}a\\b\\c\end{pmatrix}\in\R^3.
-\]
-\emph{Поправка к примеру.} Здесь четыре вектора в \(\mathbb C^3\)
-линейно зависимы. Поэтому указанные условия достаточны для вещественности
-комбинации, но не необходимы.
-\end{exampleHSE}
-
-Пусть \(\lambda=a+bi\), \(a,b\in\R\). Тогда при \(x\in\R\)
-\[
- \e^{\lambda x}=\e^{(a+bi)x}=\e^{ax+bxi}.
-\]
-По формуле Эйлера \(\e^{a+bi}=\e^a(\cos b+i\sin b)\), откуда
-\[
- \e^{\lambda x}=\e^{ax}(\cos bx+i\sin bx).
-\]
-У ЛОУ с постоянными вещественными коэффициентами характеристический
-многочлен \(a_n\lambda^n+\cdots+a_1\lambda+a_0\) также имеет
-вещественные коэффициенты. Вместе с корнем \(\lambda\) он имеет корень
-\(\overline\lambda\) той же кратности.
-
-% 11:22:47 — IMG_20261116_205543_044
-Рассмотрим простой корень \(\lambda=a+bi\), \(b\ne0\). Тогда
-\(\overline\lambda=a-bi\) тоже имеет кратность \(k=1\). Этой паре
-корней соответствует часть ФСР
-\[
- \bigl\{\e^{\lambda x},\e^{\overline\lambda x}\bigr\}.
-\]
-Вычислим вронскиан:
-\[
- W(x)=
- \begin{vmatrix}
-  \e^{\lambda x}&\e^{\overline\lambda x}\\
-  \lambda\e^{\lambda x}&\overline\lambda\,\e^{\overline\lambda x}
- \end{vmatrix},\qquad
- W(0)=
- \begin{vmatrix}1&1\\ \lambda&\overline\lambda\end{vmatrix}
- =\overline\lambda-\lambda=(a-bi)-(a+bi)=-2bi\ne0.
-\]
-Следовательно, эти функции линейно независимы.
-
-% 11:31:35 — IMG_20261116_205543_107
-Часть общего решения, соответствующая паре корней, имеет вид
-\[
- C_1\e^{\lambda x}+C_2\e^{\overline\lambda x}.
-\]
-Чтобы применить \hyperref[lem:real-linear-combination]{лемму о вещественности
-линейной комбинации}, запишем сопряжённые функции явно:
-\[
-\begin{aligned}
- \e^{\lambda x}
- &=\e^{ax}(\cos bx+i\sin bx),\\
- \e^{\overline\lambda x}
- &=\e^{ax}\bigl(\cos(-bx)+i\sin(-bx)\bigr)\\
- &=\e^{ax}(\cos bx-i\sin bx)=\overline{\e^{\lambda x}}.
-\end{aligned}
-\]
-По лемме комбинация этих функций вещественна при всех \(x\) тогда и только тогда,
-когда \(C_2=\overline{C_1}\). Действительно, при сопряжении функции меняются
-местами, а их линейная независимость гарантирует единственность коэффициентов. Запишем \(C_1=A+Bi\), \(C_2=A-Bi\),
-где \(A,B\in\R\). Тогда
-\[
-\begin{aligned}
- C_1\e^{\lambda x}+C_2\e^{\overline\lambda x}
- &= (A+Bi)\e^{ax}(\cos bx+i\sin bx)\\
- &\quad +(A-Bi)\e^{ax}(\cos bx-i\sin bx)\\
- &= \e^{ax}\cos bx\,\bigl((A+Bi)+(A-Bi)\bigr)\\
- &\quad +\e^{ax}\sin bx\,i\bigl((A+Bi)-(A-Bi)\bigr)\\
- &=2A\e^{ax}\cos bx-2B\e^{ax}\sin bx.
-\end{aligned}
-\]
-Обозначив \(\widetilde C_1=2A\), \(\widetilde C_2=-2B\), получаем
-\[
- \widetilde C_1\e^{ax}\cos bx+\widetilde C_2\e^{ax}\sin bx
- =\e^{ax}(\widetilde C_1\cos bx+\widetilde C_2\sin bx),
- \qquad \widetilde C_1,\widetilde C_2\in\R.
-\]
-Обе вещественные постоянные произвольны.
-
-% Приписки с множителем x на снимке 107; конец формулы виден также
-% на левом краю снимка IMG_20261116_205543_368, 11:37:57.
-Для кратного корня паре \(x\e^{\lambda x},\,x\e^{\overline\lambda x}\)
-соответствует такое же преобразование с общим множителем \(x\):
-\[
- x\bigl(C_1\e^{\lambda x}+C_2\e^{\overline\lambda x}\bigr)
- =x\e^{ax}(\widetilde C_1\cos bx+\widetilde C_2\sin bx).
-\]
 
 % 11:37:57 — IMG_20261116_205543_368 Глава 5 лекции.
 \section[ЛОС с постоянными коэффициентами\examtag{вопрос~23}]{ЛОС с постоянными коэффициентами. Построение фундаментальной системы решений}
@@ -4155,63 +4205,9 @@ $\vect\varphi(t)\equiv\vect a$. Постоянное решение можно �
 \textit{стационарной точкой} системы.
 \end{definitionHSE}
 
-\begin{exampleHSE}[Особые точки двух систем]
-\[
- \text{1)}\quad
- \begin{cases}
- \dot{x}^1=-x^2,\\ \dot{x}^2=x^1,
- \end{cases}
- \qquad\qquad
- \text{2)}\quad
- \begin{cases}
- \dot{x}^1=-(x^2)^2\,\e^{x^1},\\ \dot{x}^2=0.
- \end{cases}
-\]
-У первой системы особой точкой является только начало координат.
-Во второй системе стационарны все точки прямой $x^2=0$.
-\end{exampleHSE}
-
 % 16.11.2026, 12:23:19 — IMG_20261118_125149_405.jpg.
 Если $\vect{x}_0\in G$ не является стационарной точкой, то в ней
 задана ненулевая скорость $\vect f(\vect{x}_0)$.
-
-\subsubsection{Движение по окружности\examtag{пример к вопросу~3}}
-\examquestions{3}
-
-\begin{exampleHSE}[Движение по окружности]
-Вернёмся к системе $\dot{x}^1=-x^2$, $\dot{x}^2=x^1$.
-Из второго уравнения следует $\ddot{x}^2=\dot{x}^1=-x^2$, поэтому
-$\ddot{x}^2+x^2=0$ и
-\[
- \begin{cases}
- x^2=C_1\cos t+C_2\sin t,\\
- x^1=-C_1\sin t+C_2\cos t.
- \end{cases}
-\]
-При $C_1=0$, $C_2=R>0$ получаем $x^1=R\cos t$, $x^2=R\sin t$.
-Точка движется по окружности радиуса $R$ против часовой стрелки.
-В частности, в точке $(1,0)$ вектор скорости равен
-\[
- \left.\begin{pmatrix}-x^2\\x^1\end{pmatrix}\right|_{(1,0)}
- =\begin{pmatrix}0\\1\end{pmatrix}.
-\]
-\begin{center}
-\begin{tikzpicture}[>=Stealth,thick,scale=1.25,font=\small]
-  \draw[->] (-1.75,0)--(1.95,0) node[right] {$x^1$};
-  \draw[->] (0,-1.66)--(0,1.76) node[above] {$x^2$};
-  \foreach \r in {.55,1,1.45}{
-    \draw[HSEblue] (0,0) circle[radius=\r];
-    \draw[HSEblue,->] (\r,0) arc[start angle=0,end angle=56,radius=\r];
-  }
-  \fill (0,0) circle[radius=1.5pt];
-  \fill (1,0) circle[radius=1.5pt] node[below right] {$(1,0)$};
-  \draw[HSEgreen,very thick,->] (1,0)--(1,1);
-\end{tikzpicture}
-\end{center}
-\end{exampleHSE}
-
-Вектор скорости направлен по касательной к траектории. Стрелки на
-нестационарной траектории указывают направление движения при возрастании $t$.
 
 \subsubsection{Фазовый портрет системы}
 
@@ -4241,6 +4237,10 @@ $\ddot{x}^2+x^2=0$ и
   \draw[HSEblue,->] (1.36,.26)--(1.3,-.1);
 \end{tikzpicture}
 \end{center}
+
+\begin{definitionHSE}[Цикл]
+Циклом уравнения $y'=f(x,y)$ называется замкнутая интегральная кривая, не проходящая через особую точку.
+\end{definitionHSE}
 
 % § 2 главы 6. Свойства фазовых траекторий автономной системы.
 \subsection{Свойства фазовых траекторий автономной системы}
@@ -4380,170 +4380,6 @@ A=\begin{pmatrix}1&-1\\1&1\end{pmatrix},
 
 % TODO: фазовые портреты из таблицы на странице 50 и рисунки со страницы 52.
 \end{exampleHSE}
-
-\section[Исключительные направления. Теорема Пуанкаре--Перрона\examtag{вопрос~30}]{Исключительные направления. Теорема Пуанкаре--Перрона}
-\examquestions{30}
-
-\subsection{Циклы и исключительные направления\examtag{к вопросам 25 и 30}}
-
-\begin{definitionHSE}[Цикл]
-Циклом уравнения $y'=f(x,y)$ называется замкнутая интегральная кривая, не проходящая через особую точку.
-\end{definitionHSE}
-
-\begin{definitionHSE}[Исключительное направление]
-Исключительным называется направление, по которому в особую точку входит по крайней мере одна интегральная кривая.
-\end{definitionHSE}
-
-\subsection{Типы особых точек и их исключительные направления}
-\begin{itemize}
-  \item \textbf{Центр}: в некоторой окрестности все интегральные кривые --- вложенные циклы; исключительных направлений нет.
-  \item \textbf{Фокус}: интегральные кривые --- спирали, асимптотически приближающиеся к особой точке; исключительных направлений нет.
-  \item \textbf{Седло}: две пары исключительных направлений; по ним входят сепаратрисы, остальные кривые в точку не входят.
-  \item \textbf{Простой узел}: две пары исключительных направлений; одна пара кривых входит по одному направлению, остальные --- по другому.
-  \item \textbf{Вырожденный узел}: одна пара исключительных направлений; все интегральные кривые входят в особую точку.
-  \item \textbf{Дикритический узел}: любое направление исключительное; по каждому направлению входит ровно одна интегральная кривая.
-  \item \textbf{Центро-фокус}: в любой достаточно малой окрестности встречаются и циклы, и спирали.
-\end{itemize}
-
-Рассмотрим автономную систему
-\[
-\begin{cases}
-\dot x=P(x,y),\\
-\dot y=Q(x,y),
-\end{cases}
-\]
-и изолированное положение равновесия $(0,0)$. Линеаризация имеет вид
-\[
-\begin{cases}
-P(x,y)=ax+by+p(x,y),\\
-Q(x,y)=cx+dy+q(x,y),
-\end{cases}
-\]
-где $p,q$ --- члены более высокого порядка.
-
-\begin{theoremHSE}[Теорема Пуанкаре--Перрона]
-Пусть
-\[
-\frac{\dd y}{\dd x}
-=
-\frac{cx+dy+q(x,y)}{ax+by+p(x,y)}
-\]
---- полное уравнение, а
-\[
-\frac{\dd y}{\dd x}
-=
-\frac{cx+dy}{ax+by}
-\]
---- укороченное. Пусть $\det A\neq0$, $(0,0)$ --- изолированная особая точка, выполнена локальная единственность, а $p,q$ имеют более высокий порядок малости.
-
-Если собственные значения $A$ удовлетворяют
-\[
-\Re\lambda_{1,2}\neq0,
-\]
-то тип особой точки полного уравнения совпадает с типом особой точки укороченного уравнения; исключительные направления также совпадают.
-
-Если
-\[
-\Re\lambda_{1,2}=0,
-\]
-то при центре линейной системы полная система может иметь центр, фокус или центро-фокус.
-\end{theoremHSE}
-
-\begin{exampleHSE}[Система $\dot x=y$, $\dot y=-x+x^2$]
-Положения равновесия:
-\[
-(0,0),\qquad(1,0).
-\]
-В точке $(0,0)$ линейная часть
-\[
-A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
-\qquad \lambda_{1,2}=\pm i.
-\]
-По теореме Пуанкаре--Перрона остаются варианты центр/фокус/центро-фокус; в исходнике дальнейшая симметрия используется для вывода о центре.
-
-Для точки $(1,0)$ после замены
-\[
-u=x-1,\qquad v=y
-\]
-линейная часть имеет матрицу
-\[
-A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
-\qquad \lambda_{1,2}=\pm1,
-\]
-поэтому это седло.
-\end{exampleHSE}
-
-\section[Модель Лотки--Вольтерры\examtag{вопрос~30}]{Модель Лотки--Вольтерры}
-\examquestions{30}
-
-Пусть $x(t)$ --- количество жертв, $y(t)$ --- количество хищников. Модель:
-\[
-\begin{cases}
-\dot x=\alpha x-\gamma xy,\\
-\dot y=-\beta y+\delta xy,
-\end{cases}
-\qquad \alpha,\beta>0.
-\]
-В конспекте берётся частный случай
-\[
-\alpha=\beta=\gamma=\delta=1,
-\]
-то есть
-\begin{equation}
-\begin{cases}
-\dot x=x-xy=x(1-y),\\
-\dot y=-y+xy=y(x-1).
-\end{cases}
-\label{eq:lotka}
-\end{equation}
-
-Положения равновесия:
-\[
-(0,0),\qquad(1,1).
-\]
-
-\subsection{Положение равновесия \texorpdfstring{$(0,0)$}{(0,0)}}
-\label{subsec:lotka-origin}
-Линеаризация:
-\[
-\begin{cases}
-\dot x=x,\\
-\dot y=-y,
-\end{cases}
-\qquad
-A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
-\]
-Собственные значения равны $1$ и $-1$. По теореме Пуанкаре--Перрона равновесие $(0,0)$ полной системы --- седло.
-
-\subsection{Положение равновесия \texorpdfstring{$(1,1)$}{(1,1)}}
-Делаем сдвиг
-\[
-\widetilde x=x-1,
-\qquad
-\widetilde y=y-1.
-\]
-Тогда
-\[
-\begin{cases}
-\dot{\widetilde x}=-\widetilde y-\widetilde x\widetilde y,\\
-\dot{\widetilde y}=\widetilde x+\widetilde x\widetilde y.
-\end{cases}
-\]
-Линейная часть:
-\[
-A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
-\qquad \lambda_{1,2}=\pm i.
-\]
-Для укороченной системы это центр. В конспекте далее исследуется симметрия и знаки $\dot x$, $\dot y$, после чего строится фазовый портрет с замкнутыми траекториями вокруг $(1,1)$.
-
-Знаки производных определяются прямыми $x=0$, $x=1$, $y=0$, $y=1$:
-\[
-\dot x=x(1-y),
-\qquad
-\dot y=y(x-1).
-\]
-
-% TODO: фазовый портрет Лотки--Вольтерры со страницы 59 исходника.
 
 \section[Устойчивость по Ляпунову\examtag{вопрос~27}]{Устойчивость и асимптотическая устойчивость решения по Ляпунову}
 \examquestions{27}
@@ -4754,6 +4590,164 @@ A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
 \]
 Поскольку есть собственное значение с положительной вещественной частью, положение равновесия неустойчиво. Линейная часть имеет тип седла.
 \end{exampleHSE}
+
+\section[Исключительные направления. Теорема Пуанкаре--Перрона\examtag{вопрос~30}]{Исключительные направления. Теорема Пуанкаре--Перрона}
+\examquestions{30}
+
+
+\begin{definitionHSE}[Исключительное направление]
+Исключительным называется направление, по которому в особую точку входит по крайней мере одна интегральная кривая.
+\end{definitionHSE}
+
+\subsection{Типы особых точек и их исключительные направления}
+\begin{itemize}
+  \item \textbf{Центр}: в некоторой окрестности все интегральные кривые --- вложенные циклы; исключительных направлений нет.
+  \item \textbf{Фокус}: интегральные кривые --- спирали, асимптотически приближающиеся к особой точке; исключительных направлений нет.
+  \item \textbf{Седло}: две пары исключительных направлений; по ним входят сепаратрисы, остальные кривые в точку не входят.
+  \item \textbf{Простой узел}: две пары исключительных направлений; одна пара кривых входит по одному направлению, остальные --- по другому.
+  \item \textbf{Вырожденный узел}: одна пара исключительных направлений; все интегральные кривые входят в особую точку.
+  \item \textbf{Дикритический узел}: любое направление исключительное; по каждому направлению входит ровно одна интегральная кривая.
+  \item \textbf{Центро-фокус}: в любой достаточно малой окрестности встречаются и циклы, и спирали.
+\end{itemize}
+
+Рассмотрим автономную систему
+\[
+\begin{cases}
+\dot x=P(x,y),\\
+\dot y=Q(x,y),
+\end{cases}
+\]
+и изолированное положение равновесия $(0,0)$. Линеаризация имеет вид
+\[
+\begin{cases}
+P(x,y)=ax+by+p(x,y),\\
+Q(x,y)=cx+dy+q(x,y),
+\end{cases}
+\]
+где $p,q$ --- члены более высокого порядка.
+
+\begin{theoremHSE}[Теорема Пуанкаре--Перрона]
+Пусть
+\[
+\frac{\dd y}{\dd x}
+=
+\frac{cx+dy+q(x,y)}{ax+by+p(x,y)}
+\]
+--- полное уравнение, а
+\[
+\frac{\dd y}{\dd x}
+=
+\frac{cx+dy}{ax+by}
+\]
+--- укороченное. Пусть $\det A\neq0$, $(0,0)$ --- изолированная особая точка, выполнена локальная единственность, а $p,q$ имеют более высокий порядок малости.
+
+Если собственные значения $A$ удовлетворяют
+\[
+\Re\lambda_{1,2}\neq0,
+\]
+то тип особой точки полного уравнения совпадает с типом особой точки укороченного уравнения; исключительные направления также совпадают.
+
+Если
+\[
+\Re\lambda_{1,2}=0,
+\]
+то при центре линейной системы полная система может иметь центр, фокус или центро-фокус.
+\end{theoremHSE}
+
+\begin{exampleHSE}[Система $\dot x=y$, $\dot y=-x+x^2$]
+Положения равновесия:
+\[
+(0,0),\qquad(1,0).
+\]
+В точке $(0,0)$ линейная часть
+\[
+A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\qquad \lambda_{1,2}=\pm i.
+\]
+По теореме Пуанкаре--Перрона остаются варианты центр/фокус/центро-фокус; в исходнике дальнейшая симметрия используется для вывода о центре.
+
+Для точки $(1,0)$ после замены
+\[
+u=x-1,\qquad v=y
+\]
+линейная часть имеет матрицу
+\[
+A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad \lambda_{1,2}=\pm1,
+\]
+поэтому это седло.
+\end{exampleHSE}
+
+\subsection[Модель Лотки--Вольтерры]{Модель Лотки--Вольтерры}
+
+Пусть $x(t)$ --- количество жертв, $y(t)$ --- количество хищников. Модель:
+\[
+\begin{cases}
+\dot x=\alpha x-\gamma xy,\\
+\dot y=-\beta y+\delta xy,
+\end{cases}
+\qquad \alpha,\beta>0.
+\]
+В конспекте берётся частный случай
+\[
+\alpha=\beta=\gamma=\delta=1,
+\]
+то есть
+\begin{equation}
+\begin{cases}
+\dot x=x-xy=x(1-y),\\
+\dot y=-y+xy=y(x-1).
+\end{cases}
+\label{eq:lotka}
+\end{equation}
+
+Положения равновесия:
+\[
+(0,0),\qquad(1,1).
+\]
+
+\subsubsection{Положение равновесия \texorpdfstring{$(0,0)$}{(0,0)}}
+\label{subsec:lotka-origin}
+Линеаризация:
+\[
+\begin{cases}
+\dot x=x,\\
+\dot y=-y,
+\end{cases}
+\qquad
+A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Собственные значения равны $1$ и $-1$. По теореме Пуанкаре--Перрона равновесие $(0,0)$ полной системы --- седло.
+
+\subsubsection{Положение равновесия \texorpdfstring{$(1,1)$}{(1,1)}}
+Делаем сдвиг
+\[
+\widetilde x=x-1,
+\qquad
+\widetilde y=y-1.
+\]
+Тогда
+\[
+\begin{cases}
+\dot{\widetilde x}=-\widetilde y-\widetilde x\widetilde y,\\
+\dot{\widetilde y}=\widetilde x+\widetilde x\widetilde y.
+\end{cases}
+\]
+Линейная часть:
+\[
+A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad \lambda_{1,2}=\pm i.
+\]
+Для укороченной системы это центр. В конспекте далее исследуется симметрия и знаки $\dot x$, $\dot y$, после чего строится фазовый портрет с замкнутыми траекториями вокруг $(1,1)$.
+
+Знаки производных определяются прямыми $x=0$, $x=1$, $y=0$, $y=1$:
+\[
+\dot x=x(1-y),
+\qquad
+\dot y=y(x-1).
+\]
+
+% TODO: фазовый портрет Лотки--Вольтерры со страницы 59 исходника.
 
 \section[Практикум по ОДУ]{Практикум. Алгоритмы решения ОДУ}
 

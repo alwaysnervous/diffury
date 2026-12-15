@@ -9,8 +9,8 @@
 
 \hypersetup{bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,
   pdftitle={Архив экзаменационных задач по дифференциальным уравнениям}}
-\title{Архив экзаменационных задач}
-\renewcommand{\lecturesubtitle}{Дифференциальные уравнения}
+\title{Дифференциальные уравнения}
+\renewcommand{\lecturesubtitle}{Архив экзаменационных задач}
 \author{}
 \date{}
 
@@ -20,6 +20,24 @@
   \begin{taskHSE}[Задача~#1. #2][unbreakable]%
 }{\end{taskHSE}}
 \newcommand{\note}[1]{\par{\small\color{HSEgray}#1\par}}
+
+% Дополнение по записям «Задачи диффуры». В подборке несколько
+% пересекающихся списков, поэтому продолжаем нумерацию архива.
+\newcommand{\taskref}[1]{\hyperlink{task.#1.2}{№\,#1}}
+\newcommand{\workref}[1]{\hyperlink{work.#1.2}{№\,#1}}
+\newcommand{\workhead}[2]{%
+  \par\addvspace{8pt}\Needspace{4\baselineskip}%
+  \pdfbookmark[2]{Задача #1. #2}{work.#1}%
+  {\lectureheadfont\color{lectureink}\taskref{#1}\enspace #2\par}\nobreak}
+\newenvironment{workpage}{%
+  \setlength{\parskip}{4pt plus 1pt}%
+  \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{4pt}%
+}{\par}
+\newcommand{\worklinks}[1]{%
+  \par\addvspace{6pt}%
+  {\small\lectureheadfont\color{HSEgray}Разборы задач%
+    \foreach \taskno in {#1}{\quad\workref{\taskno}}\par}}
 
 \begin{document}
 \maketitle
@@ -93,7 +111,7 @@
 \]
 \end{archivetask}
 
-\begin{archivetask}{11}{Задача Коши из текстовой реплики}
+\begin{archivetask}{11}{Задача Коши для нелинейного уравнения}
 \[
  \begin{cases}
  y^2y''+(y'-1)^2=1,\\
@@ -148,15 +166,14 @@
 Для каждого положения равновесия определить тип и исследовать устойчивость.
 \end{archivetask}
 
-\begin{archivetask}{16}{Система из рукописного списка}
+\begin{archivetask}{16}{Нелинейная система с двумя заданными точками}
 \[
  \begin{cases}
  \dot x=8\sin^2 y,\\
  \dot y=(x-2)(x^2+x).
  \end{cases}
 \]
-\note{На листе отмечены точки $(2,0)$ и $(0,0)$.
-Формулировка вопроса не сохранилась.}
+\note{Указаны точки $(2,0)$ и $(0,0)$. Формулировка вопроса не сохранилась.}
 \end{archivetask}
 
 \clearpage
@@ -225,22 +242,615 @@
 \end{archivetask}
 
 \clearpage
-\section{Неполные условия и упоминания типов задач}
+\section{Дополнительные темы и указатель задач}
 
 \begin{archivetask}{26}{Частное решение второго вида}
 Существует ли частное решение второго вида ЛНУ второго порядка?
 \end{archivetask}
 
-\begin{remarkHSE}[Ещё упомянуты следующие задания без полных условий][unbreakable]
+\begin{remarkHSE}[На экзамене также встречались следующие темы][unbreakable]
 \begin{itemize}
- \item Уравнение Эйлера.
- \item Первая задача из последней контрольной --- решить систему
-       (была почти у всех).
- \item Уравнение с отношением $y/x$; по воспоминанию, интегрирование
-       требовало двух замен, одна из которых связана с тригонометрией.
- \item Вторая задача на интегральную формулу Коши.
- \item Линейное неоднородное уравнение с постоянными коэффициентами.
+ \item Уравнения Эйлера и Лагранжа.
+ \item Уравнения вида $y=f(y')$ и $x=f(y')$.
+ \item Уравнение с отношением $y/x$, для решения которого потребовались
+       две замены переменной, в том числе тригонометрическая.
+ \item Линейные неоднородные уравнения с постоянными коэффициентами.
+ \item ЛНУ с правой частью в виде квазимногочлена.
+ \item Применение интегральной формулы Коши.
+ \item Методы решения систем дифференциальных уравнений.
+ \item Построение фазового портрета.
 \end{itemize}
 \end{remarkHSE}
+
+% По воспоминаниям, почти у всех была система из первой задачи
+% последней контрольной. Для второй задачи упоминалась формула Коши.
+% В подборке «Задачи диффуры» темы I, II, IV, V отмечены группой I,
+% а темы III, VI, VII, VIII и фазовый портрет --- группой II.
+\pdfbookmark[2]{Задачи по темам}{archive.topics}
+\subsection*{Задачи по темам}
+\begingroup
+\newcommand{\tasknum}[1]{\hyperlink{task.#1.2}{#1}}
+\newcommand{\ticketitem}[1]{\hyperlink{ticket.2026.35.#1.2}{билет №\,35, задание~#1}}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+ \textcolor{HSEblue}{\lectureheadfont Тема} &
+ \textcolor{HSEblue}{\lectureheadfont Задачи}\\
+ Частные решения ЛОУ и ЛНУ &
+ \tasknum{2}, \tasknum{3}, \tasknum{4}, \tasknum{26}, \tasknum{27},
+ \tasknum{28}, \tasknum{29}, \tasknum{30}, \tasknum{31}\\
+ Восстановление ЛНУ по общему решению & \tasknum{32}\\
+ ЛНУ с постоянными коэффициентами & \tasknum{6}, \tasknum{7}, \tasknum{35}, \tasknum{37}\\
+ Правая часть в виде квазимногочлена & \tasknum{28}, \ticketitem{3}\\
+ Понижение порядка & \tasknum{8}, \tasknum{9}, \tasknum{11}, \tasknum{12}\\
+ Задача Коши и единственность решения &
+ \tasknum{9}, \tasknum{11}, \tasknum{12}, \tasknum{17}, \tasknum{27}, \tasknum{42}\\
+ Периодические решения & \tasknum{33}\\
+ Нули, ограниченность и пределы решений &
+ \tasknum{1}, \tasknum{34}, \tasknum{35}, \tasknum{36}, \tasknum{37}\\
+ Число решений и асимптоты & \tasknum{19}, \tasknum{20}, \ticketitem{1}\\
+ Линейные системы & \tasknum{13}, \tasknum{38}, \tasknum{39}, \tasknum{41}, \tasknum{43}, \ticketitem{2}\\
+ Метод вариации постоянных & \tasknum{43}\\
+ Положения равновесия и особые точки &
+ \tasknum{14}, \tasknum{15}, \tasknum{16}, \tasknum{18}, \tasknum{21},
+ \tasknum{38}, \tasknum{39}, \tasknum{40}, \tasknum{41}\\
+ Фазовый портрет & \tasknum{18}, \tasknum{39}\\
+ Устойчивость по Ляпунову &
+ \tasknum{13}, \tasknum{14}, \tasknum{15}, \tasknum{17}, \tasknum{18},
+ \tasknum{25}, \tasknum{40}, \tasknum{41}, \tasknum{42}
+\end{tabular*}\par
+\endgroup
+
+\note{Номера в таблице ведут к условиям. Для задач №\,27--43 под условиями
+есть ссылки на разборы. Чтобы вернуться к условию, нажмите на номер задачи
+в заголовке разбора.}
+
+% Страницы 2--4, 6. Темы I и V.
+\clearpage
+\section{Линейные уравнения по заданным решениям}
+
+В этом разделе коэффициенты вещественные и постоянные.
+Вопрос о минимальном порядке ЛОУ с решениями $\cos x$ и $2$
+уже приведён в задаче~\taskref{3}.
+
+\begin{archivetask}{27}{Частное решение по начальным данным}
+Известно, что $\e^x$ и $1$ --- решения ЛОУ второго порядка.
+Найти частное решение, удовлетворяющее условиям $y(0)=0$, $y'(0)=0$.
+\end{archivetask}
+
+\begin{archivetask}{28}{Правая часть в виде квазимногочлена}
+Существует ли ЛНУ второго порядка с правой частью в виде
+квазимногочлена, имеющее следующие частные решения?
+\[
+ \text{а)}\quad x,\;x+x^2;\qquad
+ \text{б)}\quad x^2,\;x+x^2;\qquad
+ \text{в)}\quad \cos x,\;2.
+\]
+\end{archivetask}
+
+\begin{archivetask}{29}{ЛОУ третьего порядка}
+Для каждого пункта выяснить, существует ли ЛОУ третьего порядка,
+решениями которого служат все указанные функции. Если существует,
+привести пример.
+\[
+\begin{aligned}
+ \text{а)}\quad &\cos x+2;              &&\text{б)}\quad \cos x+\e^x,\;x+1;\\
+ \text{в)}\quad &\e^x,\;\cos x,\;x+1;   &&\text{г)}\quad \cos x,\;-\cos x,\;0;\\
+ \text{д)}\quad &\cos x,\;1,\;\sin x.
+\end{aligned}
+\]
+\end{archivetask}
+
+\begin{archivetask}{30}{Синус и косинус}
+Существует ли ЛНУ второго порядка, для которого $\sin x$ является
+решением, а $\cos x$ не является? Существует ли ЛОУ второго порядка
+с тем же свойством?
+\end{archivetask}
+
+\begin{archivetask}{31}{Два частных решения ЛНУ второго порядка}
+Существует ли ЛНУ второго порядка с указанной парой частных решений?
+\[
+ \text{а)}\quad \cos x,\;2-\cos x;\qquad
+ \text{б)}\quad \cos x,\;2+\cos x;\qquad
+ \text{в)}\quad \cos x,\;2.
+\]
+\note{В задаче~\taskref{4} для пары из пункта~в) порядок уравнения не задан.}
+\end{archivetask}
+
+\begin{archivetask}{32}{Восстановление ЛНУ по общему решению}
+Построить линейное неоднородное уравнение по его общему решению.
+\[
+\begin{aligned}
+ \text{а)}\quad &y=C_1\e^{2x}+C_2\sin 2x+C_3\cos 2x+1;\\[2pt]
+ \text{б)}\quad &y=C_1+C_2\sin x+C_3\cos x+\e^x.
+\end{aligned}
+\]
+\end{archivetask}
+\worklinks{27,28,29,30,31,32}
+
+% Страницы 2, 3, 5, 6. Темы II и IV.
+\clearpage
+\section{Периодичность, ограниченность и пределы}
+
+\begin{archivetask}{33}{Существование периодического решения}
+При каких вещественных $a$ уравнение имеет хотя бы одно
+периодическое решение?
+\[
+ \text{а)}\quad y''-ay'=\cos x;\qquad
+ \text{б)}\quad y''+ay=\cos x.
+\]
+\end{archivetask}
+
+\begin{archivetask}{34}{Бесконечное множество нулей}
+При каких $a$ хотя бы одно решение уравнения
+\[
+ y''+ay=1
+\]
+обращается в ноль на бесконечном множестве значений $x\in\R$?
+\end{archivetask}
+
+\begin{archivetask}{35}{ЛНУ с линейной правой частью}
+При каких $a$ решение уравнения
+\[
+ y''-2ay'+(a^2-1)y=x
+\]
+стремится к нулю при $x\to+\infty$?
+\note{Уравнение записано по памяти. Начальные условия не указаны.}
+\end{archivetask}
+
+\begin{archivetask}{36}{Ограниченность всех решений на полуоси}
+При каких вещественных $a$ все решения уравнения ограничены
+на $[0,+\infty)$?
+\[
+ \text{а)}\quad y''+ay=\cos x;\qquad
+ \text{б)}\quad y'+ay=1.
+\]
+\note{Вопрос об ограниченности всех решений уравнения $y''+ay'+by=0$
+приведён в задаче~\taskref{1}.}
+\end{archivetask}
+
+\begin{archivetask}{37}{Стремление всех решений к нулю}
+При каких $a$ все решения уравнения
+\[
+ y''+2ay'+(a^2-1)y=\e^{-x}
+\]
+стремятся к нулю при $x\to+\infty$?
+\end{archivetask}
+
+% На с. 6 после уравнения стоит знак вопроса.
+\begin{remarkHSE}[Уравнение с параметром]
+\[
+ y''-2ay'+(a^2-1)x=\cos x.
+\]
+В третьем слагаемом стоит $x$. Формулировка вопроса не сохранилась.
+\end{remarkHSE}
+\worklinks{33,34,35,36,37}
+
+% Страницы 3, 5--7, 13 и 24. Темы III, VI--VIII.
+\clearpage
+\section{Особые точки, устойчивость и решение систем}
+
+\begin{archivetask}{38}{Седло в линейной системе}
+При каких значениях $a$ особая точка системы
+\[
+  \dot x=a(x+y),\qquad \dot y=ay
+\]
+является седлом?
+\note{В задаче~\taskref{21} второе уравнение имеет вид $\dot y=a^2y^2$.}
+\end{archivetask}
+
+\begin{archivetask}{39}{Тип особой точки и фазовый портрет (№ 971)}
+Определить тип особой точки системы и построить фазовый портрет.
+\[
+ \dot x=3x,\qquad \dot y=2x+y.
+\]
+\end{archivetask}
+
+\begin{archivetask}{40}{Положения равновесия нелинейной системы}
+Выяснить, являются ли точки $(0,0)$ и $(-1,0)$ положениями равновесия системы
+\[
+ \begin{cases}
+  \dot x=-\sin y,\\
+  \dot y=2x+\sqrt{1-3x+\sin y}.
+ \end{cases}
+\]
+Для каждого положения равновесия определить тип и исследовать устойчивость.
+% На с. 3 стоит минус, на с. 6 --- плюс.
+\note{Во втором варианте этой задачи $\dot x=\sin y$. Второе уравнение
+и обе точки те же.}
+\end{archivetask}
+
+\begin{archivetask}{41}{Линейная система при фиксированном параметре}
+Исследовать устойчивость положения равновесия $(0,0)$ при $a=1$.
+\[
+ \dot x=a^2x-y,\qquad \dot y=5x-(3+2a)y.
+\]
+\end{archivetask}
+
+\begin{archivetask}{42}{Устойчивость по Ляпунову}
+Исследовать на устойчивость по Ляпунову решение задачи Коши
+\[
+ \dot x-2x=\e^t,\qquad x(1)=-\e.
+\]
+\note{См. также задачу~\taskref{25}, пункт~б) ($\dot x=4x-t^2x$, $x(0)=0$).}
+\end{archivetask}
+
+\begin{archivetask}{43}{Метод вариации постоянных}
+Решить систему методом вариации постоянных.
+\[
+ \begin{cases}
+  \dot x=-x+2y,\\
+  \dot y=-3x+4y+\dfrac{\e^{3t}}{\e^{2t}+1}.
+ \end{cases}
+\]
+\end{archivetask}
+\worklinks{38,39,40,41,42,43}
+
+% Разборы по страницам 8--10, 14. Дополнены пункты без выкладок.
+\clearpage
+\section{Разборы. Уравнения по заданным решениям}
+\begin{workpage}
+\workhead{27}{Нулевые начальные данные}
+Функции $\e^x$ и $1$ линейно независимы, поэтому $y=C_1\e^x+C_2$.
+Из $y'(0)=0$ получаем $C_1=0$, а из $y(0)=0$ следует $C_2=0$.
+Значит, $y\equiv0$.
+
+\workhead{28}{Проверка двух частных решений}
+Пусть $L[y]=y''+ay'+by$. Если $L[y_1]=L[y_2]=f(x)$, то
+$L[y_2-y_1]=0$. Значит, разность двух решений ЛНУ удовлетворяет
+соответствующему ЛОУ.
+% На с. 3 указано ЛОУ. В разборе на с. 10 рассматривается ЛНУ.
+
+\textbf{а)} Разность равна $x^2$. Тождество $2+2ax+bx^2=0$
+невозможно из-за свободного члена. Такого уравнения нет.
+
+\textbf{б)} Для разности $x$ получаем $a+bx=0$, откуда $a=b=0$.
+Подстановка любой из функций даёт $f(x)=2$. Подходит $y''=2$.
+
+\textbf{в)} Для пары $\cos x$ и $2$ правая часть должна удовлетворять
+тождеству
+\[
+ f(x)=(b-1)\cos x-a\sin x=2b.
+\]
+Отсюда одновременно $b=1$ и $b=0$. Такого уравнения нет.
+
+\workhead{29}{Какие корни нужны характеристическому многочлену}
+\textbf{а)} Подставим $y=\cos x+2$ в $y'''+ay''+by'+cy=0$.
+Получим
+\[
+ (1-b)\sin x+(c-a)\cos x+2c=0.
+\]
+Значит, $a=c=0$, $b=1$. Подходит $y'''+y'=0$.
+
+\textbf{б), в)} Для $x+1$ нужен двукратный нулевой корень,
+для $\e^x$ и $\cos x$ нужны $1$ и $\pm i$. В пункте~б) эти три
+корня требуются и для суммы $\cos x+\e^x$. Многочлен третьей степени не подходит.
+
+В пункте~в) это видно и из подстановки. Функции $x+1$ и $\e^x$
+дают $b=c=0$, $a=-1$, но для $\cos x$ получаем $\sin x+\cos x\not\equiv0$.
+
+\textbf{г), д)} В обоих случаях подходит $y'''+y'=0$.
+Его решениями являются $1$, $\cos x$, $\sin x$ и их линейные комбинации.
+
+\workhead{30}{Синус и косинус в ЛНУ и ЛОУ}
+Подходят, например, два ЛНУ $y''-y=-2\sin x$ и
+$y''+2y=\sin x$. Для ЛОУ условие
+$(b-1)\sin x+a\cos x=0$ даёт $a=0$, $b=1$. Тогда $\cos x$ тоже
+решение, поэтому такого ЛОУ нет.
+
+\workhead{31}{Разность частных решений}
+\textbf{а), в)} В обоих случаях разность содержит константу и косинус.
+Для неё нужны корни $0,\pm i$, поэтому порядок ЛОУ для разности не
+меньше трёх. Порядок три достижим, как показано в задаче~\workref{29}. Это даёт ответ к задаче~\taskref{3}.
+
+\textbf{б)} Разность равна $2$. Обе функции удовлетворяют $y''=-\cos x$.
+
+\workhead{32}{Восстановление левой и правой частей}
+По однородной части находим $L(\lambda)$, по частному решению --- правую часть.
+\begin{keyformula}
+\[
+\begin{aligned}
+ \text{а)}\quad &(\lambda-2)(\lambda^2+4)
+    &&\Longrightarrow\quad y'''-2y''+4y'-8y=-8;\\
+ \text{б)}\quad &\lambda(\lambda^2+1)
+    &&\Longrightarrow\quad y'''+y'=2\e^x.
+\end{aligned}
+\]
+\end{keyformula}
+\end{workpage}
+
+% Страницы 11, 15--20. В задачах 33 и 36 разные кванторы.
+\clearpage
+\section{Разборы. Поведение решений}
+\begin{workpage}
+\workhead{33}{Хотя бы одно периодическое решение}
+\textbf{а)} Ищем $y=A\cos x+B\sin x$. Подстановка даёт $-A-aB=1$, $aA-B=0$.
+При любом $a\in\R$ подходит $y=-(\cos x+a\sin x)/(1+a^2)$.
+
+\textbf{б)} При $a\ne1$ функция $y=\cos x/(a-1)$ периодична, в том
+числе при $a\le0$. При $a=1$ возникает резонанс. К ограниченной
+однородной части прибавляется $\tfrac12 x\sin x$, и периодических
+решений нет.
+
+\workhead{34}{Бесконечно много нулей}
+При $a>0$ в общем решении $y=C_1\cos(\sqrt a\,x)+C_2\sin(\sqrt a\,x)+1/a$
+возьмём $C_1=0$, \mbox{$C_2=-1/a$}. Получим
+\[
+ y=\frac{1-\sin(\sqrt a\,x)}{a},\qquad
+ x_k=\frac{\pi/2+2\pi k}{\sqrt a},\quad k\in\Z.
+\]
+При $a=0$ решение $x^2/2+C_1x+C_2$ имеет не более двух нулей.
+При $a<0$ положим $u=\e^{\sqrt{-a}\,x}$. Тогда $y=0$
+равносильно $C_1u^2+u/a+C_2=0$, что тоже даёт не более двух нулей.
+Подходят ровно $a>0$.
+
+\workhead{35}{Влияние правой части на предел}
+Характеристические корни равны $a\pm1$. При $a<-1$ обе экспоненты
+затухают, но частное решение $Ax+B$ при $a\ne\pm1$ имеет вид
+\[
+ y_{\text{ч}}=\frac{x}{a^2-1}+\frac{2a}{(a^2-1)^2}.
+\]
+Экспоненты не компенсируют линейный рост. При $a=\pm1$ частное
+решение $-x^2/(4a)-x/4$ растёт по модулю квадратично.
+Подходящих $a$ нет.
+
+\workhead{36}{Все решения ограничены на полуоси}
+\textbf{а)} При $a<0$ есть растущая экспонента, при $a=0$ --- слагаемое
+$C_2x$. При $a>0$ однородная часть ограничена, а частное решение
+ограничено при $a\ne1$ (см.~\workref{33}). Нужны оба условия,
+$a>0$ и $a\ne1$.
+
+\textbf{б)} При $a\ne0$ имеем $y=1/a+C\e^{-ax}$, при $a=0$ --- $y=x+C$.
+Подходят только $a>0$.
+
+\begin{remarkHSE}[Задача 1. Ограниченность на всей прямой]
+На $\R$ ненулевая вещественная часть корня даёт рост в одном из двух
+направлений. Двойной нулевой корень даёт $C_1+C_2x$.
+Остаются $\lambda_{1,2}=\pm i\beta$, $\beta\ne0$. Для
+$\lambda^2+a\lambda+b=0$ это равносильно $a=0$, $b>0$.
+\end{remarkHSE}
+
+\workhead{37}{Затухание всех решений}
+Оба корня $-a\pm1$ отрицательны только при $a>1$.
+Для $L(\lambda)=(\lambda+a)^2-1$ имеем \mbox{$L(-1)=a(a-2)$}.
+\[
+ y_{\text{ч}}=
+ \begin{cases}
+  \e^{-x}/\bigl(a(a-2)\bigr),&a\notin\{0,2\},\\
+  x\e^{-x}/\bigl(2(a-1)\bigr),&a=0\text{ или }a=2.
+ \end{cases}
+\]
+В обоих случаях $y_{\text{ч}}\to0$. Поэтому ответ $a>1$, включая
+резонансное значение $a=2$. Условие $a>-1$ гарантирует лишь, что $-a-1<0$.
+% На с. 2 учтён только один корень. На с. 19 учтены оба.
+\end{workpage}
+
+% Страницы 3, 6, 12, 13 и 24.
+\clearpage
+\section{Разборы. Особые точки и фазовый портрет}
+\begin{workpage}
+\begin{definitionHSE}[Тип изолированной особой точки линейной системы]
+Для системы $\dot x=ax+by$, $\dot y=cx+dy$ с $\det A\ne0$ выпишем уравнение
+фазовых траекторий при $\dot x\ne0$ и характеристическое уравнение.
+\[
+ \frac{\dd y}{\dd x}=\frac{cx+dy}{ax+by},\qquad
+ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ \det(A-\lambda I)=0.
+\]
+\par\begingroup
+\small\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabular*}{\dimexpr\linewidth-1em\relax}{@{}l@{\extracolsep{\fill}}l@{}}
+ \textcolor{HSEblue}{\lectureheadfont Собственные значения и векторы} &
+ \textcolor{HSEblue}{\lectureheadfont Тип точки}\\
+ $\lambda_1\lambda_2<0$ & Седло\\
+ $\lambda_1,\lambda_2\in\R$, $\lambda_1\lambda_2>0$, $\lambda_1\ne\lambda_2$
+ & Обыкновенный узел\\
+ $\lambda_1=\lambda_2$, один независимый собственный вектор
+ & Вырожденный узел\\
+ $\lambda_1=\lambda_2$, два независимых собственных вектора
+ & Дикритический узел\\
+ $\lambda_{1,2}=\pm i\beta$, $\beta\ne0$ & Центр\\
+ $\lambda_{1,2}=\alpha\pm i\beta$, $\alpha\beta\ne0$ & Фокус
+\end{tabular*}\par
+\endgroup
+Седло неустойчиво. Центр устойчив, но не асимптотически.
+Узел и фокус асимптотически устойчивы, если вещественные части обоих
+корней отрицательны, и неустойчивы, если они положительны.
+\end{definitionHSE}
+
+\workhead{38}{Двойной корень}
+$\det(A-\lambda I)=(a-\lambda)^2$. При $a\ne0$ оба корня равны $a$,
+при $a=0$ все точки являются положениями равновесия.
+Седла нет ни при каком $a$.
+
+\workhead{39}{Неустойчивый обыкновенный узел}
+\noindent
+\begin{minipage}[c]{.60\linewidth}
+Матрица $\left(\begin{smallmatrix}3&0\\2&1\end{smallmatrix}\right)$
+имеет собственные значения $3$ и $1$. Исключительные направления
+задают прямые $y=x$ и $x=0$.
+
+\par Из $\dot x=3x$ и $\dot y-\dot x=y-x$ следует
+\[
+ x=C_1\e^{3t},\qquad y=x+C_2\e^t.
+\]
+При $C_2\ne0$ получаем $x=C(y-x)^3$.
+При возрастании $t$ траектории уходят от начала координат.
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\linewidth}
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,>=Stealth,font=\footnotesize]
+ \draw[->,HSEgray] (-2.4,0)--(2.48,0) node[right] {$x$};
+ \draw[->,HSEgray] (0,-2.04)--(0,2.18) node[above] {$y$};
+ \begin{scope}
+  \clip (-2.29,-1.98) rectangle (2.29,1.98);
+  \foreach \s in {-1,1}{
+    \draw[HSEteal,thick] (0,0)--(0,2*\s);
+    \draw[HSEteal,thick,->] (0,0)--(0,1.36*\s);
+    \draw[HSEteal,thick] (0,0)--(2*\s,2*\s);
+    \draw[HSEteal,thick,->] (0,0)--(1.43*\s,1.43*\s);
+    \foreach \b/\uend in {-3.4/.69,-1.7/.76,-.68/.86,.85/.65,2.65/.46}{
+      \draw[HSEblue,semithick,smooth,domain=0:1,samples=60,variable=\u]
+        plot ({\s*2.35*\u^3},{\s*(2.35*\u^3+\b*\u)});
+      \pgfmathsetmacro{\ustart}{\uend-.07}
+      \draw[HSEblue,semithick,-{Stealth[length=2mm]},domain=\ustart:\uend,samples=7,variable=\u]
+        plot ({\s*2.35*\u^3},{\s*(2.35*\u^3+\b*\u)});
+    }
+  }
+ \end{scope}
+ \fill[lectureink] (0,0) circle (1.55pt);
+\end{tikzpicture}
+\end{minipage}
+
+\workhead{40}{Два варианта знака в первом уравнении}
+В точке $(0,0)$ имеем $\dot y=1$, поэтому равновесия нет.
+В точке $(-1,0)$ обе правые части равны нулю. Пусть
+$\dot x=\sigma\sin y$, где $\sigma=\pm1$. Тогда
+\[
+ J(-1,0)=\begin{pmatrix}0&\sigma\\5/4&1/4\end{pmatrix},
+ \qquad \lambda^2-\tfrac14\lambda-\tfrac54\sigma=0.
+\]
+При $\sigma=-1$ имеем $\lambda_{1,2}=(1\pm i\sqrt{79})/8$.
+Фокус \textbf{неустойчив}, поскольку вещественная часть положительна.
+При $\sigma=1$ корни $5/4$ и $-1$ дают \textbf{седло}.
+
+\workhead{41}{Нулевое собственное значение}
+При $a=1$ имеем $\dot x=x-y$, $\dot y=5x-5y$.
+Характеристический многочлен равен $\lambda(\lambda+4)$.
+Корни $0$ и $-4$ простые, поэтому все решения ограничены.
+Начало координат устойчиво, но не асимптотически, так как вся
+прямая $y=x$ состоит из положений равновесия.
+\end{workpage}
+
+% Страницы 20--23.
+\clearpage
+\section{Разборы. Устойчивость и вариация постоянных}
+\begin{workpage}
+\workhead{42}{Устойчивость по определению}
+\begin{definitionHSE}[Устойчивость решения по Ляпунову]
+\begin{minipage}[c]{.60\linewidth}
+Решение $\varphi(t)$ устойчиво, если для любого $\varepsilon>0$
+существует $\delta>0$ такое, что каждое решение $x(t)$ с условием
+\[
+ |x(t_0)-\varphi(t_0)|<\delta
+\]
+продолжается на всю полуось $t\ge t_0$ и для всех $t\ge t_0$
+выполняется $|x(t)-\varphi(t)|<\varepsilon$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+ declare function={f(\t)=1.25+.13*\t+.14*sin(175*\t);}]
+ \draw[->,HSEgray] (-.15,0)--(4.99,0) node[right] {$t$};
+ \draw[->,HSEgray] (0,-.16)--(0,2.85) node[above] {$x$};
+ \fill[HSEblue!6] plot[domain=.85:4.7,samples=60] (\x,{f(\x)+.57})
+  -- plot[domain=4.7:.85,samples=60] (\x,{f(\x)-.57}) -- cycle;
+ \foreach \k in {-1,1}{
+  \draw[HSEred!82,semithick,domain=.85:4.7,samples=60]
+    plot (\x,{f(\x)+\k*.57});
+ }
+ \draw[lectureink,thick,domain=.85:4.7,samples=60]
+   plot (\x,{f(\x)}) node[right] {$\varphi(t)$};
+ \draw[densely dashed,HSEgray] (.85,0) node[below] {$t_0$}--(.85,{f(.85)+.57});
+ \draw[<->,HSEred!85] (2.68,{f(2.68)})--(2.68,{f(2.68)+.57})
+      node[midway,right] {$\varepsilon$};
+ \draw[HSEblue,very thick] (.85,{f(.85)-.23})--(.85,{f(.85)+.23})
+      node[left] {$\delta$};
+ \fill[HSEblue] (.85,{f(.85)}) circle (1.3pt);
+\end{tikzpicture}
+\end{minipage}
+\end{definitionHSE}
+В уравнении $\dot x-2x=\e^t$ положим $x=C(t)\e^{2t}$. Тогда
+\[
+ C'(t)\e^{2t}=\e^t,\qquad C(t)=-\e^{-t}+C,\qquad
+ x(t)=-\e^t+C\e^{2t}.
+\]
+Из $x(1)=-\e$ следует $C=0$, значит, $\varphi(t)=-\e^t$.
+Для любого $\delta>0$ выберем $0<|C|<\delta/\e^2$. Получим
+\[
+ |x(1)-\varphi(1)|=|C|\e^2<\delta,\qquad
+ |x(t)-\varphi(t)|=|C|\e^{2t}\longrightarrow+\infty.
+\]
+Следовательно, решение $\varphi(t)$ \textbf{неустойчиво}.
+
+\workhead{43}{Вариация постоянных в линейной системе}
+Для соответствующей однородной системы имеем
+\[
+ A=\begin{pmatrix}-1&2\\-3&4\end{pmatrix},\qquad
+ \det(A-\lambda I)=\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2).
+\]
+Собственные векторы для $\lambda_1=1$ и $\lambda_2=2$ равны
+$\begin{pmatrix}1\\1\end{pmatrix}$ и $\begin{pmatrix}2\\3\end{pmatrix}$. Заменим постоянные в общем решении
+однородной системы функциями времени.
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}=C_1(t)\e^t\begin{pmatrix}1\\1\end{pmatrix}+C_2(t)\e^{2t}\begin{pmatrix}2\\3\end{pmatrix}.
+\]
+После подстановки слагаемые с $C_1(t)$ и $C_2(t)$ сокращаются.
+Для производных остаётся система
+\[
+ \begin{cases}
+  C_1'(t)\e^t+2C_2'(t)\e^{2t}=0,\\[2pt]
+  C_1'(t)\e^t+3C_2'(t)\e^{2t}=\dfrac{\e^{3t}}{1+\e^{2t}}.
+ \end{cases}
+\]
+Вычтем первое уравнение из второго, найдём обе производные и проинтегрируем.
+\[
+\begin{aligned}
+ C_2'(t)&=\frac{\e^t}{1+\e^{2t}},&
+ C_2(t)&=\arctg(\e^t)+c_2,\\
+ C_1'(t)&=-\frac{2\e^{2t}}{1+\e^{2t}},&
+ C_1(t)&=-\ln(1+\e^{2t})+c_1.
+\end{aligned}
+\]
+\begin{keyformula}
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}=
+ \bigl(c_1-\ln(1+\e^{2t})\bigr)\e^t\begin{pmatrix}1\\1\end{pmatrix}
+ +\bigl(c_2+\arctg(\e^t)\bigr)\e^{2t}\begin{pmatrix}2\\3\end{pmatrix}.
+\]
+\end{keyformula}
+\end{workpage}
+
+% Печатный текст билета с фотографии photo_2026-12-15_15-55-41.jpg.
+% У заданий билета своя нумерация, независимая от номеров задач архива.
+\clearpage
+\section[Экзаменационный билет №~35 (2026~г.)]{Экзаменационный билет №\,35}
+
+{\small\color{HSEgray}%
+Национальный исследовательский университет «Высшая школа экономики»\\
+Департамент прикладной математики\par}
+{\lectureheadfont\color{HSEblue}%
+Экзаменационные билеты по курсу «Дифференциальные уравнения»\par}
+{\small\lectureheadfont\color{HSEgray}2 курс, 2026~г.\par}
+
+\pdfbookmark[2]{1. Горизонтальная асимптота (2 балла)}{ticket.2026.35.1}
+\begin{taskHSE}[Задание 1 (2 балла)][unbreakable,before skip=16pt]
+Существует ли асимптота вида $y=\mathrm{const}$ у решений уравнения
+\[
+ y'=\frac{1}{\e^{3x}(2x-1)}
+\]
+при $x\to+\infty$?
+\end{taskHSE}
+
+\pdfbookmark[2]{2. Решение системы (2 балла)}{ticket.2026.35.2}
+\begin{taskHSE}[Задание 2 (2 балла)][unbreakable,before skip=14pt]
+Решите данную систему.
+\[
+ \begin{cases}
+  \dot x=x+y-z,\\
+  \dot y=2y-z,\\
+  \dot z=y,
+ \end{cases}
+\]
+$\lambda_{1,2,3}=1$.
+\end{taskHSE}
+
+\pdfbookmark[2]{3. Частное решение ЛНУ (3 балла)}{ticket.2026.35.3}
+\begin{taskHSE}[Задание 3 (3 балла)][unbreakable,before skip=14pt]
+Докажите теорему о частном решении ЛНУ с постоянными коэффициентами
+с правой частью в виде квазимногочлена.
+\end{taskHSE}
+
+\par\addvspace{10pt}
+{\small\color{HSEgray}Лектор\hfill А.\,В.~Парусникова\par}
 
 \end{document}

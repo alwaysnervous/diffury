@@ -2,13 +2,10 @@
 
 % Соберите файл командой pdflatex template.tex дважды из папки шаблона.
 % В проекте GitLaTeX этот же файл можно выбрать из корня репозитория.
-\makeatletter
-\IfFileExists{./lecturestyle.sty}
+\IfFileExists{lecture_template/lecturestyle.sty}
+  {\newcommand{\LectureTemplateDir}{lecture_template}}
   {\newcommand{\LectureTemplateDir}{.}}
-  {\newcommand{\LectureTemplateDir}{lecture_template}%
-   \def\input@path{{lecture_template/}}}
-\makeatother
-\usepackage{lecturestyle}
+\usepackage{\LectureTemplateDir/lecturestyle}
 
 % Укажите автора здесь один раз. Для конспекта без подписи задайте \author{}.
 \author{Имя Фамилия}

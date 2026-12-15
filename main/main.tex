@@ -131,13 +131,17 @@
 % ==== Колонтитулы ====
 \pagestyle{fancy}
 \fancyhf{}
+\newcommand{\lecturesectionlabel}{\S}
+\renewcommand{\sectionmark}[1]{%
+  \markboth{\protect\lecturesectionlabel~\thesection.\enspace#1}{}}
 \newcommand{\headexamtag}[1]{\space(#1)}
 \fancyhead[L]{\sffamily\upshape\footnotesize\color{HSEgray}%
   \let\examtag\headexamtag\nouppercase{\leftmark}}
 \fancyhead[R]{\sffamily\upshape\footnotesize\color{HSEgray}\thepage}
 \setlength{\headheight}{15pt}
-
-\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrulewidth}{.35pt}
+\let\lectureheadrule\headrule
+\renewcommand{\headrule}{{\color{HSEblue!22}\lectureheadrule}}
 
 % ==== Ссылки ====
 \hypersetup{
@@ -355,8 +359,8 @@
   Постройте фазовые траектории для модели Лотки-Вольтерры («хищник-жертва») для частного случая значений параметров.}
 
 % === МЕТАДАННЫЕ ===
-\title{Диффуры}
-\newcommand{\lecturesubtitle}{Конспект лекций к экзамену по дифференциальным уравнениям}
+\title{Дифференциальные уравнения}
+\newcommand{\lecturesubtitle}{Конспект лекций к экзамену}
 \author{Медведев Максим --- \href{https://t.me/krols}{@krols}}
 \date{}
 
@@ -364,12 +368,13 @@
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}%
   \begin{tcolorbox}[
-    enhanced, frame hidden, boxrule=0pt, arc=3mm, colback=HSEblue, colupper=white,
-    boxsep=0pt, left=6mm, right=6mm, top=5mm, bottom=5mm,
-    before skip=0pt, after skip=10pt]
-    {\lectureheadfont\huge\@title\par}
-    \vspace{2pt}{\large\lecturesubtitle\par}
-    \vspace{3pt}{\small\hypersetup{urlcolor=white}\@author\par}
+    enhanced,frame hidden,boxrule=0pt,sharp corners,colback=white,
+    borderline south={1.2pt}{0pt}{HSEblue},
+    boxsep=0pt,left=0pt,right=0pt,top=6.5mm,bottom=6mm,
+    before skip=0pt,after skip=10pt,fontupper=\lectureheadfont\raggedright]
+    {\huge\color{lectureink}\@title\par}%
+    \ifdefempty{\lecturesubtitle}{}{\vspace{3pt}{\large\color{HSEblue}\lecturesubtitle\par}}%
+    \ifdefempty{\@author}{}{\vspace{4pt}{\small\color{HSEgray}\@author\par}}%
   \end{tcolorbox}}
 \makeatother
 

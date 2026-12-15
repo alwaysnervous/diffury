@@ -1,109 +1,67 @@
 % !TeX program = pdflatex
 \documentclass[12pt,a4paper]{article}
-\usepackage[T2A]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[russian]{babel}
-\usepackage{amsmath,amssymb}
-\newcommand{\vect}[1]{\vec{#1}}
-\newcommand{\e}{\mathrm{e}}
-\newcommand{\dd}{\mathop{}\!\mathrm{d}}
-\usepackage[left=21mm,right=21mm,top=14mm,bottom=14mm,includeheadfoot,
-  headheight=15pt,headsep=6mm,footskip=9mm]{geometry}
-\usepackage{needspace,fancyhdr,tikz,tcolorbox,enumitem}
-\tcbuselibrary{skins,breakable,hooks}
-\usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Зачёт по КР2},pdfsubject={Дифференциальные уравнения. Ответы на 17 теоретических вопросов}}
 
-\definecolor{navy}{HTML}{204F79}
-\definecolor{muted}{HTML}{626E7D}
-\definecolor{gold}{HTML}{E3A735}
-% Цвета математических блоков из main/main.tex.
-\definecolor{HSEblue}{HTML}{004C97}
-\definecolor{HSEgreen}{HTML}{007F5F}
-\definecolor{HSEteal}{HTML}{008B8B}
-\definecolor{HSEpurple}{HTML}{6E56DB}
-\definecolor{HSEorange}{HTML}{F26D00}
-\definecolor{HSEred}{HTML}{B80C09}
-\definecolor{HSEgray}{HTML}{666666}
+% Сборка из корня проекта в GitLaTeX или из папки документа.
+\IfFileExists{lecture_template/lecturestyle.sty}
+  {\newcommand{\LectureTemplateDir}{lecture_template}}
+  {\newcommand{\LectureTemplateDir}{../lecture_template}}
+\usepackage{\LectureTemplateDir/lecturestyle}
 
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt plus 1pt}
-\setlength{\emergencystretch}{2em}
-\raggedbottom
-\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
-\setlist[itemize]{label=\(\blacktriangleright\)}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{muted}Дифференциальные уравнения}
-\fancyhead[R]{\small\color{muted}Зачёт по КР2}
-\fancyfoot[C]{\small\bfseries\color{navy}\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\bfseries\color{navy}\thepage}}
+\hypersetup{bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,
+  pdftitle={Зачёт по КР № 2},
+  pdfsubject={Дифференциальные уравнения. Ответы на 17 теоретических вопросов}}
+\title{Зачёт по КР~№\,2}
+\renewcommand{\lecturesubtitle}{Дифференциальные уравнения. Ответы на 17 вопросов}
+\author{Ответы из части II «ДУ\_зачёт\_КР2\_конспект.pdf», с.~9--24}
+\date{}
 
+% Ссылки ведут на ту редакцию конспекта, для которой указаны строки.
 \newcommand{\lectureref}[2]{%
-  \href{https://github.com/alwaysnervous/diffury/blob/dc0ac9b05517818a0a6289394157afbb477e6f23/main/main.tex\#L#2}{\textcolor{navy}{\S\,#1}}}
-\newcommand{\question}[5]{%
-  \par\addvspace{12pt}\Needspace{9\baselineskip}%
-  \pdfbookmark[1]{#1. #2}{question.#1}%
-  \noindent\begin{minipage}{\linewidth}
-    \tikz[baseline=(n.base)]\node[circle,fill=navy,text=white,inner sep=0pt,outer sep=0pt,
-      minimum size=7.2mm,font=\large\bfseries] (n) {\vphantom{0}#1};\hspace{2mm}%
-    \parbox[t]{\dimexpr\linewidth-9.2mm\relax}{\raggedright\large\bfseries
-      \leavevmode\color{navy}#2\strut\par}\par
-    \vspace{3pt}{\color{navy!28}\hrule height .6pt}\vspace{4pt}
-    {\small\itshape\raggedright #3\par}
-    \vspace{4pt}
-    {\small\color{muted}Источник ответа, с.~#4\qquad Основной конспект, #5\par}
-    \vspace{8pt}
-  \end{minipage}\par\nobreak}
+  \href{https://github.com/alwaysnervous/diffury/blob/dc0ac9b05517818a0a6289394157afbb477e6f23/main/main.tex\#L#2}{\S\,#1}}
+\NewDocumentCommand{\question}{o m m +m m m}{%
+  \clearpage
+  \IfNoValueTF{#1}{\section{#3}}{\section[#1]{#3}}%
+  \begin{lecturequestion}{#2}
+    #4\par
+    {\footnotesize\color{HSEgray}Источник ответа, с.~#5\qquad Основной конспект, #6\par}
+  \end{lecturequestion}}
 
-\newlength{\cardpadding}
-\setlength{\cardpadding}{7pt}
-\newlength{\cardtitleoverlap}
-\setlength{\cardtitleoverlap}{2mm}
-\tcbset{card/.style={enhanced,arc=2pt,boxrule=.5pt,
-  boxsep=0pt,left=8pt,right=8pt,bottom=\cardpadding,
-  top=\dimexpr\cardpadding+\cardtitleoverlap\relax,before skip=8pt,after skip=4pt,
-  fonttitle=\small\bfseries,coltitle=white,
-  attach boxed title to top left={xshift=3mm,yshift=-\cardtitleoverlap},
-  boxed title style={frame hidden,arc=1.5pt,boxrule=0pt,left=5pt,right=5pt,top=1pt,bottom=1pt},
-  before upper={\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}%
-    \setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{3pt}%
-    \setlength{\belowdisplayshortskip}{3pt}}}}
-\newcommand{\declarecard}[4]{%
-  \newtcolorbox{#1}[1]{card,colback=HSEgray!10,colframe=#2,
-    colbacktitle=#3,title={##1},
-    before upper app={\setlist[enumerate]{font=\color{#4}}}}}
-\declarecard{definition}{HSEblue}{HSEblue!90!black}{HSEblue}
-\declarecard{result}{HSEgreen!70!black}{HSEgreen!80!black}{HSEgreen}
-\declarecard{lemma}{HSEteal!80!black}{HSEteal!85!black}{HSEteal}
-\declarecard{corollary}{HSEpurple!60!black}{HSEpurple!70!black}{HSEpurple}
-\declarecard{note}{HSEorange!70!black}{HSEorange!80!black}{HSEorange}
-\declarecard{example}{HSEred!80!black}{HSEred!90!black}{HSEred}
-
-% У первой формулы верхний отступ уже задан самой коробочкой.
+% Верхний отступ перед первой формулой уже задан рамкой.
 \newenvironment{openingformula}{\centering\(\displaystyle}{\)\par}
+\setlength{\emergencystretch}{2em}
 
-\newtcolorbox{reasoning}[1]{enhanced,breakable,frame hidden,interior hidden,
-  sharp corners,borderline west={1.5pt}{0pt}{HSEgray!45},boxsep=0pt,left=7pt,right=0pt,
-  top=1pt,bottom=1pt,before skip=5pt,after skip=5pt,
-  before upper={\setlength{\parskip}{3pt}{\bfseries #1}\enspace\ignorespaces},
-  after upper={\unskip\nobreak\hfill\(\square\)}}
+% Ставим знак конца доказательства у последней строки, в том числе у формулы.
+\renewcommand{\qedsymbol}{\textcolor{HSEgray}{\ensuremath{\blacksquare}}}
+\AtBeginEnvironment{proof}{\pushQED{\qed}}
+\renewcommand{\endproof}{\popQED\par}
+
+% В насыщенных формулами ответах сохраняем кегль и уменьшаем интервалы.
+\newenvironment{compactanswer}{%
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+  \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+  \setlength{\abovedisplayshortskip}{2pt}
+  \setlength{\belowdisplayshortskip}{3pt}
+  \setlength{\parskip}{3pt plus 1pt}
+}{\par}
 
 \begin{document}
-\thispagestyle{opening}
-\begin{tcolorbox}[enhanced,sharp corners,frame hidden,colback=navy,colupper=white,
-  borderline south={2pt}{0pt}{gold},left=11pt,right=11pt,top=7pt,bottom=8pt,
-  before skip=0pt,after skip=9pt]
-  {\small Дифференциальные уравнения\par}
-  {\bfseries\LARGE Зачёт по КР2\par}
-  Ответы из части II «ДУ\_зачёт\_КР2\_конспект.pdf», с.~9--24
-\end{tcolorbox}
-\begin{note}{Обозначения как в конспекте курса}
-Решения нумеруются нижним индексом (\(\vect{x}_j,y_j\)), координаты --- верхним (\(x^i\)). Точка сверху --- производная по \(t\). \(\langle a;b\rangle\) --- промежуток с любыми концами. ЛОС/ЛНС --- линейная однородная/неоднородная система, ЛОУ/ЛНУ --- то же для уравнений.
-\end{note}
+\maketitle
+\begingroup
+  \small
+  \makeatletter
+  \patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{.4em plus 1pt}}{}{}
+  \makeatother
+  \renewcommand{\contentsname}{Оглавление}
+  \pdfbookmark[0]{Оглавление}{lecture-contents}
+  \tableofcontents
+\endgroup
 
-\question{1}{Уравнение с разделяющимися переменными: теорема существования и единственности}{Сформулируйте и поясните теорему существования и единственности
+\begin{remarkHSE}[Обозначения как в конспекте курса]
+Решения нумеруются нижним индексом (\(\vect{x}_j,y_j\)), координаты --- верхним (\(x^i\)). Точка сверху --- производная по \(t\). \(\langle a;b\rangle\) --- промежуток с любыми концами. ЛОС/ЛНС --- линейная однородная/неоднородная система, ЛОУ/ЛНУ --- то же для уравнений.
+\end{remarkHSE}
+
+\question[Уравнение с разделяющимися переменными]
+{1}{Уравнение с разделяющимися переменными: теорема существования и единственности}{Сформулируйте и поясните теорему существования и единственности
 для уравнений с разделяющимися переменными. Расскажите о
 частных случаях}
 {9--10}{\lectureref{9}{1430-L1462}, \lectureref{9.1}{1465-L1476}, \lectureref{9.2}{1566-L1577}}
@@ -113,15 +71,15 @@
 y'=f(x)\,g(y),\qquad y(x_0)=y_0.
 \]
 
-\begin{result}{Теорема}
+\begin{theoremHSE}[Теорема]
 Пусть \(f\in C(a,b)\), \(g\in C(c,d)\) и \(g(y)\ne0\) при всех \(y\in(c,d)\). Тогда через каждую точку прямоугольника
 \[
 \Pi=\{(x,y):a<x<b,\ c<y<d\}
 \]
 проходит единственное решение задачи Коши.
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 Пусть \(y=\varphi(x)\) — решение. Делим на \(g(\varphi(x))\ne0\) и интегрируем от \(x_0\) до \(x\):
 \[
 \int_{y_0}^{\varphi(x)}\frac{\dd u}{g(u)}=\int_{x_0}^{x}f(t)\dd t,
@@ -132,19 +90,20 @@ y'=f(x)\,g(y),\qquad y(x_0)=y_0.
 \varphi(x)=G^{-1}\bigl(F(x)+G(y_0)-F(x_0)\bigr).
 \]
 Любое решение обязано совпадать с этой функцией (единственность), а сама она решением является (существование).
-\end{reasoning}
+\end{proof}
 
 \textbf{Частные случаи}
 \begin{itemize}
-\item[\(\blacktriangleright\)] \(y'=f(x)\). Решение \(y=y_0+\int_{x_0}^{x}f(t)\dd t\), все решения отличаются вертикальным сдвигом. Если \(f\to\infty\) при \(x\to a_1\), всё решает интеграл \(J_1=\int_{x_0}^{a_1-0}f(t)\dd t\). Если он сходится, решения подходят к прямой \(x=a_1\) в конечных точках, и в расширенном поле единственность может нарушаться. Если расходится, \(x=a_1\) — вертикальная асимптота.
-\item[\(\blacktriangleright\)] \(y'=g(y)\). При \(g\ne0\): \(x(y)=x_0+\int_{y_0}^{y}\frac{\dd u}{g(u)}\), решения отличаются горизонтальным сдвигом. Если \(g(c_1)=0\), то \(y=c_1\) — стационарное решение, и всё решает \(J_2=\int_{y_0}^{c_1-0}\frac{\dd u}{g(u)}\). При сходимости решения касаются прямой \(y=c_1\) за конечное время, и единственность нарушается. При расходимости \(y=c_1\) — горизонтальная асимптота.
+\item \(y'=f(x)\). Решение \(y=y_0+\int_{x_0}^{x}f(t)\dd t\), все решения отличаются вертикальным сдвигом. Если \(f\to\infty\) при \(x\to a_1\), всё решает интеграл \(J_1=\int_{x_0}^{a_1-0}f(t)\dd t\). Если он сходится, решения подходят к прямой \(x=a_1\) в конечных точках, и в расширенном поле единственность может нарушаться. Если расходится, \(x=a_1\) — вертикальная асимптота.
+\item \(y'=g(y)\). При \(g\ne0\): \(x(y)=x_0+\int_{y_0}^{y}\frac{\dd u}{g(u)}\), решения отличаются горизонтальным сдвигом. Если \(g(c_1)=0\), то \(y=c_1\) — стационарное решение, и всё решает \(J_2=\int_{y_0}^{c_1-0}\frac{\dd u}{g(u)}\). При сходимости решения касаются прямой \(y=c_1\) за конечное время, и единственность нарушается. При расходимости \(y=c_1\) — горизонтальная асимптота.
 \end{itemize}
 
-\begin{example}{Пример~\(\cdot\)~нарушение единственности}
+\begin{exampleHSE}[Пример~\(\cdot\)~нарушение единственности]
 \(y'=3y^{2/3}\): через точку \((0,0)\) проходят два решения, \(y\equiv0\) и \(y=x^3\). Здесь \(g(0)=0\) и интеграл \(\int_0^1\frac{\dd u}{3u^{2/3}}\) сходится.
-\end{example}
+\end{exampleHSE}
 
-\question{2}{Уравнение с однородной правой частью: теорема существования и единственности}{Сформулируйте и поясните теорему существования и единственности
+\question[Уравнение с однородной правой частью]
+{2}{Уравнение с однородной правой частью: теорема существования и единственности}{Сформулируйте и поясните теорему существования и единственности
 для уравнений с однородной правой частью.}
 {10}{\lectureref{10}{1604-L1630}}
 
@@ -153,34 +112,35 @@ y'=f(x)\,g(y),\qquad y(x_0)=y_0.
 y'=f\!\left(\frac yx\right),\qquad x\ne0,\qquad y(x_0)=y_0.
 \]
 
-\begin{result}{Теорема}
+\begin{theoremHSE}[Теорема]
 Пусть \(f\) непрерывна на \((a,b)\) и \(f(u)-u\ne0\) при \(u\in(a,b)\). Тогда через каждую точку области
 \[
 G=\left\{(x,y):a<\frac yx<b,\ x\ne0\right\}
 \]
 проходит единственное решение задачи Коши.
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 Замена \(u=\frac yx\): \(y=ux\), \(y'=u'x+u\). Подставляем:
 \[
 u'x+u=f(u)\ \Rightarrow\ \frac{\dd u}{\dd x}=\frac{f(u)-u}{x}.
 \]
 Это уравнение с разделяющимися переменными: множитель \(\frac1x\) непрерывен при \(x\ne0\), множитель \(f(u)-u\) непрерывен и не обращается в ноль. Применяем теорему из вопроса 1. Общий интеграл:
 \[
-\ln|x|=\Phi\!\left(\frac yx\right)+C,\qquad \Phi'(u)=\frac1{f(u)-u}.
+\ln|x|=\Phi\!\left(\frac yx\right)+C,\qquad \Phi'(u)=\frac1{f(u)-u}.\qedhere
 \]
-\end{reasoning}
+\end{proof}
 
-\begin{corollary}{Следствие}
+\begin{corollaryHSE}[Следствие]
 Интегральные кривые подобны с центром подобия в начале координат: при замене \(\widetilde x=kx\), \(\widetilde y=ky\) отношение \(y/x\) не меняется, а константа \(C\) сдвигается на \(\ln|k|\).
-\end{corollary}
+\end{corollaryHSE}
 
-\begin{definition}{Уравнение возможных касательных}
+\begin{definitionHSE}[Уравнение возможных касательных]
 \(f(u)-u=0\). Если \(u_1\) — его корень, то \(y=u_1x\) — решение (инвариантный луч). На таких лучах условие теоремы нарушено, и единственность может теряться.
-\end{definition}
+\end{definitionHSE}
 
-\question{3}{Теорема существования и единственности для уравнения \texorpdfstring{\(n\)}{n}-го порядка}{Сформулируйте теорему существования и единственности для
+\question[Существование и единственность решения уравнения \texorpdfstring{\(n\)}{n}-го порядка]
+{3}{Теорема существования и единственности для уравнения \texorpdfstring{\(n\)}{n}-го порядка}{Сформулируйте теорему существования и единственности для
 уравнения n-го порядка, разрешенного относительно старшей
 производной}
 {11}{\lectureref{4.2}{1220-L1245}, \lectureref{33.2.2}{5185-L5202}}
@@ -191,215 +151,225 @@ y^{(n)}=F\bigl(x,y,y',\ldots,y^{(n-1)}\bigr),\qquad
 y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 \]
 
-\begin{result}{Теорема}
+\begin{theoremHSE}[Теорема]
 Пусть
 \begin{itemize}
 \item[\textcircled{\small 1}] \(F,\ F'_y,\ F'_{y'},\ \ldots,\ F'_{y^{(n-1)}}\in C(\Omega)\), где \(\Omega\) — область в \(\mathbb R^{n+1}\);
 \item[\textcircled{\small 2}] \((x_0,y_0,y_1,\ldots,y_{n-1})\in\Omega\).
 \end{itemize}
 Тогда задача Коши имеет решение, и притом единственное, на некотором отрезке \([x_0-h,x_0+h]\).
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Пояснение.}
+\begin{proof}[Пояснение.]
 Замена \(z^1=y,\ z^2=y',\ldots,\ z^n=y^{(n-1)}\) превращает уравнение в нормальную систему
 \[
 \frac{\dd z^1}{\dd x}=z^2,\quad\ldots,\quad \frac{\dd z^{n-1}}{\dd x}=z^n,\quad
 \frac{\dd z^n}{\dd x}=F(x,z^1,\ldots,z^n).
 \]
 Условие \textcircled{\small 1} — это ровно условие теоремы из вопроса 4 для этой системы, а \(n\) начальных условий задают точку \((x_0,\vect{z}_0)\).
-\end{reasoning}
+\end{proof}
 
-\begin{note}{На практике}
+\begin{remarkHSE}[На практике]
 Сначала разрешить уравнение относительно старшей производной и посмотреть, где \(F\) или её производные теряют непрерывность (знаменатели, корни, логарифмы). Эти места исключаются из \(\Omega\).
-\end{note}
+\end{remarkHSE}
 
-\question{4}{Нормальная система ОДУ, её решение, задача Коши, теорема существования и единственности}{Дайте определение нормальной системы ОДУ, решения нормальной
+\question[Нормальная система ОДУ и задача Коши]
+{4}{Нормальная система ОДУ, её решение, задача Коши, теорема существования и единственности}{Дайте определение нормальной системы ОДУ, решения нормальной
 системы ОДУ, задачи Коши для нормальной системы ОДУ,
 сформулируйте теорему существования и единственности для
 нормальной системы ОДУ}
 {11--12}{\lectureref{11}{1663-L1739}}
 
-\begin{definition}{Определение~\(\cdot\)~нормальная система}
+\begin{definitionHSE}[Определение~\(\cdot\)~нормальная система]
 Нормальная система порядка \(n\):
 \[
 \dot x^i=F^i(t,x^1,\ldots,x^n),\qquad i=1,\ldots,n,
 \]
 где \(F^i\) непрерывны в области \(G\subset\mathbb R^{n+1}\). В векторной форме \(\dot{\vect{x}}=\vect{F}(t,\vect{x})\). «Нормальная» означает, что число уравнений равно числу неизвестных функций и система разрешена относительно производных.
-\end{definition}
+\end{definitionHSE}
 
-\begin{definition}{Определение~\(\cdot\)~решение}
+\begin{definitionHSE}[Определение~\(\cdot\)~решение]
 Решение на промежутке \(\langle a;b\rangle\) — набор функций \(\varphi^1(t),\ldots,\varphi^n(t)\), которые
 \begin{itemize}
-\item[\(\blacktriangleright\)] дифференцируемы на \(\langle a;b\rangle\);
-\item[\(\blacktriangleright\)] имеют график в \(G\): \(\bigl(t,\varphi^1(t),\ldots,\varphi^n(t)\bigr)\in G\);
-\item[\(\blacktriangleright\)] обращают все уравнения в равенства: \(\dot{\varphi}^i(t)=F^i\bigl(t,\varphi^1(t),\ldots,\varphi^n(t)\bigr)\) при всех \(t\in\langle a;b\rangle\).
+\item дифференцируемы на \(\langle a;b\rangle\);
+\item имеют график в \(G\): \(\bigl(t,\varphi^1(t),\ldots,\varphi^n(t)\bigr)\in G\);
+\item обращают все уравнения в равенства: \(\dot{\varphi}^i(t)=F^i\bigl(t,\varphi^1(t),\ldots,\varphi^n(t)\bigr)\) при всех \(t\in\langle a;b\rangle\).
 \end{itemize}
-\end{definition}
+\end{definitionHSE}
 
-\begin{definition}{Определение~\(\cdot\)~задача Коши}
+\begin{definitionHSE}[Определение~\(\cdot\)~задача Коши]
 К системе добавляется начальное условие \(\vect{x}(t_0)=\vect{x}_0\), то есть \(x^i(t_0)=x_0^i\), \(i=1,\ldots,n\), где \((t_0,\vect{x}_0)\in G\).
-\end{definition}
+\end{definitionHSE}
 
-\begin{result}{Теорема}
+\begin{theoremHSE}[Теорема]
 Если в области \(G\subset\mathbb R^{n+1}\) непрерывны функции \(F^i\) и все частные производные
 \[
 \frac{\partial F^i}{\partial x^j},\qquad i,j=1,\ldots,n,
 \]
 то через каждую точку \((t_0,\vect{x}_0)\in G\) проходит единственное \textbf{локальное} решение задачи Коши.
-\end{result}
+\end{theoremHSE}
 
-\question{5}{ЛОС и ЛНС; теорема для непрерывных \texorpdfstring{\(A(t)\) и \(\vect{f}(t)\)}{A(t) и f(t)}}{Дайте определение линейно однородной и линейно неоднородной
+\question[ЛОС и ЛНС. Теорема существования и единственности]
+{5}{ЛОС и ЛНС; теорема для непрерывных \texorpdfstring{\(A(t)\) и \(\vect{f}(t)\)}{A(t) и f(t)}}{Дайте определение линейно однородной и линейно неоднородной
 системы. Расскажите о применении теоремы существования и
 единственности к линейной системе с непрерывной матрицей и
 непрерывной вектор-функцией в правой части}
 {12--13}{\lectureref{11.1}{1741-L1799}}
 
-\begin{definition}{Определение}
+\begin{definitionHSE}[Определение]
 Линейная система: \(\dot{\vect{x}}=A(t)\vect{x}+\vect{f}(t)\), где \(A(t)\) — матрица \(n\times n\), \(\vect{f}(t)\) — свободный член системы.
 \begin{itemize}
-\item[\(\blacktriangleright\)] При \(\vect{f}\equiv\vect{0}\) — \textbf{ЛОС}: \(\dot{\vect{x}}=A(t)\vect{x}\).
-\item[\(\blacktriangleright\)] При \(\vect{f}\not\equiv\vect{0}\) — \textbf{ЛНС}.
+\item При \(\vect{f}\equiv\vect{0}\) — \textbf{ЛОС}: \(\dot{\vect{x}}=A(t)\vect{x}\).
+\item При \(\vect{f}\not\equiv\vect{0}\) — \textbf{ЛНС}.
 \end{itemize}
-\end{definition}
+\end{definitionHSE}
 
-\begin{result}{Теорема}
+\begin{theoremHSE}[Теорема]
 Если все элементы \(A(t)\) и все координаты \(\vect{f}(t)\) непрерывны на промежутке \(I=\langle a;b\rangle\), то для любых \(t_0\in I\) и \(\vect{x}_0\in\mathbb R^n\) задача Коши
 \[
 \dot{\vect{x}}=A(t)\vect{x}+\vect{f}(t),\qquad\vect{x}(t_0)=\vect{x}_0
 \]
 имеет единственное решение, и оно \textbf{продолжается на весь промежуток} \(I\).
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Пояснение.}
+\begin{proof}[Пояснение.]
 Правая часть \(\vect{F}(t,\vect{x})=A(t)\vect{x}+\vect{f}(t)\) и её производные \(\frac{\partial F^i}{\partial x^j}(t,\vect{x})=a_{ij}(t)\) непрерывны в \((a,b)\times\mathbb R^n\), поэтому работает теорема из вопроса 4. Новое здесь — глобальность: правая часть растёт по \(\vect{x}\) не быстрее линейной функции, и решение не может уйти в бесконечность раньше конца интервала.
-\end{reasoning}
+\end{proof}
 
-\begin{note}{Контраст с нелинейными уравнениями}
+\begin{remarkHSE}[Контраст с нелинейными уравнениями]
 \(\dot x=x^2\): правая часть гладкая на всей плоскости, но решение \(x=\frac1{C-t}\) уходит в бесконечность за конечное время.
-\end{note}
+\end{remarkHSE}
 
-\begin{corollary}{Следствие}
+\begin{corollaryHSE}[Следствие]
 Решение ЛОС с нулевым начальным условием \(\vect{x}(t_0)=\vect{0}\) только одно: \(\vect{x}\equiv\vect{0}\).
-\end{corollary}
+\end{corollaryHSE}
 
-\question{6}{Линейная зависимость вектор-функций и их значений; вронскиан}{Дайте определение линейно зависимой системы функций, линейно
+\question[Линейная зависимость вектор-функций и их значений. Вронскиан]
+{6}{Линейная зависимость вектор-функций и их значений; вронскиан}{Дайте определение линейно зависимой системы функций, линейно
 независимой системы вектор-функций. Сформулируйте и поясните
 утверждение о связи линейной зависимости вектор-функций и их
 значений. Дайте определение вронскиана n-мерных вектор-функций.}
 {13}{\lectureref{12}{1804-L1832}}
 
-\begin{definition}{Определение~\(\cdot\)~линейная зависимость}
+\begin{definitionHSE}[Определение~\(\cdot\)~линейная зависимость]
 Вектор-функции \(\vect{x}_1(t),\ldots,\vect{x}_n(t)\) \textbf{линейно зависимы} на множестве \(M\), если существуют константы \((c_1,\ldots,c_n)\ne(0,\ldots,0)\) такие, что
 \[
- c_1\vect{x}_1(t)+\cdots+c_n\vect{x}_n(t)=\vect{0}\qquad\forall t\in M.
+ c_1\vect{x}_1(t)+\ldots+c_n\vect{x}_n(t)=\vect{0}\qquad\forall t\in M.
 \]
 Если такого набора нет, они \textbf{линейно независимы} на \(M\). Для обычных (скалярных) функций определение такое же.
-\end{definition}
+\end{definitionHSE}
 
-\begin{lemma}{Лемма}
+\begin{lemmaHSE}[Лемма]
 Если вектор-функции линейно зависимы на \(M\), то при каждом фиксированном \(t_0\in M\) векторы \(\vect{x}_1(t_0),\ldots,\vect{x}_n(t_0)\) линейно зависимы (годятся те же \(c_k\)).
-\end{lemma}
+\end{lemmaHSE}
 
-\begin{example}{Пример~\(\cdot\)~обратное неверно}
+\begin{exampleHSE}[Пример~\(\cdot\)~обратное неверно]
 \(\displaystyle \vect{x}_1=\begin{pmatrix}1\\t\end{pmatrix},\quad
 \vect{x}_2=\begin{pmatrix}t\\t^2\end{pmatrix}\).
 При каждом \(t\) \(\vect{x}_2(t)=t\cdot\vect{x}_1(t)\), значит значения зависимы. Но если \(c_1\vect{x}_1+c_2\vect{x}_2\equiv\vect{0}\), то из первой координаты \(c_1+c_2t\equiv0\), откуда \(c_1=c_2=0\). Функции независимы: множитель \(t\) не константа.
-\end{example}
+\end{exampleHSE}
 
-\begin{definition}{Определение~\(\cdot\)~вронскиан вектор-функций}
+\begin{definitionHSE}[Определение~\(\cdot\)~вронскиан вектор-функций]
 Для \(n\) вектор-функций размерности \(n\):
 \[
  W(t)=\det X(t),\qquad X(t)=\bigl(\vect{x}_1(t)\;\;\vect{x}_2(t)\;\;\cdots\;\;\vect{x}_n(t)\bigr)
 \]
 (функции записаны по столбцам).
-\end{definition}
+\end{definitionHSE}
 
-\question{7}{Вронскиан и линейная зависимость; лемма о вронскиане решений ЛОС}{Сформулируйте и поясните утверждения о связи равенства нулю
+\question[Вронскиан и линейная зависимость решений ЛОС]
+{7}{Вронскиан и линейная зависимость; лемма о вронскиане решений ЛОС}{Сформулируйте и поясните утверждения о связи равенства нулю
 определителя Вронского и линейной зависимости вектор-функций.
 Сформулируйте лемму о связи равенства нулю вронскиана решений
 ЛОС в некоторой точке и линейной зависимости данных функций.}
 {14}{\lectureref{12}{1834-L1879}}
 
-\begin{corollary}{Следствие из вопроса 6}
+\begin{corollaryHSE}[Следствие из вопроса 6]
 Если \(\vect{x}_1,\ldots,\vect{x}_n\) линейно зависимы на \(M\), то \(W(t)=0\) при всех \(t\in M\). Значит, если хотя бы в одной точке \(W(t_0)\ne0\), то функции линейно независимы.
-\end{corollary}
+\end{corollaryHSE}
 
 Обратное для произвольных вектор-функций неверно: в примере из вопроса 6 \(W=1\cdot t^2-t\cdot t\equiv0\), а функции независимы. Для решений ЛОС ситуация другая.
 
-\begin{lemma}{Лемма~\(\cdot\)~о вронскиане решений ЛОС}
+\begin{lemmaHSE}[Лемма~\(\cdot\)~о вронскиане решений ЛОС]
 Пусть \(\vect{x}_1,\ldots,\vect{x}_n\) --- решения ЛОС \(\dot{\vect{x}}=A(t)\vect{x}\), матрица \(A(t)\) непрерывна на \(M\). Если хотя бы в одной точке \(t_1\in M\) вронскиан \(W(t_1)=0\), то решения линейно зависимы на всём \(M\) и \(W(t)=0\) при всех \(t\in M\).
-\end{lemma}
+\end{lemmaHSE}
 
-\begin{reasoning}{Доказательство.}
-Столбцы \(\vect{x}_j(t_1)\) линейно зависимы, т.е. \(\sum_{j=1}^n c_j\vect{x}_j(t_1)=\vect{0}\) для некоторого набора \((c_1,\ldots,c_n)\ne(0,\ldots,0)\). Рассмотрим
+\begin{proof}[Доказательство.]
+Столбцы \(\vect{x}_j(t_1)\) линейно зависимы, т.е.
 \[
- \vect{z}(t)=c_1\vect{x}_1(t)+\cdots+c_n\vect{x}_n(t).
+ \sum_{j=1}^n c_j\vect{x}_j(t_1)=\vect{0}
+\]
+для некоторого набора \((c_1,\ldots,c_n)\ne(0,\ldots,0)\). Рассмотрим
+\[
+ \vect{z}(t)=c_1\vect{x}_1(t)+\ldots+c_n\vect{x}_n(t).
 \]
 Это решение ЛОС (линейная комбинация решений) с \(\vect{z}(t_1)=\vect{0}\). Нулевая функция решает ту же задачу Коши, поэтому по единственности \(\vect{z}\equiv\vect{0}\) на \(M\), то есть решения линейно зависимы.
-\end{reasoning}
+\end{proof}
 
-\begin{note}{Итог}
+\begin{remarkHSE}[Итог]
 Вронскиан решений ЛОС либо тождественно равен нулю (решения зависимы), либо не обращается в ноль ни в одной точке (решения независимы).
-\end{note}
+\end{remarkHSE}
 
-\question{8}{ФСР, общее решение ЛОС, фундаментальная матрица, переход между ФМ}{Дайте определение фундаментальной системы решений ЛОС. Дайте
+\question[ФСР, общее решение ЛОС и фундаментальная матрица]
+{8}{ФСР, общее решение ЛОС, фундаментальная матрица, переход между ФМ}{Дайте определение фундаментальной системы решений ЛОС. Дайте
 определение общего решения ЛОС. Сформулируйте и поясните
 теорему об общем решении ЛОС. Дайте определение
 фундаментальной матрицы ЛОС. Сформулируйте теорему о переходе
 от одной фундаментальной матрицы ЛОС к другой.}
 {14--15}{\lectureref{13}{1883-L1962}}
 
-\begin{definition}{Определение~\(\cdot\)~ФСР}
+\begin{definitionHSE}[Определение~\(\cdot\)~ФСР]
 \textbf{Фундаментальная система решений} ЛОС порядка \(n\) --- любые \(n\) линейно независимых решений \(\vect{x}_1(t),\ldots,\vect{x}_n(t)\).
-\end{definition}
+\end{definitionHSE}
 
-\begin{result}{Теорема~\(\cdot\)~общее решение ЛОС}
+\begin{theoremHSE}[Теорема~\(\cdot\)~общее решение ЛОС]
 Пусть \(A(t)\) непрерывна на \(M\) и \(\vect{x}_1,\ldots,\vect{x}_n\) --- ФСР. Тогда общее решение ЛОС
 \[
- \vect{x}(t)=c_1\vect{x}_1(t)+\cdots+c_n\vect{x}_n(t),\qquad c_i\in\mathbb{R}.
+ \vect{x}(t)=c_1\vect{x}_1(t)+\ldots+c_n\vect{x}_n(t),\qquad c_i\in\mathbb{R}.
 \]
 Иначе говоря, решения ЛОС образуют линейное пространство \(\operatorname{Ker}L\), где \(L=\frac{\dd}{\dd t}-A(t)\), размерности \(n\), и любая ФСР --- базис в нём.
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 \textit{Существование ФСР:} решения задач Коши \(\vect{x}_j(t_0)=\vect{e}_j\) (\(j=1,\ldots,n\)) независимы, так как \(W(t_0)=\det E=1\).
 
 \textit{Любое решение раскладывается:} пусть \(\vect{x}(t)\) --- решение. Так как \(W(t_0)\ne0\), векторы \(\vect{x}_j(t_0)\) --- базис в \(\mathbb{R}^n\), и \(\vect{x}(t_0)=\sum_{j=1}^n c_j\vect{x}_j(t_0)\) при единственном наборе \(c_j\). Функции \(\vect{x}\) и \(\sum_{j=1}^n c_j\vect{x}_j\) решают одну задачу Коши, значит совпадают.
-\end{reasoning}
+\end{proof}
 
-\begin{definition}{Определение~\(\cdot\)~фундаментальная матрица}
+\begin{definitionHSE}[Определение~\(\cdot\)~фундаментальная матрица]
 \(X(t)=\bigl(\vect{x}_1(t)\;\cdots\;\vect{x}_n(t)\bigr)\) --- матрица, столбцы которой образуют ФСР. Её свойства:
 \[
  \dot X(t)=A(t)X(t),\qquad \det X(t)\ne0\quad\forall t\in M.
 \]
 Общее решение ЛОС в матричной записи: \(\vect{x}=X(t)\,\vect{c}\).
-\end{definition}
+\end{definitionHSE}
 
-\begin{result}{Теорема~\(\cdot\)~о переходе к другой ФМ}
+\begin{theoremHSE}[Теорема~\(\cdot\)~о переходе к другой ФМ]
 Если \(X(t)\) --- фундаментальная матрица, а \(C\) --- постоянная невырожденная матрица, то \(Y(t)=X(t)C\) --- тоже фундаментальная матрица той же системы. Обратно, любые две ФМ одной ЛОС связаны равенством
 \[
  Y(t)=X(t)C,\qquad \det C\ne0.
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 \(\dot Y=\dot X C=AXC=AY\) и \(\det Y=\det X\cdot\det C\ne0\). Обратно: каждый столбец \(Y\) --- решение, т.е. \(X\cdot(\text{постоянный столбец})\); собирая столбцы, получаем \(Y=XC\), где \(C=X^{-1}(t_0)Y(t_0)\), и \(\det C\ne0\).
-\end{reasoning}
+\end{proof}
 
-\question{9}{Дифференцирование определителя; формула Лиувилля–Остроградского}{Выпишите формулу дифференцирования определителя матрицы,
+\question[Производная определителя и формула Лиувилля–Остроградского]
+{9}{Дифференцирование определителя; формула Лиувилля–Остроградского}{Выпишите формулу дифференцирования определителя матрицы,
 докажите её при n =2. Запишите формулу Лиувилля-Остроградского
 для вронскиана решений ЛОС.}
 {15--16}{\lectureref{14}{1966-L1995}}
 
-\begin{lemma}{Лемма~\(\cdot\)~производная определителя}
+\begin{lemmaHSE}[Лемма~\(\cdot\)~производная определителя]
 Пусть все элементы \(x_{ij}(t)\) дифференцируемы и \(D(t)=\det X(t)\). Тогда
 \[
- D'(t)=D_1(t)+D_2(t)+\cdots+D_n(t),
+ D'(t)=D_1(t)+D_2(t)+\ldots+D_n(t),
 \]
 где \(D_i\) --- определитель матрицы, в которой \(i\)-я строка заменена производными её элементов.
-\end{lemma}
+\end{lemmaHSE}
 
-\begin{reasoning}{Доказательство при \(n=2\).}
+\begin{proof}[Доказательство при \(n=2\).]
 \(D=x_{11}x_{22}-x_{12}x_{21}\). Дифференцируем по правилу произведения и группируем:
 \[
  D'=x'_{11}x_{22}+x_{11}x'_{22}-x'_{12}x_{21}-x_{12}x'_{21}
@@ -410,36 +380,37 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
  +\begin{vmatrix}x_{11}&x_{12}\\x'_{21}&x'_{22}\end{vmatrix}=D_1+D_2.
 \]
 В общем случае то же делается через формулу \(D=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^n x_{i,\sigma(i)}\).
-\end{reasoning}
+\end{proof}
 
-\begin{result}{Теорема~\(\cdot\)~формула Лиувилля--Остроградского}
+\begin{theoremHSE}[Теорема~\(\cdot\)~формула Лиувилля--Остроградского]
 Для вронскиана \(n\) решений ЛОС \(\dot{\vect{x}}=A(t)\vect{x}\)
 \[
  W(t)=W(t_0)\exp\!\left(\int_{t_0}^t\operatorname{tr}A(\tau)\dd\tau\right),
  \qquad\operatorname{tr}A(t)=\sum_{i=1}^n a_{ii}(t).
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Вывод.}
-Из \(\dot X=AX\): \(i\)-я строка \(\dot X\) равна \(a_{i1}R_1+\cdots+a_{in}R_n\), где \(R_k\) --- строки \(X\). В определителе \(D_i\) все слагаемые с \(R_k\), \(k\ne i\), дают совпадающие строки и обнуляются, остаётся \(D_i=a_{ii}W\). По лемме \(W'=\operatorname{tr}A(t)\cdot W\) --- линейное уравнение первого порядка, его решение и есть формула.
-\end{reasoning}
+\begin{proof}[Вывод.]
+Из \(\dot X=AX\): \(i\)-я строка \(\dot X\) равна \(a_{i1}R_1+\ldots+a_{in}R_n\), где \(R_k\) --- строки \(X\). В определителе \(D_i\) все слагаемые с \(R_k\), \(k\ne i\), дают совпадающие строки и обнуляются, остаётся \(D_i=a_{ii}W\). По лемме \(W'=\operatorname{tr}A(t)\cdot W\) --- линейное уравнение первого порядка, его решение и есть формула.
+\end{proof}
 
-\question{10}{Связь общего решения ЛНС и ЛОС; метод вариации постоянных}{Сформулируйте утверждение о связи общего решения ЛНС и ЛОС.
+\question[Общее решение ЛНС и метод вариации постоянных]
+{10}{Связь общего решения ЛНС и ЛОС; метод вариации постоянных}{Сформулируйте утверждение о связи общего решения ЛНС и ЛОС.
 Расскажите о методе вариации постоянных решения ЛНС.}
 {16}{\lectureref{15}{2023-L2094}}
 
-\begin{result}{Теорема~\(\cdot\)~структура общего решения ЛНС}
+\begin{theoremHSE}[Теорема~\(\cdot\)~структура общего решения ЛНС]
 \begin{openingformula}
  \vect{x}_{\text{общ.\,неодн.}}=\vect{x}_{\text{част.\,неодн.}}+\vect{x}_{\text{общ.\,одн.}},
  \qquad\text{т.е.}\qquad \vect{x}(t)=\vect{x}_p(t)+X(t)\,\vect{c}.
 \end{openingformula}
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 Если \(\vect{u}\) и \(\vect{x}_p\) --- два решения ЛНС, то разность \(\vect{v}=\vect{u}-\vect{x}_p\) удовлетворяет \(\dot{\vect{v}}=A(t)\vect{v}\), то есть \(\vect{v}=X(t)\vect{c}\).
-\end{reasoning}
+\end{proof}
 
-\begin{result}{Алгоритм~\(\cdot\)~вариация постоянных}
+\begin{theoremHSE}[Алгоритм~\(\cdot\)~вариация постоянных]
 \begin{enumerate}
 \item Найти ФМ \(X(t)\) соответствующей ЛОС.
 \item Искать решение ЛНС в виде \(\vect{x}=X(t)\,\vect{c}\,(t)\). Подстановка даёт \(\dot X\,\vect{c}+X\dot{\vect{c}}=AX\vect{c}+\vect{f}\), а так как \(\dot X=AX\),
@@ -449,30 +420,31 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 \item Решить эту систему (\(\det X\ne0\)), например по Крамеру: \(\dot{\vect{c}}=X^{-1}\vect{f}\).
 \item Проинтегрировать: \(\vect{c}\,(t)=\vect{c}_0+\int_{t_0}^t X^{-1}(\tau)\vect{f}(\tau)\dd\tau\).
 \end{enumerate}
-\end{result}
+\end{theoremHSE}
 
 Итоговая формула:
 \[
  \boxed{\vect{x}(t)=X(t)\,\vect{c}_0+X(t)\int_{t_0}^t X^{-1}(\tau)\vect{f}(\tau)\dd\tau}
 \]
 
-\begin{note}{На практике}
+\begin{remarkHSE}[На практике]
 Обратную матрицу \(X^{-1}\) обычно не считают, а решают систему \(X\dot{\vect{c}}=\vect{f}\) по Крамеру или Гауссом.
-\end{note}
+\end{remarkHSE}
 
-\question{11}{Переход от ЛУ \texorpdfstring{\(n\)}{n}-го порядка к системе; сохранение линейной зависимости; общее решение ЛОУ}{Расскажите о переходе от линейного уравнения n-го порядка к
+\question[Переход от уравнения \texorpdfstring{\(n\)}{n}-го порядка к системе. Общее решение ЛОУ]
+{11}{Переход от ЛУ \texorpdfstring{\(n\)}{n}-го порядка к системе; сохранение линейной зависимости; общее решение ЛОУ}{Расскажите о переходе от линейного уравнения n-го порядка к
 линейной системе, сформулируйте утверждения о сохранении
 линейной зависимости решений линейного уравнения и линейной
 системы при данном переходе. Сформулируйте теорему об общем
 решении линейного однородного уравнения (ЛОУ).}
 {17}{\lectureref{16.1}{2130-L2250}, \lectureref{16.2}{2252-L2275}}
 
-\begin{definition}{Определение~\(\cdot\)~линейное уравнение}
+\begin{definitionHSE}[Определение~\(\cdot\)~линейное уравнение]
 \begin{openingformula}
- y^{(n)}+a_{n-1}(t)\,y^{(n-1)}+\cdots+a_1(t)\,y'+a_0(t)\,y=f(t),
+ y^{(n)}+a_{n-1}(t)\,y^{(n-1)}+\ldots+a_1(t)\,y'+a_0(t)\,y=f(t),
 \end{openingformula}
 коэффициенты и \(f\) непрерывны на промежутке \(M\). При \(f\not\equiv0\) --- ЛНУ, при \(f\equiv0\) --- ЛОУ.
-\end{definition}
+\end{definitionHSE}
 
 \Needspace{4\baselineskip}\textbf{Замена}\par\nobreak
 
@@ -482,7 +454,7 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
  \dot x^1=x^2,\\
  \quad\vdots\\
  \dot x^{n-1}=x^n,\\
- \dot x^n=-a_0(t)x^1-a_1(t)x^2-\cdots-a_{n-1}(t)x^n+f(t),
+ \dot x^n=-a_0(t)x^1-a_1(t)x^2-\ldots-a_{n-1}(t)x^n+f(t),
  \end{cases}
 \]
 \[
@@ -497,91 +469,93 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 \]
 Каждой функции \(y_j\) соответствует вектор-функция \(\vect{x}_j=\bigl(y_j,\,y'_j,\,\ldots,\,y_j^{(n-1)}\bigr)^{\mathsf T}\).
 
-\begin{lemma}{Лемма~\(\cdot\)~о замене}
+\clearpage
+\begin{lemmaHSE}[Лемма~\(\cdot\)~о замене]
 \begin{enumerate}
 \item Решения ЛУ переходят в решения ЛС, и наоборот.
 \item Линейно зависимые на \(M\) функции \(y_1,\ldots,y_k\) переходят в линейно зависимые вектор-функции \(\vect{x}_1,\ldots,\vect{x}_k\), и наоборот.
 \end{enumerate}
-\end{lemma}
+\end{lemmaHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 \textbf{1.} Если \(y\) --- решение ЛУ, то последнее уравнение системы --- это само ЛУ, а остальные выполняются по построению: \(\dot x^k=y^{(k)}=x^{k+1}\). Наоборот, из первых \(n-1\) уравнений \(x^k=(x^1)^{(k-1)}\), и последнее даёт ЛУ для \(y=x^1\).
 
 \textbf{2.} \((\Rightarrow)\) Тождество \(\sum_{j=1}^k c_j y_j\equiv0\) дифференцируем \(n-1\) раз и записываем \(n\) полученных равенств в столбец: это \(\sum_{j=1}^k c_j\vect{x}_j\equiv\vect{0}\). \((\Leftarrow)\) Берём первую строку векторного тождества.
-\end{reasoning}
+\end{proof}
 
-\begin{result}{Теорема~\(\cdot\)~об общем решении ЛОУ}
+\begin{theoremHSE}[Теорема~\(\cdot\)~об общем решении ЛОУ]
 Решения ЛОУ \(n\)-го порядка образуют линейное пространство размерности \(n\). Базис в нём --- любая ФСР \(y_1,\ldots,y_n\) (любые \(n\) решений, линейно независимых на \(M\)). Общее решение:
 \[
- y=c_1y_1(t)+\cdots+c_n y_n(t),\qquad c_i\in\mathbb R.
+ y=c_1y_1(t)+\ldots+c_n y_n(t),\qquad c_i\in\mathbb R.
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Почему.}
+\begin{proof}[Почему.]
 Замена линейна и по лемме переводит решения в решения, а независимые функции в независимые. Для ЛОС пространство решений \(n\)-мерно (вопрос 8), значит и для ЛОУ тоже.
-\end{reasoning}
+\end{proof}
 
-\question{12}{Вронскиан системы функций; формула Лиувилля–Остроградского для ЛОУ}{Дайте определение вронскиана системы функций и расскажите о связи
+\question[Вронскиан и формула Лиувилля–Остроградского для ЛОУ]
+{12}{Вронскиан системы функций; формула Лиувилля–Остроградского для ЛОУ}{Дайте определение вронскиана системы функций и расскажите о связи
 линейной зависимости функций и равенства определителя Вронского
 этих функций нулю. Запишите формулу Лиувилля-Остроградского для
 линейных уравнений.}
 {18--19}{\lectureref{16.3}{2277-L2349}}
 
-\begin{definition}{Определение~\(\cdot\)~вронскиан функций}
-Для \(y_1,\ldots,y_n\in D^{n-1}(M)\):
-\[
- W_{y_1,\ldots,y_n}(t)=
+\begin{compactanswer}
+\begin{definitionHSE}[Определение~\(\cdot\)~вронскиан функций]
+\begin{openingformula}
+ \text{Для } y_1,\ldots,y_n\in D^{n-1}(M)\colon\qquad W_{y_1,\ldots,y_n}(t)=
  \begin{vmatrix}
  y_1 & y_2 & \cdots & y_n\\
  y'_1 & y'_2 & \cdots & y'_n\\
  \vdots & \vdots & & \vdots\\
  y_1^{(n-1)} & y_2^{(n-1)} & \cdots & y_n^{(n-1)}
  \end{vmatrix}.
-\]
+\end{openingformula}
 Его столбцы — это вектор-функции \(\vect{x}_j\) из вопроса 11, поэтому он совпадает с вронскианом вектор-функций.
-\end{definition}
+\end{definitionHSE}
 
-\begin{result}{Теорема~\(\cdot\)~свойства вронскиана}
-\begin{enumerate}
+\begin{theoremHSE}[Теорема~\(\cdot\)~свойства вронскиана]
+\begin{enumerate}[itemsep=2pt,parsep=0pt,topsep=2pt]
 \item Если \(y_1,\ldots,y_n\) линейно зависимы на \(M\), то \(W(t)=0\) при всех \(t\in M\).
 \item Если \(W(t_0)\ne 0\) хотя бы в одной точке, то \(y_1,\ldots,y_n\) линейно независимы.
 \item Если \(y_1,\ldots,y_n\) — решения ЛОУ \(n\)-го порядка с непрерывными коэффициентами и \(W(t_0)=0\) хотя бы в одной точке, то они линейно зависимы и \(W\equiv 0\).
 \end{enumerate}
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Почему.}
+\begin{proof}[Почему.]
 Пункт 1 — через лемму о замене и вопрос 7; пункт 2 — контрапозиция пункта 1; пункт 3 — лемма о вронскиане решений ЛОС, перенесённая заменой.
-\end{reasoning}
+\end{proof}
 
-\begin{example}{Пример~\(\cdot\)~где свойство 3 не работает}
+\begin{exampleHSE}[Пример~\(\cdot\)~где свойство 3 не работает]
 \(y_1=t\), \(y_2=t^2\) — решения уравнения \(y'''=0\), но их два, а порядок три.
 \(W=\begin{vmatrix}t&t^2\\1&2t\end{vmatrix}=t^2\): в нуле \(W(0)=0\), а функции независимы, потому что \(W(2)=4\ne0\). Свойство 3 требует ровно \(n\) решений уравнения порядка \(n\).
-\end{example}
+\end{exampleHSE}
 
-\begin{result}{Теорема~\(\cdot\)~Лиувилль–Остроградский для ЛОУ}
+\begin{theoremHSE}[Теорема~\(\cdot\)~Лиувилль–Остроградский для ЛОУ]
 \begin{openingformula}
  W(t)=W(t_0)\exp\!\left(-\int_{t_0}^t a_{n-1}(\tau)\dd\tau\right).
 \end{openingformula}
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Почему.}
+\begin{proof}[Почему.]
 У матрицы \(A(t)\) из вопроса 11 на диагонали стоят нули и \(-a_{n-1}(t)\), поэтому \(\operatorname{tr} A(t)=-a_{n-1}(t)\). Подставляем в формулу для систем (вопрос 9).
-\end{reasoning}
+\end{proof}
 
-\begin{note}{Случай \(n=2\)}
-Для \(y''+a_1(t)y'+a_0(t)y=0\):
-\[
- y_1y'_2-y'_1y_2=C \e^{-\int a_1(t)\dd t}.
-\]
+\begin{remarkHSE}[Случай \(n=2\)]
+Для \(y''+a_1(t)y'+a_0(t)y=0\):\qquad
+\(y_1y'_2-y'_1y_2=C \e^{-\int a_1(t)\dd t}\).\par
 Если одно решение \(y_1\) известно, это линейное уравнение первого порядка на второе решение \(y_2\).
-\end{note}
+\end{remarkHSE}
+\end{compactanswer}
 
-\question{13}{Построение ЛОУ по ФСР; метод вариации постоянных для ЛНУ}{Сформулируйте и поясните теорему о построении ЛОУ по известной
+\question[Построение ЛОУ по ФСР. Вариация постоянных для ЛНУ]
+{13}{Построение ЛОУ по ФСР; метод вариации постоянных для ЛНУ}{Сформулируйте и поясните теорему о построении ЛОУ по известной
 фундаментальной системе решений. Расскажите о методе вариации
 постоянных решения линейного неоднородного уравнения(ЛНУ).}
 {19--20}{\lectureref{16.4}{2355-L2383}, \lectureref{17.2}{2473-L2523}}
 
-\begin{result}{Теорема~\(\cdot\)~построение ЛОУ по ФСР}
+\begin{theoremHSE}[Теорема~\(\cdot\)~построение ЛОУ по ФСР]
 Пусть \(y_1,\ldots,y_n\in C^n(M)\) и \(W_{y_1,\ldots,y_n}(t)\ne0\) при всех \(t\in M\). Тогда уравнение
 \[
  \begin{vmatrix}
@@ -592,55 +566,56 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
  \end{vmatrix}=0
 \]
 является ЛОУ \(n\)-го порядка с непрерывными коэффициентами, и \(y_1,\ldots,y_n\) — его ФСР.
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 Разложим определитель по последнему столбцу:
 \[
- W(t)\,y^{(n)}+b_{n-1}(t)\,y^{(n-1)}+\cdots+b_0(t)\,y=0.
+ W(t)\,y^{(n)}+b_{n-1}(t)\,y^{(n-1)}+\ldots+b_0(t)\,y=0.
 \]
 \begin{itemize}
 \item Определитель линеен по последнему столбцу, поэтому уравнение линейное однородное.
 \item Коэффициент при \(y^{(n)}\) равен \(W\ne0\), делим на него: \(a_k=b_k/W\) непрерывны.
-\item При \(y=y_k\) в определителе два одинаковых столбца, поэтому каждая \(y_k\) — решение. \(W\ne0\) даёт их линейную независимость.
+\item При \(y=y_k\) в определителе два одинаковых столбца, поэтому каждая \(y_k\) — решение. \(W\ne0\) даёт их линейную независимость.\qedhere
 \end{itemize}
+\end{proof}
 
-\end{reasoning}
-
-\begin{example}{Пример~\(\cdot\)~ФСР \(t,\ t^2\)}
+\begin{exampleHSE}[Пример~\(\cdot\)~ФСР \(t,\ t^2\)]
 \begin{openingformula}
  \begin{vmatrix}t&t^2&y\\1&2t&y'\\0&2&y''\end{vmatrix}=0
  \ \Rightarrow\ t^2y''-2ty'+2y=0
  \ \Rightarrow\ y''-\frac{2}{t}\,y'+\frac{2}{t^2}\,y=0.
 \end{openingformula}
 Коэффициенты разрывны при \(t=0\) — ровно там, где \(W=t^2\) обращается в ноль. Теорема работает на \((0;+\infty)\) или на \((-\infty;0)\).
-\end{example}
+\end{exampleHSE}
 
-\begin{result}{Алгоритм~\(\cdot\)~вариация постоянных для ЛНУ}
+\clearpage
+\begin{theoremHSE}[Алгоритм~\(\cdot\)~вариация постоянных для ЛНУ]
 \begin{enumerate}
 \item Найти ФСР \(y_1,\ldots,y_n\) соответствующего ЛОУ.
-\item Искать решение в виде \(y=c_1(t)y_1+\cdots+c_n(t)y_n\).
+\item Искать решение в виде \(y=c_1(t)y_1+\ldots+c_n(t)y_n\).
 \item Производные \(\dot c_k\) найти из системы
 \[
  \begin{cases}
- y_1\dot c_1+\cdots+y_n\dot c_n=0,\\
- y'_1\dot c_1+\cdots+y'_n\dot c_n=0,\\
+ y_1\dot c_1+\ldots+y_n\dot c_n=0,\\
+ y'_1\dot c_1+\ldots+y'_n\dot c_n=0,\\
  \qquad\vdots\\
- y_1^{(n-2)}\dot c_1+\cdots+y_n^{(n-2)}\dot c_n=0,\\
- y_1^{(n-1)}\dot c_1+\cdots+y_n^{(n-1)}\dot c_n=f(t).
+ y_1^{(n-2)}\dot c_1+\ldots+y_n^{(n-2)}\dot c_n=0,\\
+ y_1^{(n-1)}\dot c_1+\ldots+y_n^{(n-1)}\dot c_n=f(t).
  \end{cases}
 \]
 Её определитель — вронскиан \(W\ne0\), решаем по Крамеру.
 \item Проинтегрировать: каждая \(c_k\) получается со своей произвольной постоянной \(\tilde c_k\).
 \end{enumerate}
 При \(n=2\): \(\displaystyle\dot c_1=-\frac{y_2 f}{W},\quad\dot c_2=\frac{y_1 f}{W}\).
-\end{result}
+\end{theoremHSE}
 
-\begin{note}{Важно}
+\begin{remarkHSE}[Важно]
 Система написана для уравнения со старшим коэффициентом 1. Если при \(y^{(n)}\) стоит \(a_n\ne0\), в последней строке будет \(f(t)/a_n\), а не \(f(t)\).
-\end{note}
+\end{remarkHSE}
 
-\question{14}{Характеристический многочлен; ЛОУ с постоянными коэффициентами, некратные корни}{Дайте определение характеристического многочлена ЛОУ.
+\question[Характеристический многочлен. Некратные корни]
+{14}{Характеристический многочлен; ЛОУ с постоянными коэффициентами, некратные корни}{Дайте определение характеристического многочлена ЛОУ.
 Сформулируйте и поясните теорему об общем решении ЛОУ с
 постоянными коэффициентами в случае некратных корней
 характеристического уравнения.}
@@ -648,33 +623,33 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 
 ЛОУ с постоянными коэффициентами:
 \[
- a_ny^{(n)}+a_{n-1}y^{(n-1)}+\cdots+a_1y'+a_0y=0,
+ a_ny^{(n)}+a_{n-1}y^{(n-1)}+\ldots+a_1y'+a_0y=0,
  \qquad a_n\ne0,\quad a_i=\mathrm{const}\in\mathbb{R}.
 \]
-В операторной записи \(L(D)y=0\), где \(L(D)=a_nD^n+\cdots+a_1D+a_0,\ D=\frac{\dd}{\dd x}\).
+В операторной записи \(L(D)y=0\), где \(L(D)=a_nD^n+\ldots+a_1D+a_0,\ D=\frac{\dd}{\dd x}\).
 
-\begin{definition}{Определение~\(\cdot\)~характеристический многочлен}
+\begin{definitionHSE}[Определение~\(\cdot\)~характеристический многочлен]
 \begin{openingformula}
- L(\lambda)=a_n\lambda^n+a_{n-1}\lambda^{n-1}+\cdots+a_1\lambda+a_0,
+ L(\lambda)=a_n\lambda^n+a_{n-1}\lambda^{n-1}+\ldots+a_1\lambda+a_0,
 \end{openingformula}
 уравнение \(L(\lambda)=0\) — характеристическое.
-\end{definition}
+\end{definitionHSE}
 
-\begin{result}{Свойство 4~\(\cdot\)~экспонента как решение}
+\begin{theoremHSE}[Свойство 4~\(\cdot\)~экспонента как решение]
 \(L(D)\,\e^{\lambda x}=L(\lambda)\,\e^{\lambda x}\), поэтому \(\e^{\lambda x}\) — решение ЛОУ \(\iff L(\lambda)=0\).
 
 (Потому что \(D^k\e^{\lambda x}=\lambda^k \e^{\lambda x}\), а \(\e^{\lambda x}\ne0\).)
-\end{result}
+\end{theoremHSE}
 
-\begin{result}{Теорема~\(\cdot\)~некратные корни}
+\begin{theoremHSE}[Теорема~\(\cdot\)~некратные корни]
 Если \(\lambda_1,\ldots,\lambda_n\in\mathbb{C}\) — корни \(L(\lambda)\) и все они кратности 1, то
 \[
  \text{ФСР}=\bigl\{\e^{\lambda_1x},\ldots,\e^{\lambda_nx}\bigr\},
- \qquad y=c_1\e^{\lambda_1x}+\cdots+c_n\e^{\lambda_nx},\quad x\in\mathbb{R}.
+ \qquad y=c_1\e^{\lambda_1x}+\ldots+c_n\e^{\lambda_nx},\quad x\in\mathbb{R}.
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 Функций \(n\), каждая — решение по свойству 4. Независимость: при \(x=0\) вронскиан превращается в определитель Вандермонда
 \[
  W(0)=
@@ -687,30 +662,32 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
  =\prod_{i>j}(\lambda_i-\lambda_j)\ne0,
 \]
 так как все корни различны.
-\end{reasoning}
+\end{proof}
 
-\begin{note}{Комплексные корни}
+\begin{remarkHSE}[Комплексные корни]
 Коэффициенты вещественные, поэтому комплексные корни идут парами \(\alpha\pm i\beta\). Пару \(\e^{(\alpha\pm i\beta)x}\) в ФСР заменяем на вещественную пару
 \[
  \e^{\alpha x}\cos\beta x,\qquad \e^{\alpha x}\sin\beta x
 \]
 (это их комбинации \(\frac{1}{2}(\cdot+\cdot)\) и \(\frac{1}{2i}(\cdot-\cdot)\)).
-\end{note}
+\end{remarkHSE}
 
-\question{15}{Формула смещения; ЛОУ с постоянными коэффициентами, кратные корни}{Сформулируйте и поясните теорему об общем решении ЛОУ с
+\question[Формула смещения. Кратные корни]
+{15}{Формула смещения; ЛОУ с постоянными коэффициентами, кратные корни}{Сформулируйте и поясните теорему об общем решении ЛОУ с
 постоянными коэффициентами в случае кратных корней
 характеристического уравнения, предварительно записав формулу
 смещения}
 {21--22}{\lectureref{18.2}{2658-L2664}, \lectureref{20}{2782-L2879}}
 
-\begin{result}{Теорема~\(\cdot\)~Свойство 5~\(\cdot\)~формула смещения}
+\begin{compactanswer}
+\begin{theoremHSE}[Теорема~\(\cdot\)~Свойство 5~\(\cdot\)~формула смещения]
 Для многочлена \(L(D)\) с постоянными коэффициентами и \(\lambda\in\mathbb{C}\)
 \[
  \boxed{L(D)\bigl(\e^{\lambda x}f(x)\bigr)=\e^{\lambda x}L(D+\lambda)\,f(x)}
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 Индукция по степени \(L\).
 
 \textit{База:} \(L=aD+b\). \((aD+b)(\e^{\lambda x}f)=a\lambda\, \e^{\lambda x} f+a\e^{\lambda x}f'+b\e^{\lambda x}f=\e^{\lambda x}\bigl(a(D+\lambda)+b\bigr)f\).
@@ -718,90 +695,92 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 \textit{Шаг:} над \(\mathbb{C}\) многочлен раскладывается, \(L=L_1L_2\), \(\deg L_1=1\). Применяем формулу сначала к \(L_2\), потом к \(L_1\):
 \[
  L(D)(\e^{\lambda x}f)=L_1(D)\bigl(\e^{\lambda x}L_2(D+\lambda)f\bigr)
- =\e^{\lambda x}L_1(D+\lambda)L_2(D+\lambda)f=\e^{\lambda x}L(D+\lambda)f.
+ =\e^{\lambda x}L_1(D+\lambda)L_2(D+\lambda)f=\e^{\lambda x}L(D+\lambda)f.\qedhere
 \]
+\end{proof}
 
-\end{reasoning}
-
-\begin{result}{Теорема~\(\cdot\)~кратные корни}
-Пусть \(\lambda_1,\ldots,\lambda_m\) — различные корни \(L(\lambda)\) кратностей \(k_1,\ldots,k_m\), \(k_1+\cdots+k_m=n\). Тогда \(n\) функций
+\begin{theoremHSE}[Теорема~\(\cdot\)~кратные корни]
+Пусть \(\lambda_1,\ldots,\lambda_m\) — различные корни \(L(\lambda)\) кратностей \(k_1,\ldots,k_m\), \(k_1+\ldots+k_m=n\). Тогда \(n\) функций
 \[
  x^r\e^{\lambda_jx},\qquad r=0,1,\ldots,k_j-1,\quad j=1,\ldots,m,
 \]
 образуют ФСР, а общее решение
 \[
- y=P_{k_1-1}(x)\,\e^{\lambda_1x}+\cdots+P_{k_m-1}(x)\,\e^{\lambda_mx},
+ y=P_{k_1-1}(x)\,\e^{\lambda_1x}+\ldots+P_{k_m-1}(x)\,\e^{\lambda_mx},
  \qquad \deg P_{k_j-1}\le k_j-1.
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\begin{proof}[Доказательство.]
 \textit{Это решения.} Если \(\lambda\) — корень кратности \(k\), то \(L(D)=(D-\lambda)^k M(D)\), \(M(\lambda)\ne0\). По формуле смещения
 \[
  L(D)\bigl(x^r\e^{\lambda x}\bigr)=\e^{\lambda x}D^k M(D+\lambda)\,x^r
  =\e^{\lambda x}M(D+\lambda)\bigl(D^k x^r\bigr)=0\quad\text{при }r<k.
 \]
 \textit{Они независимы.}\quad Пусть \(\sum_j \e^{\lambda_jx}P_j(x)\equiv0\) и \(P_1\not\equiv0\). Делим на \(\e^{\lambda_mx}\) и дифференцируем \(k_m\) раз: \(P_m\) исчезает, а у остальных слагаемых степень многочлена сохраняется (так как \(\lambda_j-\lambda_m\ne0\)). Повторяем, пока не останется \(\e^{(\lambda_1-\lambda_2)x}\check P_1(x)\equiv0\) с \(\deg\check P_1=\deg P_1\). Это противоречие.
-\end{reasoning}
+\end{proof}
 
-\begin{note}{Комплексные корни}
-Паре \(\alpha\pm i\beta\) кратности \(k\) отвечают \(2k\) вещественных функций: \(x^r\e^{\alpha x}\cos\beta x,\quad x^r\e^{\alpha x}\sin\beta x,\quad r=0,\ldots,k-1\).
-\end{note}
+\begin{remarkHSE}[Комплексные корни]
+Паре \(\alpha\pm i\beta\) кратности \(k\) отвечают \(2k\) вещественных функций:
+\[
+ x^r\e^{\alpha x}\cos\beta x,\quad x^r\e^{\alpha x}\sin\beta x,\quad r=0,\ldots,k-1.
+\]
+\end{remarkHSE}
 
-\begin{example}{Пример}
+\begin{exampleHSE}[Пример]
 \(y'''-3y''+3y'-y=0\): \(L(\lambda)=(\lambda-1)^3\), корень 1 кратности 3, поэтому \(y=(c_1+c_2x+c_3x^2)\,\e^x\).
-\end{example}
+\end{exampleHSE}
+\end{compactanswer}
 
-\question{16}{Квазимногочлен; частное решение ЛНУ с правой частью — квазимногочленом}{Дайте определение квазимногочлена. Как связаны общее решение
+\question[Квазимногочлен и частное решение ЛНУ]
+{16}{Квазимногочлен; частное решение ЛНУ с правой частью — квазимногочленом}{Дайте определение квазимногочлена. Как связаны общее решение
 ЛНУ и общее решение ЛОУ? Сформулируйте теорему о частном
 решении ЛНУ с постоянными коэффициентами с правой частью в виде
 квазимногочлена}
 {22--23}{\lectureref{21}{2894-L2984}, \lectureref{34}{5407-L5415}}
 
-\begin{definition}{Определение~\(\cdot\)~квазимногочлен}
+\begin{compactanswer}
+\begin{definitionHSE}[Определение~\(\cdot\)~квазимногочлен]
 Конечная сумма функций вида \(\e^{\lambda x}P(x)\), где \(P\) — многочлен, \(\lambda\in\mathbb{C}\). Одно такое слагаемое — простейший квазимногочлен (квазиодночлен). В вещественной записи — комбинации
-\[
- P(x)\,\e^{ax},\qquad P(x)\,\e^{ax}\cos bx,\qquad P(x)\,\e^{ax}\sin bx.
-\]
-\end{definition}
+\(P(x)\,\e^{ax},\quad P(x)\,\e^{ax}\cos bx,\quad P(x)\,\e^{ax}\sin bx\).
+\end{definitionHSE}
 
 Общее решение ЛНУ \(=\) частное решение ЛНУ \(+\) общее решение ЛОУ: \(y_{\text{о.н.}}=y_{\text{ч.н.}}+y_{\text{о.о.}}\). Общее решение ЛОУ уже умеем находить (вопросы 14–15), осталось частное.
 
-\begin{result}{Теорема~\(\cdot\)~о частном решении для квазиодночлена}
+\begin{theoremHSE}[Теорема~\(\cdot\)~о частном решении для квазиодночлена]
 Пусть \(L(D)y=\e^{\mu x}P_N(x)\), где \(\deg P_N=N\), \(\mu\in\mathbb{C}\). Тогда есть частное решение вида
 \[
  y=x^s\,\e^{\mu x}\,Q_N(x),\qquad \deg Q_N=N,
 \]
 где \(s\) — кратность \(\mu\) как корня \(L(\lambda)\) (\(s=0\), если \(\mu\) не корень).
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Идея.}
+\begin{proof}[Идея.]
 \(L(D)=(D-\mu)^sM(D)\), \(M(\mu)\ne0\). По формуле смещения задача сводится к уравнению на многочлен:
-\[
- M(D+\mu)\,D^s\bigl(x^s Q_N\bigr)=P_N.
-\]
-Слева многочлен степени не выше \(N\). Сравнивая коэффициенты при \(x^N\), получаем \(b_N\frac{(N+s)!}{N!}M(\mu)=a_N\), откуда \(b_N\ne0\). Остальные коэффициенты находятся индукцией по \(N\).
-\end{reasoning}
+\(M(D+\mu)\,D^s\bigl(x^s Q_N\bigr)=P_N\).
+Слева многочлен степени не выше \(N\). Сравнивая коэффициенты при \(x^N\), получаем \(b_N\frac{(N+s)!}{N!}M(\mu)=a_N\), откуда \(b_N\ne0\). Остальные коэффициенты находятся индукцией~по~\(N\).
+\end{proof}
 
-\begin{note}{Вещественный случай}
+\begin{remarkHSE}[Вещественный случай]
 \(f(x)=\e^{ax}\bigl(P_m(x)\cos bx+Q_n(x)\sin bx\bigr),\quad \mu=a+ib\). Если степени заданных многочленов равны \(m\) и \(n\), берём \(N=\max(m,n)\) и ищем
 \[
  y=x^s \e^{ax}\bigl(\tilde P_N(x)\cos bx+\tilde Q_N(x)\sin bx\bigr).
 \]
-\end{note}
+\end{remarkHSE}
 
-\begin{note}{Частые ошибки}
-\begin{itemize}
+\begin{remarkHSE}[Частые ошибки]
+\begin{itemize}[itemsep=2pt,parsep=0pt,topsep=2pt]
 \item \(s\) считается для \(\mu=a+ib\) целиком: для \(\e^x\cos 3x\) это \(\mu=1+3i\), а не 1 и не \(3i\).
 \item При \(b\ne0\) нужны и \(\cos bx\), и \(\sin bx\) с многочленами степени не выше \(N\), даже если в правой части только одна из функций.
 \item \(\tilde P_N,\ \tilde Q_N\) — полные многочлены: неизвестны все коэффициенты, даже если в правой части каких-то степеней нет.
 \item Многочлен или константа справа — это \(\mu=0\).
 \end{itemize}
-\end{note}
+\end{remarkHSE}
 
-\begin{result}{Принцип суперпозиции}
+\begin{theoremHSE}[Принцип суперпозиции]
 Если \(L(D)y_1=f_1\) и \(L(D)y_2=f_2\), то \(L(D)(y_1+y_2)=f_1+f_2\). Для каждого слагаемого правой части свои \(\mu\), \(N\) и \(s\).
-\end{result}
+\end{theoremHSE}
+\end{compactanswer}
 
 \question{17}{Интегральная формула Коши для частного решения ЛНУ}{Сформулируйте и поясните интегральную формулу Коши нахождения
 частного решения ЛНУ.}
@@ -809,37 +788,39 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 
 Рассматриваем ЛНУ
 \[
- y^{(n)}+a_{n-1}(x)\,y^{(n-1)}+\cdots+a_1(x)\,y'+a_0(x)\,y=f(x),
+ y^{(n)}+a_{n-1}(x)\,y^{(n-1)}+\ldots+a_1(x)\,y'+a_0(x)\,y=f(x),
 \]
 где \(a_i\) и \(f\) непрерывны на \((\alpha;\beta)\), и \(y_1,\ldots,y_n\) --- ФСР соответствующего ЛОУ.
 
-\begin{definition}{Определение \(\cdot\) ядро Коши}
+\begin{definitionHSE}[Определение \(\cdot\) ядро Коши]
 Функция
 \[
- K(x,s)=c_1(s)\,y_1(x)+\cdots+c_n(s)\,y_n(x),\qquad x,s\in(\alpha;\beta),
+ K(x,s)=c_1(s)\,y_1(x)+\ldots+c_n(s)\,y_n(x),\qquad x,s\in(\alpha;\beta),
 \]
 коэффициенты которой выбраны так, что
 \[
  K(s,s)=0,\quad K'_x(s,s)=0,\quad\ldots,\quad K_x^{(n-2)}(s,s)=0,\quad K_x^{(n-1)}(s,s)=1.
 \]
-\end{definition}
+\end{definitionHSE}
 
-\begin{note}{Почему ядро определено корректно}
+\begin{remarkHSE}[Почему ядро определено корректно]
 \begin{itemize}
+ \raggedright
  \item Условия --- линейная система на \(c_i(s)\) с матрицей Вронского в точке \(s\). Её определитель \(W(s)\ne0\), поэтому \(c_i(s)\) находятся однозначно (по Крамеру) и непрерывны.
  \item При фиксированном \(s\) функция \(K(x,s)\) --- решение ЛОУ по \(x\) (комбинация \(y_1,\ldots,y_n\)).
  \item Условия ставятся на диагонали \(x=s\) квадрата \((\alpha;\beta)^2\).
 \end{itemize}
-\end{note}
+\end{remarkHSE}
 
-\begin{result}{Теорема \(\cdot\) интегральная формула Коши}
+\begin{theoremHSE}[Теорема \(\cdot\) интегральная формула Коши]
 Частное решение ЛНУ:
 \[
  \boxed{\displaystyle Y(x)=\int_\gamma^x K(x,s)\,f(s)\dd s,\qquad \gamma\in(\alpha;\beta).}
 \]
-\end{result}
+\end{theoremHSE}
 
-\begin{reasoning}{Доказательство.}
+\clearpage
+\begin{proof}[Доказательство.]
 Интеграл с переменным верхним пределом дифференцируется так:
 \[
  \frac{\dd}{\dd x}\int_\gamma^x g(x,s)\dd s=\int_\gamma^x g'_x(x,s)\dd s+g(x,x).
@@ -853,11 +834,11 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
 \]
 Подставляем в уравнение, коэффициенты вносим под интеграл:
 \[
- L(D)Y=\int_\gamma^x\underbrace{\bigl(L(D)K(x,s)\bigr)}_{=0}f(s)\dd s+f(x)=f(x).
+ L(D)Y=\int_\gamma^x\underbrace{\bigl(L(D)K(x,s)\bigr)}_{=0}f(s)\dd s+f(x)=f(x).\qedhere
 \]
-\end{reasoning}
+\end{proof}
 
-\begin{example}{Пример \(\cdot\) №~578 \(\cdot\) \(y''+4y=\operatorname{tg}x\)}
+\begin{exampleHSE}[Пример \(\cdot\) №~578 \(\cdot\) \(y''+4y=\operatorname{tg}x\)]
 \(\text{ФСР}=\{\cos2x,\sin2x\}\). Ищем \(K(x,s)=c_1(s)\cos2x+c_2(s)\sin2x\):
 \[
  \begin{gathered}
@@ -875,6 +856,6 @@ y(x_0)=y_0,\quad y'(x_0)=y_1,\quad\ldots,\quad y^{(n-1)}(x_0)=y_{n-1}.
  =-\frac{x}{2}\cos2x+\frac12\sin2x\ln\cos x+\frac14\sin2x.
 \]
 При постоянных коэффициентах ядро всегда зависит только от \(x-s\), как здесь.
-\end{example}
+\end{exampleHSE}
 
 \end{document}

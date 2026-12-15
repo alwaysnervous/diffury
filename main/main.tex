@@ -132,9 +132,9 @@
 \pagestyle{fancy}
 \fancyhf{}
 \newcommand{\headexamtag}[1]{\space(#1)}
-\fancyhead[L]{\sffamily\footnotesize\color{HSEgray}%
+\fancyhead[L]{\sffamily\upshape\footnotesize\color{HSEgray}%
   \let\examtag\headexamtag\nouppercase{\leftmark}}
-\fancyhead[R]{\sffamily\footnotesize\color{HSEgray}\thepage}
+\fancyhead[R]{\sffamily\upshape\footnotesize\color{HSEgray}\thepage}
 \setlength{\headheight}{15pt}
 
 \renewcommand{\headrulewidth}{0pt}
@@ -226,7 +226,7 @@
 
 
 % Номер вопроса выводится в заголовке, оглавлении и закладках PDF.
-\DeclareRobustCommand{\examtag}[1]{\space{\normalfont\small\color{HSEgray}(#1)}}
+\NewDocumentCommand{\examtag}{m}{\space{\normalfont\small\color{HSEgray}(#1)}}
 \pdfstringdefDisableCommands{\def\examtag#1{ (#1)}}
 
 % Формулировки предварительного экзаменационного вопросника 2026 года.
@@ -704,7 +704,7 @@ f(x,y)=k=\text{const}.
 Кривая, имеющая в каждой точке направление касательной, определяемое расширенным полем направлений уравнения \eqref{eq:first-order}, называется \textit{интегральной кривой}.
 \end{definitionHSE}
 
-Решение имеет вид \(y=\varphi(x)\), а интегральная кривая — его график, геометрическое место точек. Поэтому вертикальная прямая \(x=0\) не может быть интегральной кривой такого уравнения: она не задаёт \(y\) как функцию от \(x\).
+График решения \(y=\varphi(x)\) является интегральной кривой. В расширенном поле возможны и вертикальные интегральные кривые: на участке прямой \(x=0\), где поле задаёт вертикальное направление, кривая описывается решением \(x(y)=0\) перевёрнутого уравнения.
 
 \begin{definitionHSE}[Определение интеграла уравнения]
 Соотношение \(\Phi(x,y)=0\), задающее некоторую интегральную кривую, называется \textit{интегралом уравнения}.
@@ -738,7 +738,7 @@ y=\varphi(x,C),\qquad C\in E\subset\mathbb{R},
 
 Главное отличие \textit{общего интеграла} от \textit{общего решения} заключается в том, что он задаётся неявным уравнением, которое не всегда удаётся разрешить относительно \(y\).
 
-Пример: \(x^2+y^2=C\) --- семейство концетрических окружностей. Окружность не является графиком функции.
+Пример: \(x^2+y^2=C\), \(C>0\), --- семейство концентрических окружностей. Окружность не является графиком функции.
 
 Теорема о неявной функции утверждает: если функция \(F\) непрерывно дифференцируема в окрестности точки \((x_0,y_0)\), причём \(F(x_0,y_0)=0\) и \(F'_y(x_0,y_0)\neq 0\), то в некоторой окрестности этой точки уравнение \(F(x,y)=0\) однозначно разрешимо относительно \(y\), то есть задаёт \(y\) как функцию от \(x\).
 
@@ -752,7 +752,7 @@ y=\varphi(x,C),\qquad C\in E\subset\mathbb{R},
 Область определения правой части исходного уравнения:
 \[G=\mathbb{R}^2\setminus\{y=0\}\]
 Область определения правой части перевёрнутого уравнения:
-\[G'=\mathbb{R}^2\setminus\{y=0\}\]
+\[G'=\mathbb{R}^2\setminus\{x=0\}\]
 Область определения расширенного поля направлений:
 \[
 \widetilde G=G\cup G'=\R^2\setminus\{(0,0)\},
@@ -764,9 +764,9 @@ y\dd y=-x\dd x,
 получаем
 \[
 \frac{x^2+y^2}{2}=C,\quad\boxed{\ x^2+y^2=C_1\ }\quad
-(C,C_1\in\R)
+(C_1=2C>0)
 \]
-то есть интегральные кривые --- концетрические окружности с центром в начале координат.
+то есть интегральные кривые --- концентрические окружности с центром в начале координат.
 
 % TODO: рисунок поля направлений и окружностей (страница 8 исходника).
 \end{exampleHSE}
@@ -1051,16 +1051,16 @@ y'=f(x,y)
 
   % Подпись точки — близко к M_0, но не на кривой.
   \node[
-    anchor=south east,
-    inner sep=4pt
-  ] at (3.30,2.53)
+    anchor=west,
+    inner sep=1pt
+  ] at (2.12,3.00)
     {$P_0(x_0,y_0)$};
 
   % Подпись решения.
   \node[
     solution,
-    anchor=west
-  ] at (4.18,2.87)
+    anchor=center,fill=black!2,inner sep=1pt
+  ] at (3.45,1.61)
     {$y=\varphi(x)$};
 
 \end{tikzpicture}
@@ -1141,10 +1141,10 @@ y'=f(x,y)
  
 % Предельные прямые с наклонами +M и -M
 \draw[bound] (M0) -- (2.4,5)
-    node[pos=0.72, above, sloped] {$y-y_0=M(x-x_0)$};
+    node[pos=0.50, above, sloped, font=\scriptsize, inner sep=1pt] {$y-y_0=M(x-x_0)$};
  
 \draw[bound] (M0) -- (2.4,1)
-    node[pos=0.72, below, sloped] {$y-y_0=-M(x-x_0)$};
+    node[pos=0.50, below, sloped, font=\scriptsize, inner sep=1pt] {$y-y_0=-M(x-x_0)$};
  
 \draw[bound] (M0) -- (-2.4,5);
 \draw[bound] (M0) -- (-2.4,1);
@@ -1167,7 +1167,7 @@ y'=f(x,y)
     (-1.2,{3-1.2*0.18}) --
     (1.2,{3+1.2*0.18});
 
-\node[orange!80!black, below right] at (0.85,3.15)
+\node[orange!80!black, anchor=east, inner sep=0pt, font=\footnotesize] at (2.87,2.83)
     {$\varphi'(x_0)=f(x_0,y_0)$};
 \end{tikzpicture}
 \end{center}
@@ -1336,8 +1336,8 @@ plot[
   \draw[->] (-1.9,0)--(2,0) node[right] {$x$};
   \draw[->] (0,-.95)--(0,1.05) node[above] {$y$};
   \draw[HSEgreen,very thick] (-1.45,0)--(1.55,0);
-  \fill (.8,0) circle (1.5pt) node[below] {$x$};
-  \fill (.8,.42) circle (1.5pt) node[right] {$(x,y_1)$};
+  \fill (.22,0) circle (1.5pt) node[below] {$x$};
+  \fill (.22,.42) circle (1.5pt) node[right] {$(x,y_1)$};
 \end{tikzpicture}
 \end{center}
 \Needspace{6\baselineskip}
@@ -1569,8 +1569,8 @@ y'=
   \draw[HSEblue] (.7,.68) rectangle (5.30,2.85);
   \node[HSEblue,below right] at (.7,2.85) {$\Pi$};
   \draw[HSEblue] (4.08,1.53) rectangle (5.92,3.07);
-  \node[HSEblue,above] at (5.6,3.07) {$\Pi_1$};
-  \draw[gray,dashed] (0,2.3) node[left,black] {$y_1$}--(5,2.3)--(5,0);
+  \node[HSEblue,anchor=south east,inner sep=2pt] at (5.92,1.53) {$\Pi_1$};
+  \draw[gray,dashed] (0,2.3) node[above right,inner sep=1.5pt,black] {$y_1$}--(5,2.3)--(5,0);
   \draw[HSEred,very thick] (1,1.05) .. controls (1.7,2) and (2.7,1.05) ..
     (3,1.52) .. controls (3.5,2.22) and (3.86,1.89) .. (4.2,1.93)
     .. controls (4.58,1.97) and (4.76,2.26) .. (5,2.3);
@@ -2217,7 +2217,7 @@ W(t)=W(t_0)\exp\left(\int_{t_0}^{t}\tr A(\tau)\dd\tau\right),
 \[
 W'(t)=D_1+\ldots+D_n.
 \]
-Cтолбцы фундаментальной матрицы являются решениями \(\dot{\vect{x}}=A(t)\vect{x}\).
+Столбцы фундаментальной матрицы являются решениями \(\dot{\vect{x}}=A(t)\vect{x}\).
 
 \(j\)-й столбец -- это вектор \(\vect{x}_j=\begin{pmatrix}x_{1j}\\x_{2j}\\\vdots\\x_{nj}\end{pmatrix}\)
 
@@ -2458,7 +2458,7 @@ c_1y_1^{(n-1)}(t)+\ldots+c_ky_k^{(n-1)}(t)=0
 \]
 или в векторной форме
 \[
-c_1\begin{pmatrix}y_1(t)\\y_1'(t)\\\vdots\\y_1^{(n-1)}(t)\end{pmatrix}+\cdots+
+c_1\begin{pmatrix}y_1(t)\\y_1'(t)\\\vdots\\y_1^{(n-1)}(t)\end{pmatrix}+\ldots+
 c_k\begin{pmatrix}y_k(t)\\y_k'(t)\\\vdots\\y_k^{(n-1)}(t)\end{pmatrix}=\vect{0}
 \qquad\forall t\in M,
 \]
@@ -4143,8 +4143,9 @@ e^{2t}
  \dot{\vect{x}}=\vect f(\vect{x}).
  \label{eq:lecture-autonomous}
 \end{equation}
-Точка означает производную по $t$. Для вектора
-$\vect{x}(t)=\bigl(x^1(t),\ldots,x^n(t)\bigr)^{\mathsf T}$ система имеет вид
+Точка означает производную по $t$.\newline
+Для вектора
+$\vect{x}(t)=\bigl(x^1(t),\ldots,x^n(t)\bigr)^{\mathsf T}$ система имеет~вид
 \[
  \begin{cases}
  \dot{x}^1(t)=f^1\bigl(x^1(t),\ldots,x^n(t)\bigr),\\
@@ -5145,7 +5146,7 @@ z+2=\pm C_1\e^x\quad\xRightarrow[]{\text{стац. реш.}}\quad z=C_1\e^x-2
 Часто произвольную постоянную при интегрировании удобнее записать как \(\ln C, C > 0\). Тогда можно чуть сократить количество переобозначений произвольных постоянных.
 \end{remarkHSE}
 
-Cтационарные решения по \(x\) (\(x=x_0=\text{const}\)) не являются решениями в классическом смысле, поэтому в дальнейшем мы ищем их только в следующих случаях:
+Стационарные решения по \(x\) (\(x=x_0=\text{const}\)) не являются решениями в классическом смысле, поэтому в дальнейшем мы ищем их только в следующих случаях:
 
 \begin{itemize}
 \item \(M(x,y)\dd x+N(x,y)\dd y=0\).
@@ -5736,7 +5737,7 @@ y^{(n-1)}(x_0)=y_{n-1}.
 y''=F=\frac{y'-y'^2\sin y}{\cos y},\qquad
 F'_y=\frac{y'\sin y-y'^2}{\cos^2y},\qquad
 F'_{y'}=\frac{1-2y'\sin y}{\cos y}.
-\]ы
+\]
 В области $\Omega=\bigl\{(x,y,y')\mid 0<y<\frac\pi2\bigr\}$, содержащей $\bigl(-1,\frac\pi6,2\bigr)$, функции $F,F'_y,F'_{y'}$ непрерывны $\Longrightarrow$ решение существует и единственно.
 
 \textbf{Решение.} Так как $\Bigl(\dfrac{y'}{\cos y}\Bigr)'=\dfrac{y''\cos y+y'^2\sin y}{\cos^2y}$, после деления на $\cos^2y$:
@@ -6133,7 +6134,7 @@ y_{\text{ч.н.}}=\Re\frac{2\e^{2ix}}{-3+2i}=\Re\Bigl[\frac{2(-3-2i)}{13}\,(\cos
 
 
 \clearpage
-\section[Памятка к КР № 2. Системы и устойчивость]{Памятка к КР № 2. Линейные системы и устойчивость}
+\section[Практикум. Системы и устойчивость]{Практикум. Линейные системы и устойчивость}
 \label{sec:kr-two-stability}
 
 \subsection{Однородная система и устойчивость нуля}
@@ -6146,12 +6147,12 @@ y_{\text{ч.н.}}=\Re\frac{2\e^{2ix}}{-3+2i}=\Re\Bigl[\frac{2(-3-2i)}{13}\,(\cos
 \begin{definitionHSE}[Как выписать общее решение]
 \begin{enumerate}
 \item Находим корни характеристического уравнения \(\det(A-\lambda E)=0\). Для каждого корня находим базис \(\ker(A-\lambda I)\). Каждому собственному вектору \(v_1\) отвечает решение \(\e^{\lambda t}v_1\).
-\item По необходимости находим присоединённые векторы. Присоединённому к \(v_1\) вектору \(v_2\) соответствует следующее базисное решение: \(e^{\lambda t}(tv_1+v_2)\).
+\item По необходимости находим присоединённые векторы. Присоединённому к \(v_1\) вектору \(v_2\) соответствует следующее базисное решение: \(\e^{\lambda t}(tv_1+v_2)\).
 
-Для присоедённому к \(v_2\) вектору \(v_3\) будет соответствовать \(e^{\lambda t}\left(\dfrac{t^2}{2}v_1+tv_2+v_3\right)\)
+Присоединённому к \(v_2\) вектору \(v_3\) соответствует решение \(\e^{\lambda t}\left(\dfrac{t^2}{2}v_1+tv_2+v_3\right)\).
 \item Для пары \(\lambda=\alpha\pm i\beta\) достаточно использовать формулу Эйлера для \(\mu=a+bi\) и выделить вещественную и мнимую части.
 \begin{gather*}
-\widetilde X(t)=e^{(a+bi)t}v=e^a(\cos b+i\sin b)v\\
+\widetilde X(t)=\e^{(a+bi)t}v=\e^{at}(\cos bt+i\sin bt)v\\
 X_1(t)=\Re(\widetilde{X}),\quad X_2(t)=\Im(\widetilde{X})
 \end{gather*}
 \end{enumerate}
@@ -6167,7 +6168,6 @@ X_1(t)=\Re(\widetilde{X}),\quad X_2(t)=\Im(\widetilde{X})
 \end{itemize}
 \end{keyformula}
 
-\clearpage
 \subsection{Неоднородная система и подбор частного решения}
 Для \(\dot X=AX+f(t)\) сначала найти общее решение однородной системы \(X_{\text{одн}}\). Разбить \(f\) на слагаемые, сложить их частные решения и записать \(X=X_{\text{одн}}+X_{\text{ч}}\).
 \begin{gather*}
@@ -6200,7 +6200,7 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс},1}+X_{\text{чнс},2}+\ldo
 \]
 Спектр \(2\pm5i\). Число \(2\) не является собственным значением, поэтому для экспоненты берём \((2I-A)c=(25,-30)^{\mathsf T}\).
 \textbf{Проверка знака.} Первая строка даёт \(-5c_2=25\), откуда \(c_2=-5\). В итоге \(c=(-6,-5)^{\mathsf T}\).
-Для гармоники получаем \(U=(-5,0)^{\mathsf T}\), \(V=(0,2)^{\mathsf T}\). Складываем оба частных решения с однородным, сохраняя множитель \(\e^{2t}\) у обеих его колонок.
+Для гармоники получаем \(U=(-5,0)^{\mathsf T}\), \(V=(0,2)^{\mathsf T}\). При сложении решений сохраняем множитель \(\e^{2t}\) в обеих колонках однородной части.
 \[
  X(t)=\e^{2t}\begin{pmatrix}\cos5t&\sin5t\\-\sin5t&\cos5t\end{pmatrix}\binom{C_1}{C_2}
       +\e^{2t}\binom{-6}{-5}+\binom{-5\cos3t}{2\sin3t}.
@@ -6215,7 +6215,6 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс},1}+X_{\text{чнс},2}+\ldo
 Для \(A=\left(\begin{smallmatrix}2&4\\-12&-12\end{smallmatrix}\right)\) и слагаемого \(\e^{-4t}(54,-100)^{\mathsf T}\) число \(-4\) --- простое собственное значение. Подстановка только \(\e^{-4t}c\) даёт несовместную систему. Возьмём \(u=(16,-24)^{\mathsf T}\), \(v=(-5,-2)^{\mathsf T}\). Тогда \((-4I-A)u=0\) и \(u+(-4I-A)v=(54,-100)^{\mathsf T}\). Искомый вклад равен \(\e^{-4t}(tu+v)\). Гармоническое слагаемое правой части подбирается отдельно. Оба корня (\(-4\) и \(-6\)) отрицательны, поэтому все решения асимптотически устойчивы.
 \end{remarkHSE}
 
-\clearpage
 \subsection{Фазовый портрет на плоскости}
 \label{subsec:kr2-phase}
 \begin{taskHSE}[Задача 3]
@@ -6285,10 +6284,10 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс},1}+X_{\text{чнс},2}+\ldo
 
 \textbf{Изоклины.} При \(ax+by\ne0\) из \(y'=(cx+dy)/(ax+by)\) получаем изоклины решением уравнения \(y'=k\) при различных \(k\).
 
-\clearpage
+\Needspace{7cm}
 \begin{center}
-{\lectureheadfont\color{HSEdarkblue} Вариант 15. От поля направлений к фазовому портрету}\par
-\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=Stealth,font=\footnotesize\sffamily,
+{\lectureheadfont\color{HSEdarkblue} Вариант 15. От поля направлений к фазовому портрету}\par\nobreak
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=Stealth,font=\footnotesize\rmfamily,
    guide/.style={HSEorange!85!black,dashed},tangent/.style={->,HSEdarkblue,semithick},
    orbit/.style={HSEblue,semithick},eigen/.style={HSEteal,thick}]
 \newcommand{\portraitaxes}{%
@@ -6346,12 +6345,12 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс},1}+X_{\text{чнс},2}+\ldo
 
 \begin{center}
 \begin{tikzpicture}[
-  x=1cm,y=1cm,>=Stealth,font=\footnotesize\sffamily,
+  x=1cm,y=1cm,>=Stealth,font=\footnotesize\rmfamily,
   phaseaxis/.style={->,draw=HSEgray,thin},
   phaseorbit/.style={draw=HSEblue,semithick,line cap=round},
   phaseeig/.style={draw=HSEteal,semithick},
   phasehead/.style={font=\small\lectureheadfont,text=HSEdarkblue},
-  phasecap/.style={font=\footnotesize\sffamily,align=center}
+  phasecap/.style={font=\footnotesize\rmfamily,align=center}
 ]
 \newcommand{\phaseaxes}{%
   \draw[phaseaxis] (-2.05,0)--(2.05,0) node[below left,inner sep=1pt] {$x$};
@@ -6419,7 +6418,6 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс},1}+X_{\text{чнс},2}+\ldo
 Поскольку \((x+2y)'=-2(x+2y)\), при \(y\ne0\) траектории имеют вид \(x+2y=Cy^2\).
 Они подходят к нулю по касательной \(x=-2y\).
 
-\clearpage
 \subsection{Устойчивость заданного решения по определению}
 \begin{definitionHSE}[Как проверять устойчивость по Ляпунову]
 Находим общее решение \(x(t;C)\). Из условия \(x(t_0)=x_0\) определяем \(C_0\) и выписываем заданное решение \(\varphi(t)=x(t;C_0)\).

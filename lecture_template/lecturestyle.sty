@@ -1,0 +1,238 @@
+% Стиль русскоязычного математического конспекта. Сборка — pdfLaTeX.
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{\@currpath lecturestyle}[2026/12/10 Russian mathematics lecture notes]
+\RequirePackage{iftex}
+\RequirePDFTeX
+\RequirePackage[T2A]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[russian]{babel}
+\RequirePackage[margin=2cm,headsep=5mm]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{graphicx,xcolor,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,angles,quotes,calc,positioning}
+\pgfplotsset{compat=1.18}
+\RequirePackage{fancyhdr,titlesec,needspace}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem,parskip,etoolbox}
+\RequirePackage{hyperref}
+
+\providecommand{\LectureTemplateDir}{.}
+\newcommand{\InterFontDir}{\LectureTemplateDir/fonts}
+\input{\InterFontDir/inter-heading.tex}
+
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\Needspace{14\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{10\baselineskip}}
+\AddToHook{cmd/subsubsection/before}{\Needspace{10\baselineskip}}
+
+% ==== Цвета ====
+\definecolor{HSEblue}{HTML}{004C97}
+\definecolor{HSElightblue}{HTML}{5B8CDE}
+\definecolor{HSEdarkblue}{HTML}{00315E}
+
+\definecolor{HSEgreen}{HTML}{007F5F}
+\definecolor{HSElightgreen}{HTML}{00A47A}
+\definecolor{HSEred}{HTML}{B80C09}
+\definecolor{HSEorange}{HTML}{F26D00}
+\definecolor{HSEpurple}{HTML}{6E56DB}
+\definecolor{HSEteal}{HTML}{008B8B}
+\definecolor{HSEgold}{HTML}{B8860B}
+\definecolor{HSEmagenta}{HTML}{D63384}
+
+\definecolor{HSEblack}{HTML}{000000}
+\definecolor{HSEdarkgray}{HTML}{333333}
+\definecolor{HSEgray}{HTML}{666666}
+\definecolor{HSElightgray}{HTML}{999999}
+\definecolor{HSEwhite}{HTML}{FFFFFF}
+
+\definecolor{HSEbglight}{HTML}{F8F9FA}
+\definecolor{HSEbglighter}{HTML}{F0F2F5}
+\definecolor{lectureink}{HTML}{1B2A41}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\vect}[1]{\vec{#1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+% ==== Заголовки ====
+\newcommand{\sectionnumber}{%
+  \tikz[baseline={([yshift=-.36em]number.center)}]\node[
+    fill=HSEblue, text=white, rounded corners=2.5pt,
+    minimum size=8mm, inner sep=0pt,
+    font=\lectureheadfont\normalsize
+  ] (number) {\thesection};}
+\titleformat{\section}
+  {\Large\lectureheadfont\raggedright\color{lectureink}}
+  {\sectionnumber}{0.55em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\lectureheadfont\raggedright\color{HSEdarkblue}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\lectureheadfont\raggedright\color{lectureink}}
+  {\thesubsubsection}{1em}{}
+
+% ==== Колонтитулы ====
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\headexamtag}[1]{\space(#1)}
+\fancyhead[L]{\sffamily\upshape\footnotesize\color{HSEgray}%
+  \let\examtag\headexamtag\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\upshape\footnotesize\color{HSEgray}\thepage}
+\setlength{\headheight}{15pt}
+
+\renewcommand{\headrulewidth}{0pt}
+
+% ==== Ссылки ====
+\hypersetup{
+  colorlinks=true,
+  linkcolor=HSEblue,
+  urlcolor=HSEblue
+}
+
+% ==== tcolorbox базовый стиль ====
+\newcommand{\sqbullet}{\raisebox{0.15ex}{\scalebox{0.4}{$\blacksquare$}}}
+
+% ===== Коробочки без нумерации =====
+\tcbset{
+  hsebox/.style={
+    enhanced jigsaw, breakable, lines before break=4,
+    boxrule=.6pt, arc=2mm, boxsep=0pt,
+    left=3.2mm, right=3.2mm, top=2.4mm, bottom=2.4mm,
+    before skip=7pt, after skip=7pt,
+    fonttitle=\small\lectureheadfont, coltitle=white,
+    attach boxed title to top left={xshift=3mm,yshift*=-2.4mm},
+    boxed title style={
+      arc=1.2mm, boxrule=0pt, boxsep=1mm,
+      left=1.6mm, right=1.6mm, top=.6mm, bottom=.6mm
+    },
+    before upper={
+      \setlength{\parskip}{.5em}\setlength{\parindent}{0pt}
+    }
+  }
+}
+
+\newcommand{\DeclareHSEBox}[4]{%
+  \NewTColorBox{#1}{O{#2} O{}}{%
+    hsebox, ##2,
+    colframe=#3!58, colback=#4, colbacktitle=#3!78!black,
+    title={##1},
+    before upper app={%
+      \setlist[enumerate]{label=\color{#3}\arabic*., font=\color{#3}, itemsep=.35em, topsep=.3em}%
+      \setlist[itemize]{label=\sqbullet, leftmargin=1.2em, itemsep=.35em, topsep=.3em}%
+    }
+  }%
+}
+
+\DeclareHSEBox{definitionHSE}{Определение}{HSEblue}{white}
+\DeclareHSEBox{theoremHSE}{Теорема}{HSEgreen}{white}
+\DeclareHSEBox{lemmaHSE}{Лемма}{HSEteal}{HSEteal!3}
+\DeclareHSEBox{corollaryHSE}{Следствие}{HSEpurple}{HSEpurple!4}
+\DeclareHSEBox{exampleHSE}{Пример}{HSEred}{HSEred!3}
+\DeclareHSEBox{taskHSE}{Задача}{HSEmagenta}{HSEmagenta!4}
+\DeclareHSEBox{remarkHSE}{Замечание}{HSEorange}{HSEorange!6}
+
+\newtcolorbox{keyformula}{
+  enhanced, frame hidden, boxrule=0pt, arc=1mm, colback=HSEgreen!6,
+  borderline west={1.6pt}{0pt}{HSEgreen}, boxsep=0pt,
+  left=2mm, right=2mm, top=3pt, bottom=3pt, before skip=4pt, after skip=4pt,
+  before upper={\abovedisplayskip=0pt\belowdisplayskip=0pt
+    \abovedisplayshortskip=0pt\belowdisplayshortskip=0pt}
+}
+
+% --- Доказательство ---
+\renewenvironment{proof}[1][Доказательство]{%
+  \par\addvspace{5pt}\noindent{\small\lectureheadfont\color{HSEgray}#1}\par\nobreak
+}{\unskip\nobreak\hfill\textcolor{HSEgray}{\(\blacksquare\)}\par}
+
+% ==== Единый стиль графиков ====
+\pgfplotsset{
+  hseaxis/.style={
+    axis lines=middle,
+    axis line style={draw=HSEdarkgray},
+    tick style={draw=HSEdarkgray},
+    tick label style={text=HSEdarkgray},
+    label style={text=HSEdarkgray},
+    grid style={draw=HSElightgray!45},
+    minor grid style={draw=HSElightgray!25}
+  },
+  hseoriginal/.style={samples=201,draw=HSEgray,thick},
+  hsetransformed/.style={samples=201,very thick,draw=HSEblue},
+  hseguide/.style={draw=HSEgray,dashed,semithick,no markers},
+  hsepoint/.style={only marks,mark=*,mark size=2pt,draw=HSEblue,fill=HSEblue}
+}
+
+% ==== Единый стиль геометрических рисунков TikZ ====
+\tikzset{
+  hsetriangle/.style={draw=HSEdarkgray,thick},
+  hseangle/.style={draw=HSEblue,fill=HSElightblue!25,thick}
+}
+
+
+% Номер вопроса выводится в заголовке, оглавлении и закладках PDF.
+\NewDocumentCommand{\examtag}{m}{\space{\normalfont\small\color{HSEgray}(#1)}}
+\pdfstringdefDisableCommands{\def\examtag#1{ (#1)}}
+
+% Вопрос помещается непосредственно после заголовка раздела.
+\newtcolorbox{lecturequestion}[1]{
+  enhanced, unbreakable, frame hidden, sharp corners, colback=HSEblue!4,
+  borderline west={1.5pt}{0pt}{HSEblue},
+  boxsep=0pt, left=9pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=4pt, after skip=8pt, fontupper=\small,
+  before upper={\raggedright\setlength{\parskip}{.35em}%
+    \textcolor{HSEblue}{\bfseries Вопрос~#1.}\enspace}%
+}
+% Один вызов печатает заголовок, пометку в оглавлении и исходный вопрос.
+\NewDocumentCommand{\examsection}{o m m +m}{%
+  \IfNoValueTF{#1}
+    {\section[#3\examtag{вопрос~#2}]{#3}}
+    {\section[#1\examtag{вопрос~#2}]{#3}}%
+  \begin{lecturequestion}{#2}#4\end{lecturequestion}}
+
+% Узлы блок-схемы. Ширину конкретного узла можно менять через text width.
+\tikzset{
+  odestep/.style={draw=HSEblue,thick,rounded corners=4pt,fill=HSEblue!6,
+    align=flush left,inner sep=5pt},
+  odeask/.style={draw=HSEorange!85!black,thick,rounded corners=10pt,
+    fill=HSEorange!10,align=center,inner sep=5pt},
+  odeleaf/.style={draw=HSEgreen!70!black,thick,rounded corners=4pt,
+    fill=HSEgreen!6,align=flush left,inner sep=5pt},
+  odefin/.style={draw=HSEred!80!black,thick,rounded corners=4pt,
+    fill=HSEred!5,align=flush left,inner sep=6pt},
+  odelab/.style={font=\footnotesize\itshape,fill=white,inner sep=1.5pt},
+  odearrow/.style={-{Stealth[length=2.2mm]},thick,HSEgray}
+}
+
+% Титульная плашка и компактное оглавление.
+\newcommand{\lecturesubtitle}{}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{tcolorbox}[
+    enhanced,frame hidden,boxrule=0pt,arc=3mm,colback=HSEblue,colupper=white,
+    boxsep=0pt,left=6mm,right=6mm,top=5mm,bottom=5mm,
+    before skip=0pt,after skip=10pt]
+    {\lectureheadfont\huge\@title\par}%
+    \ifdefempty{\lecturesubtitle}{}{\vspace{2pt}{\large\lecturesubtitle\par}}%
+    \ifdefempty{\@author}{}{\vspace{3pt}{\small\hypersetup{urlcolor=white}\@author\par}}%
+  \end{tcolorbox}}
+\newcommand{\lecturefrontmatter}{%
+  \maketitle
+  \begingroup
+    \small
+    \patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}%
+      {\addvspace{.4em plus 1pt}}{}{}%
+    \renewcommand{\contentsname}{Оглавление}%
+    \pdfbookmark[0]{Оглавление}{lecture-contents}%
+    \tableofcontents
+  \endgroup
+  \clearpage}
+\NewDocumentCommand{\lecturetitle}{O{} m}{%
+  \title{#2}%
+  \renewcommand{\lecturesubtitle}{#1}%
+  \lecturefrontmatter}
+\endinput

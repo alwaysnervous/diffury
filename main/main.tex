@@ -5773,7 +5773,7 @@ y'=\frac{1}{x'_y},
 \(y'\) умножается на выражение, линейное по \(x\), а в другой части стоит функция от \(y\).
 
 Практический признак для таких примеров:
-\[\bigl(a(y)x+b(y)\bigr)y'=c(y)\]
+\[\bigl(a(y)x+b(y)\bigr)y'=f(y)\]
 \end{remarkHSE}
 
 \begin{exampleHSE}[\((\sin^2y+x\ctg y)\,y'=1\)]
@@ -6184,12 +6184,13 @@ x\to kx,\quad y\to k^my,\quad y'\to k^{m-1}y',\quad \ldots,\quad y^{(l)}\to k^{m
 \]
 Тогда делаем замену
 \[
-\begin{cases}x=\e^t,\\ y=z\,\e^{mt},\end{cases}\quad z=z(t).
+\begin{cases}x=\e^t,\\ y=z(t)\cdot\e^{mt}.\end{cases}\Longrightarrow \ln|x|=t,\;t'=\frac{1}{x}=e^{-t}.
 \]
 Например, при $m=2$:
-\[
-y'=\e^t(z'_t+2z),\qquad y''=z''_{tt}+3z'_t+2z.
-\]
+\begin{gather*}
+y'=\frac{\dd y}{\dd x}=\frac{\dd y}{\dd t}\cdot\frac{\dd t}{\dd x}=y'_t\cdot t'=(ze^{2t})'_t\cdot e^{-t}=(2ze^{2t}+z'_te^{2t})\cdot\e^{-t}=\e^t(z'_t+2z),\\
+y''=(y')'=(y')'_t\cdot t'=(\e^t(z'_t+2z))'_t\cdot e^{-t}=(e^t(z'_t+2z)+e^t(z''_t+2z'_t))\cdot e^{-t}=z''_{tt}+3z'_t+2z.
+\end{gather*}
 После замены уравнение не содержит $t$ явно (\hyperref[box:type16]{тип 16}).
 \end{definitionHSE}
 
@@ -6245,19 +6246,18 @@ z=\frac{1}{(1-t)^2}\quad\Longrightarrow\quad
     \textbf{Первый порядок, $y'=f(x,y)$}\\[2pt]
     1) $y'=f(x)$ --- \hyperref[box:type0]{тип~0};\\
     2) $y'=f(x)g(y)$ --- \hyperref[box:type1]{тип~1};\\
-    3) $y'=f(ax+by+c)$ --- \hyperref[box:type2]{тип~2};\\
-    4) $y'=f\bigl(\frac yx\bigr)$ или $M,N$ однородны одного порядка --- \hyperref[box:type3]{тип~3};\\
+    3) $y'=f(ax+by+c)$ --- \(z=ax+by+c\), \hyperref[box:type2]{тип~2};\\
+    4) $y'=f\bigl(\frac yx\bigr)$ или $M,N$ однородны одного порядка --- \(y=u(x)\cdot x\), \hyperref[box:type3]{тип~3};\\
     5) $y'=f\Bigl(\frac{ax+by+c}{a_1x+b_1y+c_1}\Bigr)$: при $\Delta\neq0$ --- \hyperref[box:type4]{тип~4}, при $\Delta=0$ --- \hyperref[box:type2]{тип~2};\\
     6) «почти» однородно: однородно после $y=z^m$ --- \hyperref[box:type5]{тип~5};\\
     7) линейно по $y$ --- \hyperref[box:type6]{тип~6}; линейно по $x(y)$ --- \hyperref[box:type6-1]{тип~6.1};\\
-    8) $y'+a(x)y=b(x)y^n$ --- \hyperref[box:type8]{тип~8};\\
+    8) $y'+a(x)y=b(x)y^n$ --- \hyperref[box:type8]{тип~8} (Бернулли);\\
     9) $M_y=N_x$ --- \hyperref[box:type9]{тип~9};\\
     10) видны $\dd(x^2+y^2)$, $\dd\bigl(\frac xy\bigr)$, \ldots\ --- \hyperref[box:type10]{тип~10}.};
 
   \node[odeleaf] (B) at (0,-4.75) {%
     \textbf{Первый порядок, $F(x,y,y')=0$}\\[2pt]
-    0) Разрешить относительно $y'$: получится совокупность \(y'=f(x,y)\).\\[4pt]
-    \textbf{Общий метод для типов~11--14.} Положить $y'=p$, выразить $y$ или $x$,
+    \textbf{Общий метод.} Положить $y'=p$, выразить $y$ или $x$,
     взять дифференциал и подставить $\dd y=p\dd x$.\\[4pt]
     1) $y=xy'+\varphi(y')$ --- \hyperref[box:type11]{тип~11} (Клеро);\\
     2) $y=x\varphi(y')+\psi(y')$ --- \hyperref[box:type12]{тип~12} (Лагранж);\\
@@ -6267,7 +6267,7 @@ z=\frac{1}{(1-t)^2}\quad\Longrightarrow\quad
   \node[odeleaf] (C) at (5.6,-4.75) {%
     \textbf{Высший порядок, $n\ge2$}\\[2pt]
     0) Задача Коши --- проверить \hyperref[box:thm-n]{теорему $\exists!$};\\
-    1) нет мл. производных --- $z=y^{(k)},k=\min\{i:y^{(i)}\}$, \hyperref[box:type15]{тип~15};\\
+    1) нет мл. производных --- $y^{(k)}=z(x),k=\min\{i:y^{(i)}\}$, \hyperref[box:type15]{тип~15};\\
     2) нет $x$: $y'=p(y)$, \hyperref[box:type16]{тип~16};\\
     3) однородно по $y,y',\ldots$ --- $y'=yz(x)$, \hyperref[box:type17]{тип~17};\\
     4) обобщённо-однородно --- $x=\e^t$, $y=z\e^{mt}$, \hyperref[box:type19]{тип~19};\\
@@ -6297,6 +6297,10 @@ z=\frac{1}{(1-t)^2}\quad\Longrightarrow\quad
   \item Попробовать замену, подсказанную видом уравнения: $u=\frac yx$, $z=ax+by$, $z=y^m$, $z=\varphi(y)$.
   \item Для $M\dd x+N\dd y=0$ при $M_y\neq N_x$ искать интегрирующий множитель $\mu(x)$ или $\mu(y)$.
 \end{itemize}
+\end{remarkHSE}
+
+\begin{remarkHSE}[Первый порядок, \(F(x,y,y')=0\)]
+0) Разрешить относительно $y'$: получится совокупность \(y'=f(x,y)\).
 \end{remarkHSE}
 
 \section[Практикум по линейным уравнениям]{Практикум. Линейные уравнения с постоянными коэффициентами}
@@ -6685,7 +6689,7 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс.1}}+X_{\text{чнс.2}}+\ldo
     arrow/.style={->, thick, HSEgray}
   ]
   \node[odestep] (start) at (0,0) {%
-    \textbf{Корни.} Из \(\det(A-\lambda I)=0\) получаем \(\lambda_{1,2}\).\\[2pt]
+    \textbf{Корни.} Из \(\det(A-\lambda E)=0\) получаем \(\lambda_{1,2}\).\\[2pt]
     \textbf{Собственные векторы.} Для каждого \(\lambda\in\R\) находим базис решений \((A-\lambda I)v=0\).};
 
   \node[odeask, anchor=north] (real) at ($(start.south)+(0,-.28)$) {Корни вещественные?};
@@ -6703,7 +6707,7 @@ X_{\text{онс}}=X_{\text{оос}}+X_{\text{чнс.1}}+X_{\text{чнс.2}}+\ldo
     \textbf{Кратный корень}\\[2pt]
     \(\lambda_1=\lambda_2=\lambda\ne0\).\\
     Один базисный вектор --- \textit{вырожденный узел}.\\
-    Два --- \textit{дикритический узел}. Тогда \(A=\lambda I\), все лучи инвариантны.};
+    Два --- \textit{дикритический узел}. Тогда \(A=\lambda E\), все лучи инвариантны.};
   \node[odeleaf] (complex) at ($(fork)+(8.47,-.35)$) {%
     \textbf{Комплексная пара}\\[2pt]
     \(\lambda_{1,2}=\alpha\pm i\beta,\ \beta\ne0\).\\

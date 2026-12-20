@@ -804,6 +804,77 @@ y\dd y=-x\dd x,
 \section[Физические задачи\examtag{вопрос~3}]{Физические задачи, приводящие к ОДУ}
 \examquestions{3}
 
+\begin{exampleHSE}[Движение по окружности]
+Точка движется из \((R,0)\), \(R>0\), по окружности с центром в начале координат
+против часовой стрелки. При угловой скорости \(1\)~рад/с за время \(t\) радиус-вектор
+поворачивается на угол \(t\). Запишем его проекции на оси и продифференцируем их по \(t\).
+\[
+ \begin{cases}
+  x^1=R\cos t,\\
+  x^2=R\sin t
+ \end{cases}
+ \quad\xrightarrow{\;\dd/\dd t\;}\quad
+ \begin{cases}
+  \dot x^1=-R\sin t,\\
+  \dot x^2=R\cos t
+ \end{cases}
+ \quad\Longrightarrow\quad
+ \begin{cases}
+  \dot x^1=-x^2,\\
+  \dot x^2=x^1.
+ \end{cases}
+\]
+\begin{minipage}[c]{.65\linewidth}
+Решим систему. Подставляя \(x^1=\dot x^2\) в первое
+уравнение, получаем \(\ddot x^2+x^2=0\). Отсюда
+\[
+ \begin{cases}
+  x^2=C_1\cos t+C_2\sin t,\\
+  x^1=\dot x^2=-C_1\sin t+C_2\cos t.
+ \end{cases}
+\]
+Подставим \(t=0\). Тогда \(C_1=x^2(0)=0\), \(C_2=x^1(0)=R\),
+что даёт исходный закон движения.
+\end{minipage}\hfill
+\begin{minipage}[c]{.33\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,thick,scale=1.05,font=\small]
+  \draw[->] (-1.75,0)--(2.1,0) node[above] {$x^1$};
+  \draw[->] (0,-1.66)--(0,1.76) node[above] {$x^2$};
+  \foreach \r in {.55,1,1.57}{
+    \draw[HSEblue] (0,0) circle[radius=\r];
+    \draw[HSEblue,->] (0,\r) arc[start angle=90,end angle=148,radius=\r];
+  }
+  \fill (0,0) circle[radius=1.5pt];
+  \fill (1,0) circle[radius=1.5pt];
+  \draw[HSEgray,thin] (1,0)--(1.65,-.62) node[right,black,inner sep=2pt] {$(1,0)$};
+  \draw[HSEgreen,very thick,->] (1,0)--(1,1);
+\end{tikzpicture}
+\end{minipage}
+
+Вектор скорости \((-x^2,x^1)\) направлен по касательной к окружности.
+В точке \((1,0)\) он равен \((0,1)\). Стрелки показывают направление движения при возрастании \(t\).
+\end{exampleHSE}
+
+% Физическая интерпретация уравнения из примера об устойчивости в § 27.
+\begin{exampleHSE}[Второй закон Ньютона][unbreakable]
+На тело массы \(m>0\) при прямолинейном движении действует только сила
+сопротивления \(F=-kv\), где \(k>0\). Найдём скорость \(v(t)\), если \(v(0)=v_0\).
+\[
+ ma=F,\qquad a=\dot v
+ \quad\Longrightarrow\quad m\frac{\dd v}{\dd t}=-kv.
+\]
+При \(v_0=0\) получаем \(v(t)\equiv0\). При \(v\ne0\) разделяем переменные и интегрируем
+\[
+ \frac{\dd v}{v}=-\frac{k}{m}\,\dd t
+ \quad\Longrightarrow\quad \ln|v|=-\frac{k}{m}t+C_1
+ \quad\Longrightarrow\quad v=C\e^{-kt/m},\quad C\ne0.
+\]
+Из \(v(0)=v_0\) находим \(C=v_0\). При любом \(v_0\) получаем \(\boxed{v(t)=v_0\e^{-kt/m}}\).
+
+При \(t\to+\infty\) скорость стремится к нулю (см. \hyperref[ex:scalar-stability]{случай \(a<0\) в примере из \S\,27}).
+\end{exampleHSE}
+
 \begin{exampleHSE}[Особые точки двух систем]
 \[
  \text{1)}\quad
@@ -818,55 +889,6 @@ y\dd y=-x\dd x,
 \]
 У первой системы особой точкой является только начало координат.
 Во второй системе стационарны все точки прямой $x^2=0$.
-\end{exampleHSE}
-
-\begin{exampleHSE}[Движение по окружности]
-Вернёмся к системе $\dot{x}^1=-x^2$, $\dot{x}^2=x^1$.
-Из второго уравнения следует $\ddot{x}^2=\dot{x}^1=-x^2$, поэтому
-$\ddot{x}^2+x^2=0$ и
-\[
- \begin{cases}
- x^2=C_1\cos t+C_2\sin t,\\
- x^1=-C_1\sin t+C_2\cos t.
- \end{cases}
-\]
-При $C_1=0$, $C_2=R>0$ получаем $x^1=R\cos t$, $x^2=R\sin t$.
-Точка движется по окружности радиуса $R$ против часовой стрелки.
-В частности, в точке $(1,0)$ вектор скорости равен
-\[
- \left.\begin{pmatrix}-x^2\\x^1\end{pmatrix}\right|_{(1,0)}
- =\begin{pmatrix}0\\1\end{pmatrix}.
-\]
-\begin{center}
-\begin{tikzpicture}[>=Stealth,thick,scale=1.25,font=\small]
-  \draw[->] (-1.75,0)--(1.95,0) node[right] {$x^1$};
-  \draw[->] (0,-1.66)--(0,1.76) node[above] {$x^2$};
-  \foreach \r in {.55,1,1.45}{
-    \draw[HSEblue] (0,0) circle[radius=\r];
-    \draw[HSEblue,->] (\r,0) arc[start angle=0,end angle=56,radius=\r];
-  }
-  \fill (0,0) circle[radius=1.5pt];
-  \fill (1,0) circle[radius=1.5pt] node[below right] {$(1,0)$};
-  \draw[HSEgreen,very thick,->] (1,0)--(1,1);
-\end{tikzpicture}
-\end{center}
-\end{exampleHSE}
-
-Вектор скорости направлен по касательной к траектории. Стрелки на
-нестационарной траектории указывают направление движения при возрастании $t$.
-
-% Физическая интерпретация уравнения из примера об устойчивости в § 27.
-\begin{exampleHSE}[Движение с сопротивлением среды][unbreakable]
-Пусть на тело массы \(m\) при прямолинейном движении действует только сила
-сопротивления \(F=-kv\), где \(k>0\). Найдём скорость по её начальному значению \(v_0\).
-По второму закону Ньютона
-\[
- m\dot v=-kv,\qquad v(0)=v_0
- \quad\Longrightarrow\quad
- \frac{\dd}{\dd t}\bigl(v\e^{kt/m}\bigr)=0
- \quad\Longrightarrow\quad v(t)=v_0\e^{-kt/m}.
-\]
-Скорость стремится к нулю. Ср. \hyperref[ex:scalar-stability]{случай \(a<0\) в примере из \S\,27}.
 \end{exampleHSE}
 
 \section[Задача Коши. Теорема Коши--Липшица\examtag{вопрос~4}]{Задача Коши. Теорема Коши--Липшица}

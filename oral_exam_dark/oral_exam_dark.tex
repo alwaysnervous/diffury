@@ -1,0 +1,62 @@
+% !TeX program = pdflatex
+% Тёмная версия вопросника. Текст и разметку меняем только в oral_exam/oral_exam.tex.
+% Сборка из корня проекта в GitLaTeX или из папки oral_exam_dark.
+
+% В конце преамбулы уже загружен lecturestyle со всеми окружениями.
+\AddToHook{begindocument/before}{\OralDarkTheme}
+
+% Дописываем цвета после параметров окружения, сохраняя размеры и переносы.
+\newcommand{\OralBoxColors}[4]{%
+  \definecolor{#1Back}{HTML}{#2}%
+  \definecolor{#1Frame}{HTML}{#3}%
+  \definecolor{#1Title}{HTML}{#4}%
+  \AtBeginEnvironment{#1}{\colorlet{oralPictureBack}{#1Back}}%
+  \csappto{tcb@opt@#1}{,colback=#1Back,colframe=#1Frame,%
+    colbacktitle=#1Title,coltitle=oralLabel}%
+}
+
+\newcommand{\OralDarkTheme}{%
+  \definecolor{oralPage}{HTML}{12161D}%
+  \definecolor{oralText}{HTML}{E9EDF3}%
+  \definecolor{oralLabel}{HTML}{F9FBFF}%
+  \definecolor{oralNumber}{HTML}{225F9D}%
+  \definecolor{oralRule}{HTML}{506582}%
+  \definecolor{oralQuestion}{HTML}{1D2B3C}%
+  \definecolor{oralFormula}{HTML}{172F2B}%
+  \definecolor{lectureink}{HTML}{F1F6FF}%
+  \definecolor{HSEblue}{HTML}{88C5FF}%
+  \definecolor{HSEdarkblue}{HTML}{B9DAFF}%
+  \definecolor{HSEgreen}{HTML}{6DE4B8}%
+  \definecolor{HSEteal}{HTML}{5EDBD3}%
+  \definecolor{HSEred}{HTML}{FF817C}%
+  \definecolor{HSEorange}{HTML}{FFB46B}%
+  \definecolor{HSEpurple}{HTML}{C5B3FF}%
+  \definecolor{HSEgray}{HTML}{B1BCCE}%
+  \definecolor{HSEdarkgray}{HTML}{E1E9F2}%
+  % Запас в 1 pt скрывает светлую полоску при округлении границ страницы.
+  \AddToHook{shipout/background}{%
+    \put(-1pt,1pt){\color{oralPage}\vrule width\dimexpr\paperwidth+2pt\relax
+      height0pt depth\dimexpr\paperheight+2pt\relax}}%
+  \color{oralText}%
+  \tcbset{coltext=oralText}%
+  \OralBoxColors{definitionHSE}{191F29}{517DAA}{255580}%
+  \OralBoxColors{theoremHSE}{191F29}{418978}{16644F}%
+  \OralBoxColors{lemmaHSE}{172A30}{4C9395}{196369}%
+  \OralBoxColors{corollaryHSE}{211F31}{8D79C8}{59459A}%
+  \OralBoxColors{exampleHSE}{261D24}{A55C65}{8C3742}%
+  \OralBoxColors{remarkHSE}{2B231D}{B4814E}{8E4B16}%
+  \csappto{tcb@opt@lecturequestion}{,colback=oralQuestion}%
+  % Во вложенной рамке tcolorbox сбрасывает цвет текста.
+  \csappto{tcb@opt@keyformula}{,colback=oralFormula,coltext=oralText}%
+  \renewcommand{\headrule}{{\color{oralRule}\lectureheadrule}}%
+  \patchcmd{\maketitle}{colback=white}{colback=oralPage}{}{}%
+  \patchcmd{\sectionnumber}{fill=HSEblue, text=white}%
+    {fill=oralNumber, text=oralLabel}{}{}%
+  % Подложки подписей и выколотые точки получают фон страницы или рамки.
+  \colorlet{oralPictureBack}{oralPage}%
+  \AtBeginEnvironment{tikzpicture}{\colorlet{white}{oralPictureBack}}%
+}
+
+\IfFileExists{oral_exam/oral_exam.tex}
+  {\input{oral_exam/oral_exam.tex}}
+  {\input{../oral_exam/oral_exam.tex}}

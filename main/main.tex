@@ -5613,24 +5613,24 @@ x(1+u)\dd x=x^2\dd u\quad\bigl|\,:(1+u)x^2
 \end{exampleHSE}
 
 \phantomsection\label{box:type4}
-\begin{definitionHSE}[Уравнения типа 4 (уравнением с дробно-линейной правой частью)]
+\begin{definitionHSE}[Уравнения типа 4 (с дробно-линейной правой частью)]
 Рассмотрим уравнение
 \[y'=f\left(\frac{ax+by+c}{a_1x+b_1y+c_1}\right),\quad\begin{vmatrix}a&b\\a_1&b_1\end{vmatrix}\neq0\]
 Идея --- убрать свободные члены, чтобы уравнение стало однородным. Сделаем замену
 \[
 \begin{aligned}
-x&=x_0+t,\\y&=y_0+w,
+x&=x_0+v,\\y&=y_0+w,
 \end{aligned}
 \text{ где }x_0,y_0\text{ находим из }\begin{cases}
 ax_0+by_0+c=0\\a_1x_0+b_1y_0+c_1=0
 \end{cases}
 \]
 Тогда
-\[ax+by+c=a(x_0+t)+b(y_0+w)+c=(ax_0+by_0+c)+at+bw=at+bw,\]
+\[ax+by+c=a(x_0+v)+b(y_0+w)+c=(ax_0+by_0+c)+av+bw=av+bw,\]
 Аналогично
-\[a_1x+b_1y+c_1=a_1t+b_1w\]
+\[a_1x+b_1y+c_1=a_1v+b_1w\]
 Таким образом
-\[w'=f\left(\frac{at+bw}{a_1t+b_1w}\right)=\left(\frac{a+b(w/t)}{a_1+b_1(w/t)}\right)\]
+\[w'=f\left(\frac{av+bw}{a_1v+b_1w}\right)=f\left(\frac{a+b(w/v)}{a_1+b_1(w/v)}\right)\]
 \end{definitionHSE}
 
 \begin{exampleHSE}[\((x+4y)y'=2x+3y-5\)]
@@ -5657,22 +5657,22 @@ x_0 = 4
 \[
 \begin{cases}2x_0+3y_0-5=0\\x_0+4y_0=0\end{cases}\quad\Longrightarrow\quad x_0=4,\ y_0=-1.
 \]
-Замена $x=4+t$, $y=-1+w$, затем $w=u(t)\cdot t$:
+Замена $x=4+v$, $y=-1+w$, затем $w=u(v)\cdot v$:
 \begin{gather*}
-w'=\frac{2t+3w}{t+4w}=\frac{2+3\frac{w}{t}}{1+4\frac{w}{t}},\qquad
-u't+u=\frac{2+3u}{1+4u},\\
-\frac{\dd u}{\dd t}=\frac{-4u^2+2u+2}{(1+4u)\,t}=\frac{-2(u-1)(2u+1)}{(1+4u)\,t}.
+w'=\frac{2v+3w}{v+4w}=\frac{2+3\frac{w}{v}}{1+4\frac{w}{v}},\qquad
+u'v+u=\frac{2+3u}{1+4u},\\
+\frac{\dd u}{\dd v}=\frac{-4u^2+2u+2}{(1+4u)\,v}=\frac{-2(u-1)(2u+1)}{(1+4u)\,v}.
 \end{gather*}
 Стационарные решения: $u=1$, $u=-1/2$. Разделяем переменные:
 \begin{gather*}
-\frac{(1+4u)\dd u}{-4(u-1)\left(u+\frac12\right)}=\frac{\dd t}{t},\qquad
+\frac{(1+4u)\dd u}{-4(u-1)\left(u+\frac12\right)}=\frac{\dd v}{v},\qquad
 \frac{1+4u}{-4(u-1)\left(u+\frac12\right)}=-\frac{5/6}{u-1}-\frac{1/6}{u+\frac12},\\
-\frac56\ln|u-1|+\frac16\ln\Bigl|u+\frac12\Bigr|=-\ln|t|+\ln C_1\ (C_1>0),\\
-|u-1|^5\Bigl|u+\frac12\Bigr|\,|t|^6=C_2\ (C_2>0)
+\frac56\ln|u-1|+\frac16\ln\Bigl|u+\frac12\Bigr|=-\ln|v|+\ln C_1\ (C_1>0),\\
+|u-1|^5\Bigl|u+\frac12\Bigr|\,|v|^6=C_2\ (C_2>0)
 \ \xRightarrow[]{\text{стац. реш.}}\
-(u-1)^5\Bigl(u+\frac12\Bigr)t^6=C_3,\ (C_3\in\R).
+(u-1)^5\Bigl(u+\frac12\Bigr)v^6=C_3,\ (C_3\in\R).
 \end{gather*}
-Обратная замена $u=w/t=(y+1)/(x-4)$:
+Обратная замена $u=w/v=(y+1)/(x-4)$:
 \[
 \boxed{\ (y-x+5)^5\Bigl(y+\frac{x}{2}-1\Bigr)=C\ (C\in\R)\ }
 \]
